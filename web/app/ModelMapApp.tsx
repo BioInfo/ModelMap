@@ -8,8 +8,10 @@ import {
   ALL_CARDS,
   VERSION,
   COUNTS,
+  LENGTH_NEEDS,
   triage,
   wrongToolCheck,
+  organismQuickPicks,
   classLabel,
   classDoes,
   type TriageResult,
@@ -307,25 +309,143 @@ function MismatchCard({
 
 function CandidateRow({ m }: { m: TriageResult["candidate_models"][number] }) {
   const flagCommercial = ["unclear", "restricted", "prohibited"].includes(m.commercial_use_status || "");
+  // the fit pill already shows primary/secondary — the basis line carries the rest of
+  // the ranking reason (explicit benchmark eval, review status, commercial), so the order
+  // is auditable rather than a black box.
+  const basis = m.rank_basis.filter((b) => b !== "primary fit" && b !== "secondary fit");
   return (
     <div className="mrow" style={cvar(classColor(m.model_class))}>
       <span className={`fit ${m.fit}`}>{m.fit}</span>
-      <span className="mname">{m.name}</span>
-      {flagCommercial && <span className="badge unrev">commercial: {m.commercial_use_status}</span>}
-      {m.unreviewed_fields.length > 0 && (
-        <span className="badge unrev">unreviewed: {m.unreviewed_fields.join(", ")}</span>
-      )}
+      <div className="mcell">
+        <div className="mtop">
+          <span className="mname">{m.name}</span>
+          {flagCommercial && <span className="badge unrev">commercial: {m.commercial_use_status}</span>}
+          {m.unreviewed_fields.length > 0 && (
+            <span className="badge unrev">unreviewed: {m.unreviewed_fields.join(", ")}</span>
+          )}
+        </div>
+        {basis.length > 0 && (
+          <div className="mbasis">
+            {basis.map((b, i) => (
+              <span key={i} className={b.startsWith("evaluated on") ? "be" : ""}>
+                {b}
+              </span>
+            ))}
+          </div>
+        )}
+      </div>
       <span className="mcls">{m.model_class}</span>
     </div>
+  );
+}
+
+/* ---------- "To narrow further": the question line, made into real controls ---------- */
+// A use-case's questions mix model-card-backed filters (organism, sequence length,
+// commercial) with methodological questions ModelMap has no field to filter on. We render
+// ONLY the backed ones as live controls and keep the rest as plain considerations — never
+// a dead control. Length appears only when a candidate actually declares max_context_bp.
+type NarrowHandlers = {
+  organism: string;
+  setOrganism: (v: string) => void;
+  commercial: boolean;
+  setCommercial: (v: boolean) => void;
+  minLen: string | null;
+  setMinLen: (v: string | null) => void;
+  goToWant: () => void;
+  orgPicks: { id: string; label: string }[];
+  lenAvailable: boolean;
+};
+const NF_HANDLED = new Set(["organism", "sequence_length_bp", "commercial_use", "downstream_task"]);
+
+function NarrowFurther({ questions, narrow }: { questions: string[]; narrow: NarrowHandlers }) {
+  const handled = new Set(questions.filter((q) => NF_HANDLED.has(q)));
+  const considerations = questions.filter((q) => !NF_HANDLED.has(q));
+  const showOrg = handled.has("organism") && narrow.orgPicks.length > 0;
+  const showLen = handled.has("sequence_length_bp") && narrow.lenAvailable;
+  const showComm = handled.has("commercial_use");
+  const showTask = handled.has("downstream_task");
+  const anyControl = showOrg || showLen || showComm || showTask;
+  if (!anyControl && considerations.length === 0) return null;
+  const org = narrow.organism.toLowerCase();
+  return (
+    <>
+      <div className="sec-label">To narrow further</div>
+      {anyControl && (
+        <div className="narrow">
+          {showOrg && (
+            <div className="nf-row">
+              <span className="nf-label">organism</span>
+              <div className="nf-picks">
+                {narrow.orgPicks.map((p) => (
+                  <button
+                    key={p.id}
+                    className={`chip sm ${org === p.id ? "on" : ""}`}
+                    onClick={() => narrow.setOrganism(org === p.id ? "" : p.id)}
+                  >
+                    {p.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+          {showLen && (
+            <div className="nf-row">
+              <span className="nf-label">longest sequence</span>
+              <div className="nf-picks">
+                {LENGTH_NEEDS.map((b) => (
+                  <button
+                    key={b.id}
+                    className={`chip sm ${narrow.minLen === b.id ? "on" : ""}`}
+                    onClick={() => narrow.setMinLen(narrow.minLen === b.id ? null : b.id)}
+                  >
+                    {b.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+          {showComm && (
+            <div className="nf-row">
+              <span className="nf-label">commercial use</span>
+              <div className="nf-picks">
+                <button
+                  className={`chip sm ${narrow.commercial ? "on" : ""}`}
+                  onClick={() => narrow.setCommercial(!narrow.commercial)}
+                >
+                  must be commercially usable
+                </button>
+              </div>
+            </div>
+          )}
+          {showTask && (
+            <div className="nf-row">
+              <span className="nf-label">downstream task</span>
+              <div className="nf-picks">
+                <button className="chip sm ghost-chip" onClick={narrow.goToWant}>
+                  ↳ change what you want
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+      {considerations.length > 0 && (
+        <p className="considerations">
+          Worth thinking through, though ModelMap can&rsquo;t filter on it: {considerations.map(humanize).join(" · ")}.
+        </p>
+      )}
+    </>
   );
 }
 
 function ResultView({
   result,
   wrong,
+  narrow,
 }: {
   result: TriageResult | null;
   wrong: WrongToolResult | null;
+  narrow?: NarrowHandlers;
 }) {
   if (!result || !result.recommended_class) {
     return <p className="empty">Not enough signal to classify yet. Pick what you have and what you want.</p>;
@@ -371,12 +491,15 @@ function ResultView({
       <div className="sec-label">Where it sits on the map</div>
       <ClassRail result={result} />
 
-      {result.missing_information.length > 0 && (
-        <>
-          <div className="sec-label">To narrow further</div>
-          <p className="rationale">{result.missing_information.map(humanize).join(" · ")}</p>
-        </>
-      )}
+      {result.missing_information.length > 0 &&
+        (narrow ? (
+          <NarrowFurther questions={result.missing_information} narrow={narrow} />
+        ) : (
+          <>
+            <div className="sec-label">To narrow further</div>
+            <p className="rationale">{result.missing_information.map(humanize).join(" · ")}</p>
+          </>
+        ))}
       <p className="caveat">
         Deterministic class triage. Fields flagged &ldquo;unreviewed&rdquo; are not verified. Research-use only, not clinical guidance.
       </p>
@@ -427,6 +550,8 @@ function Wizard({ seed }: { seed?: ShareState | null }) {
   const [organism, setOrganism] = useState(seed?.organism || "");
   const [commercial, setCommercial] = useState(seed?.commercial || false);
   const [toolsRaw, setToolsRaw] = useState((seed?.tools || []).join(", "));
+  // a "narrow further" length pick (LENGTH_NEEDS id); not part of the shareable verdict.
+  const [minLen, setMinLen] = useState<string | null>(null);
 
   const toggle = (arr: string[], set: (v: string[]) => void, v: string) =>
     set(arr.includes(v) ? arr.filter((x) => x !== v) : [...arr, v]);
@@ -435,14 +560,45 @@ function Wizard({ seed }: { seed?: ShareState | null }) {
     () => toolsRaw.split(",").map((s) => s.trim()).filter(Boolean),
     [toolsRaw]
   );
+  const minBp = useMemo(() => LENGTH_NEEDS.find((b) => b.id === minLen)?.bp ?? null, [minLen]);
   const result = useMemo(
-    () => (have.length || want.length ? triage(have, want, organism.trim() || null, commercial) : null),
-    [have, want, organism, commercial]
+    () =>
+      have.length || want.length
+        ? triage(have, want, organism.trim() || null, commercial, { minContextBp: minBp })
+        : null,
+    [have, want, organism, commercial, minBp]
   );
   const wrong = useMemo(
     () => (tools.length && (have.length || want.length) ? wrongToolCheck(tools, have, want) : null),
     [tools, have, want]
   );
+
+  // base pool ignores the organism + length filters so "narrow further" can offer the full
+  // set of in-class options (quick-picks switch organisms; the length control only appears
+  // when a candidate actually declares max_context_bp).
+  const basePool = useMemo(
+    () => (have.length || want.length ? triage(have, want, null, commercial) : null),
+    [have, want, commercial]
+  );
+  const orgPicks = useMemo(
+    () => (basePool ? organismQuickPicks(basePool.candidate_models.map((c) => c.organism_coverage)) : []),
+    [basePool]
+  );
+  const lenAvailable = useMemo(
+    () => !!basePool && basePool.candidate_models.some((c) => c.max_context_bp != null),
+    [basePool]
+  );
+  const narrow: NarrowHandlers = {
+    organism,
+    setOrganism,
+    commercial,
+    setCommercial,
+    minLen,
+    setMinLen,
+    goToWant: () => setStep(2),
+    orgPicks,
+    lenAvailable,
+  };
 
   const Chip = ({ token, arr, set }: { token: string; arr: string[]; set: (v: string[]) => void }) => (
     <button className={`chip ${arr.includes(token) ? "on" : ""}`} onClick={() => toggle(arr, set, token)}>
@@ -523,7 +679,7 @@ function Wizard({ seed }: { seed?: ShareState | null }) {
             </label>
           </div>
           <div style={{ height: 18 }} />
-          <ResultView result={result} wrong={wrong} />
+          <ResultView result={result} wrong={wrong} narrow={narrow} />
           {result?.recommended_class && (
             <ShareBar state={{ have, want, organism: organism.trim(), commercial, tools }} />
           )}
@@ -540,6 +696,7 @@ function Wizard({ seed }: { seed?: ShareState | null }) {
                 setOrganism("");
                 setCommercial(false);
                 setToolsRaw("");
+                setMinLen(null);
               }}
             >
               Start over
