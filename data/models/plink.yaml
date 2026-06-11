@@ -1,0 +1,63 @@
+id: plink
+name: PLINK
+aliases: [plink, plink1.9, plink2]
+object_type: statistical_tool
+model_class: statistical_genetics_engine
+secondary_classes: []
+plain_language_summary: >
+  The workhorse toolkit for genotype data: QC, filtering, LD, relatedness,
+  PCA, and basic association testing across a cohort. PLINK 2 scales to biobank
+  data. It operates on genotype/phenotype tables, not on raw DNA sequence grammar.
+best_for:
+  - genotype QC, filtering, LD pruning, PCA, relatedness
+  - basic cohort association testing and data management
+  - preparing inputs for mixed-model GWAS tools
+not_for:
+  - reading a single FASTA/DNA sequence
+  - promoter/enhancer activity prediction
+  - sequence-based variant-effect prediction
+common_confusions:
+  - listed next to DNABERT/Enformer as if it were a sequence model
+  - expected to score a single sequence (wrong class entirely)
+wrong_tool_warning: >
+  PLINK is a statistical genetics toolkit. It needs cohort genotypes/phenotypes,
+  not a raw sequence. For sequence questions use a sequence model instead.
+input_types: [genotype_matrix, phenotype_table, covariate_table, vcf_variants]
+output_types: [association_statistics]
+organism_coverage: [human, any]
+modality: [genotype]
+max_context_bp: null
+architecture: genotype data toolkit + regression-based association (PLINK 1.9 / 2)
+parameter_count: null
+license:
+  code: GPL-3.0   # 2.0/COPYING read this session = GNU GPL v3; 2.0/COPYING.LESSER = LGPLv3 for the library
+commercial_use_status: allowed   # GPLv3 is copyleft: commercial use permitted; derivative redistribution must stay GPL
+clinical_use_status: not_for_clinical_use
+weights_available: "no"
+code_available: "yes"
+paper_url: https://gigascience.biomedcentral.com/articles/10.1186/s13742-015-0047-8
+repo_url: https://github.com/chrchang/plink-ng
+hf_url: null
+evidence_summary:
+  - Chang et al., GigaScience 2015 (PLINK 1.9 rewrite); Purcell et al., AJHG 2007 (original).
+  - GPLv3; the basis for the "allowed" commercial status (verify current terms).
+limitations:
+  - Basic association only; for relatedness/imbalance use REGENIE/SAIGE/BOLT-LMM.
+  - Not a sequence model; no notion of sequence grammar.
+safety_notes: [statistical-genetics category anchor]
+sources:
+  - url: https://gigascience.biomedcentral.com/articles/10.1186/s13742-015-0047-8
+    source_type: paper
+    date_accessed: "2026-06-09"
+  - url: https://www.cog-genomics.org/plink/
+    source_type: docs
+  - url: https://github.com/chrchang/plink-ng/blob/master/2.0/COPYING
+    source_type: license
+    date_accessed: "2026-06-09"
+    notes: '2.0/COPYING read this session = "GNU GENERAL PUBLIC LICENSE Version 3, 29 June 2007"; 2.0/COPYING.LESSER = LGPLv3. No root LICENSE file (so the GitHub SPDX detector reports none), but the COPYING files are unambiguous.'
+review_status: reviewed
+field_confidence:
+  model_class: high
+  license: high
+  commercial_use_status: high
+  clinical_use_status: high

@@ -1,0 +1,62 @@
+id: scgpt
+name: scGPT
+aliases: []
+object_type: model
+model_class: single_cell_foundation_model
+secondary_classes: []
+plain_language_summary: >
+  A single-cell foundation model trained on cell-by-gene expression. Produces
+  cell embeddings and supports annotation and perturbation tasks. It works on
+  expression matrices, not raw DNA sequence.
+best_for:
+  - cell-type annotation
+  - cell embeddings / integration
+  - perturbation prediction (fine-tuned)
+not_for:
+  - scoring a raw FASTA/DNA sequence
+  - GWAS association
+  - regulatory activity from sequence
+common_confusions:
+  - expected to take a DNA sequence (it takes an expression matrix)
+wrong_tool_warning: >
+  scGPT operates on single-cell expression matrices. For a DNA-sequence question
+  use a DNA language model or sequence-to-function predictor instead.
+input_types: [single_cell_matrix, expression_matrix]
+output_types: [embedding, annotation]
+organism_coverage: [human]
+modality: [expression]
+max_context_bp: null
+architecture: Transformer over gene-expression tokens
+parameter_count: null
+license:
+  code: MIT
+commercial_use_status: allowed
+clinical_use_status: not_for_clinical_use
+weights_available: "yes"
+code_available: "yes"
+paper_url: https://www.nature.com/articles/s41592-024-02201-0
+repo_url: https://github.com/bowang-lab/scGPT
+hf_url: null
+evidence_summary:
+  - A zero-shot evaluation (Genome Biology 2025, s13059-025-03574-x) found scGPT and
+    Geneformer underperform simpler embeddings in zero-shot settings.
+limitations:
+  - Zero-shot performance can trail simpler baselines; fine-tuning often needed.
+safety_notes: [research-use model metadata only]
+sources:
+  - url: https://www.nature.com/articles/s41592-024-02201-0
+    source_type: paper
+    date_accessed: "2026-06-09"
+  - url: https://link.springer.com/article/10.1186/s13059-025-03574-x
+    source_type: paper
+    notes: Zero-shot limitations of scGPT/Geneformer.
+  - url: https://github.com/bowang-lab/scGPT
+    source_type: license
+    date_accessed: "2026-06-09"
+    notes: MIT via GitHub SPDX, confirmed this session.
+review_status: reviewed
+field_confidence:
+  model_class: high
+  license: high
+  commercial_use_status: high
+  clinical_use_status: high

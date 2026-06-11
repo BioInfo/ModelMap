@@ -1,0 +1,37 @@
+id: genecorpus_30m
+name: Genecorpus-30M
+aliases: [genecorpus]
+object_type: dataset
+model_class: dataset_resource
+plain_language_summary: >
+  A corpus of roughly 30 million human single-cell transcriptomes assembled to
+  pretrain Geneformer. It is single-cell training data, not a model you run, and is
+  the reference example of a single-cell pretraining corpus.
+best_for:
+  - pretraining single-cell foundation models
+  - reference for single-cell corpus scale/composition
+not_for:
+  - being used as an inference model
+  - DNA sequence tasks (it is expression data)
+organisms: [human]
+modality: [single_cell_expression]
+assay_type: single_cell_rnaseq
+task_labels: [pretraining_corpus]
+split_strategy: not_applicable
+homology_aware_split: not_applicable
+version: "Geneformer release (Genecorpus-30M)"
+license_access: open_research
+known_overlap_with_training_data: high
+leakage_risk: high
+benchmark_usage: [geneformer]
+sources:
+  - url: https://www.nature.com/articles/s41586-023-06139-9
+    source_type: paper
+    date_accessed: "2026-06-09"
+    notes: Theodoris et al., Nature 2023; introduced Genecorpus-30M for Geneformer.
+  - url: https://huggingface.co/datasets/ctheodoris/Genecorpus-30M
+    source_type: docs
+review_status: draft
+field_confidence:
+  model_class: high
+  leakage_risk: medium

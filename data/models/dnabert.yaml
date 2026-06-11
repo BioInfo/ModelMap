@@ -1,0 +1,62 @@
+id: dnabert
+name: DNABERT
+aliases: [dnabert-1, DNABERT (original)]
+object_type: model
+model_class: dna_language_model
+secondary_classes: []
+plain_language_summary: >
+  The original BERT-style DNA language model: human genome, overlapping k-mer
+  tokenization, 512-token context. Largely superseded by DNABERT-2 (BPE, multispecies)
+  but kept here as a category anchor because the two are routinely confused.
+best_for:
+  - short-window human sequence embeddings
+  - fine-tuning for promoter/splice-site/TF-binding classification
+  - a historical DNA-LM baseline
+not_for:
+  - long-range context (capped near 512 k-mer tokens)
+  - assay/expression prediction out of the box
+  - cohort-level GWAS association
+common_confusions:
+  - cited as "DNABERT" when results actually come from DNABERT-2
+  - k-mer overlap mistaken for single-base resolution
+wrong_tool_warning: >
+  DNABERT is a short-context representation model. For long-range or multispecies
+  work use DNABERT-2 / NT; it is not a sequence-to-function or population tool.
+input_types: [dna_sequence, fasta_sequence]
+output_types: [embedding, likelihood]
+organism_coverage: [human]
+modality: [dna_sequence]
+max_context_bp: 512
+architecture: BERT encoder, overlapping k-mer tokenization (k=3..6)
+parameter_count: null
+tokenization: overlapping k-mer
+license:
+  code: Apache-2.0
+commercial_use_status: allowed
+clinical_use_status: not_for_clinical_use
+weights_available: "yes"
+code_available: "yes"
+paper_url: https://academic.oup.com/bioinformatics/article/37/15/2112/6128680
+repo_url: https://github.com/jerryji1993/DNABERT
+hf_url: null
+evidence_summary:
+  - Ji et al., Bioinformatics 2021; first BERT-style DNA LM, anchor for the DNABERT-2 confusion.
+limitations:
+  - Short context and k-mer tokenization; superseded by DNABERT-2 on most tasks.
+safety_notes: [category anchor to prevent version confusion]
+sources:
+  - url: https://academic.oup.com/bioinformatics/article/37/15/2112/6128680
+    source_type: paper
+    date_accessed: "2026-06-09"
+  - url: https://github.com/jerryji1993/DNABERT
+    source_type: github
+  - url: https://github.com/jerryji1993/DNABERT
+    source_type: license
+    date_accessed: "2026-06-09"
+    notes: Apache-2.0 via GitHub SPDX, confirmed this session.
+review_status: reviewed
+field_confidence:
+  model_class: high
+  license: high
+  commercial_use_status: high
+  clinical_use_status: high

@@ -1,0 +1,22 @@
+{
+  "name": "modelmap-web",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -p 3418",
+    "build": "next build --webpack",
+    "start": "next start -p 3418",
+    "sync-atlas": "cp ../exports/atlas.json data/atlas.json"
+  },
+  "dependencies": {
+    "next": "16.2.6",
+    "react": "19.2.6",
+    "react-dom": "19.2.6"
+  },
+  "devDependencies": {
+    "@types/node": "22.10.2",
+    "@types/react": "19.2.15",
+    "@types/react-dom": "19.2.0",
+    "typescript": "6.0.3"
+  }
+}

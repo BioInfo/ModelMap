@@ -1,0 +1,293 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://genomic-ai-atlas.org/schemas/model_card.schema.json",
+  "title": "Genomic AI Atlas Model/Tool Card",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "object_type",
+    "model_class",
+    "plain_language_summary",
+    "best_for",
+    "not_for",
+    "input_types",
+    "output_types",
+    "commercial_use_status",
+    "clinical_use_status",
+    "sources"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_.-]+$"
+    },
+    "name": {
+      "type": "string"
+    },
+    "aliases": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    },
+    "object_type": {
+      "type": "string",
+      "enum": [
+        "model",
+        "benchmark",
+        "dataset",
+        "workflow",
+        "statistical_tool",
+        "hosted_api",
+        "browser_track",
+        "paper",
+        "service"
+      ]
+    },
+    "model_class": {
+      "type": "string",
+      "enum": [
+        "dna_language_model",
+        "rna_language_model",
+        "sequence_to_function_predictor",
+        "variant_effect_predictor",
+        "generative_sequence_model",
+        "statistical_genetics_engine",
+        "single_cell_foundation_model",
+        "protein_language_model",
+        "multimodal_biology_model",
+        "benchmark_suite",
+        "dataset_resource",
+        "workflow_toolkit",
+        "hosted_api_service",
+        "unknown"
+      ]
+    },
+    "secondary_classes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "plain_language_summary": {
+      "type": "string"
+    },
+    "expert_summary": {
+      "type": "string"
+    },
+    "best_for": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "not_for": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "common_confusions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "wrong_tool_warning": {
+      "type": "string"
+    },
+    "input_types": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "output_types": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "organism_coverage": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "modality": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "max_context_bp": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "architecture": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "tokenization": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "parameter_count": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "pretraining_corpus": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "license": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "weights": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "data": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "api_terms": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": true
+    },
+    "commercial_use_status": {
+      "type": "string",
+      "enum": [
+        "allowed",
+        "restricted",
+        "prohibited",
+        "unclear"
+      ]
+    },
+    "clinical_use_status": {
+      "type": "string",
+      "enum": [
+        "not_for_clinical_use",
+        "research_only",
+        "clinical_decision_support_review_required",
+        "validated_clinical_tool",
+        "unknown"
+      ]
+    },
+    "weights_available": {
+      "type": "string",
+      "enum": [
+        "yes",
+        "no",
+        "api_only",
+        "unknown"
+      ]
+    },
+    "code_available": {
+      "type": "string",
+      "enum": [
+        "yes",
+        "no",
+        "unknown"
+      ]
+    },
+    "paper_url": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "repo_url": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "hf_url": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "evidence_summary": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "safety_notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "url",
+          "source_type"
+        ],
+        "properties": {
+          "url": {
+            "type": "string"
+          },
+          "source_type": {
+            "type": "string"
+          },
+          "date_accessed": {
+            "type": "string"
+          },
+          "notes": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "review_status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "needs_verification",
+        "reviewed",
+        "published",
+        "archived"
+      ]
+    }
+  },
+  "additionalProperties": true
+}

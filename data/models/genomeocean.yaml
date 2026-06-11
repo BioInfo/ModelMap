@@ -1,0 +1,62 @@
+id: genomeocean
+name: GenomeOcean
+aliases: [genome-ocean]
+object_type: model
+model_class: generative_sequence_model
+secondary_classes: [dna_language_model]
+plain_language_summary: >
+  A generative genomic foundation model trained at scale on metagenomic
+  (environmental microbial) sequence, optimized for efficient long-sequence
+  generation and representation. Microbial focus distinguishes it from the
+  human/eukaryote-centric DNA models.
+best_for:
+  - generative modeling of microbial/metagenomic sequence
+  - efficient long-sequence generation and embeddings
+  - representation learning on environmental genomes
+not_for:
+  - human cohort association testing
+  - clinical diagnosis
+  - pathogen design (out of scope, research-use only)
+common_confusions:
+  - assumed human-genome-centric (it is metagenomic/microbial)
+  - treated as an embedding-only model (it is generative)
+wrong_tool_warning: >
+  GenomeOcean generates microbial sequence. It is not a human regulatory predictor,
+  not a population tool, and generation is research-use only.
+input_types: [dna_sequence, text_prompt]
+output_types: [generated_sequence, embedding]
+organism_coverage: [microbial, metagenome]
+modality: [dna_sequence]
+max_context_bp: null
+architecture: decoder transformer trained on metagenomic corpora
+parameter_count: null
+license:
+  weights: BSD-3-Clause-LBNL   # HF cardData license = "bsd" (LBNL/DOE government-rights BSD grant); BSD permits commercial use
+commercial_use_status: allowed   # BSD is permissive; commercial use permitted
+clinical_use_status: not_for_clinical_use
+weights_available: "yes"
+code_available: "yes"
+paper_url: https://www.biorxiv.org/content/10.1101/2025.01.30.635558
+repo_url: https://github.com/jgi-genomes/GenomeOcean
+hf_url: https://huggingface.co/pGenomeOcean/GenomeOcean-4B
+evidence_summary:
+  - Zhou et al. 2025 (bioRxiv); efficient generative genome model trained on metagenomic data.
+limitations:
+  - Microbial/metagenomic training; not validated on human regulatory tasks.
+  - Generative outputs require validation.
+safety_notes: [generative class; microbial focus, research-use only]
+sources:
+  - url: https://www.biorxiv.org/content/10.1101/2025.01.30.635558
+    source_type: paper
+    date_accessed: "2026-06-09"
+    notes: Verify exact bioRxiv DOI/version at curation time.
+  - url: https://huggingface.co/pGenomeOcean/GenomeOcean-4B
+    source_type: license
+    date_accessed: "2026-06-09"
+    notes: HF API cardData.license = "bsd" (tag "license:bsd"), read this session. LBNL/DOE government-rights BSD grant; BSD is commercial-permissive.
+review_status: reviewed
+field_confidence:
+  model_class: high
+  license: high
+  commercial_use_status: high
+  clinical_use_status: high

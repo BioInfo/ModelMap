@@ -1,0 +1,33 @@
+id: bend
+name: BEND
+aliases: [Benchmarking DNA Language models]
+object_type: benchmark
+model_class: benchmark_suite
+plain_language_summary: >
+  A benchmark that evaluates DNA language models on biologically meaningful
+  human-genome tasks (gene finding, enhancer annotation, chromatin, variant effects,
+  CpG methylation). Use it to compare DNA-LMs on realistic biology, not to run your
+  own sequence.
+best_for:
+  - comparing DNA-LMs on realistic human-genome tasks
+  - assessing long- and short-range biological tasks together
+not_for:
+  - being run on your own sequence (it scores models, not data)
+  - producing a single universal "best model"
+task_families: [gene_finding, enhancer_annotation, chromatin_accessibility, variant_effect, cpg_methylation]
+organisms: [human]
+modalities: [dna_sequence]
+evaluation_regimes: [linear_probe, supervised_head]
+model_classes_evaluated: [dna_language_model, sequence_to_function_predictor]
+metrics: [task-specific (AUROC, correlation, accuracy)]
+limitations:
+  - Per-task numeric tables require primary extraction before publication.
+sources:
+  - url: https://arxiv.org/abs/2311.12570
+    source_type: preprint
+    date_accessed: "2026-06-09"
+    notes: ICLR 2024; biologically meaningful DNA-LM tasks. Verified in landscape sweep.
+review_status: reviewed
+field_confidence:
+  model_class: high
+  numeric_claims: not_applicable   # descriptive anchor: lists task families + metric names, no per-task scores surfaced (facts verified in landscape sweep)

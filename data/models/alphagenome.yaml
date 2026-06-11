@@ -1,0 +1,56 @@
+id: alphagenome
+name: AlphaGenome
+aliases: []
+object_type: hosted_api
+model_class: variant_effect_predictor
+secondary_classes: [sequence_to_function_predictor]
+plain_language_summary: >
+  DeepMind's multimodal regulatory model. Takes up to 1 Mb of DNA and predicts
+  functional tracks at single-base resolution, including variant effects.
+  Access is via a hosted API, not open weights.
+best_for:
+  - regulatory variant-effect scoring
+  - multimodal track prediction from long sequence
+not_for:
+  - clinical diagnosis or patient-specific decisions
+  - commercial use without confirming the API terms
+  - cohort association testing
+common_confusions:
+  - assumed to be open weights (it is API-only)
+  - assumed clinically validated (it is not)
+wrong_tool_warning: >
+  AlphaGenome is an API-only predictor. Do not treat its outputs as clinical
+  evidence, and verify the API terms before any commercial use.
+input_types: [dna_sequence, genomic_interval, vcf_variants]
+output_types: [variant_effect_score, regulatory_track, expression_prediction]
+organism_coverage: [human, mouse]
+modality: [dna_sequence]
+max_context_bp: 1000000
+architecture: deep learning, single-base-resolution multimodal track prediction
+parameter_count: null
+commercial_use_status: restricted
+clinical_use_status: not_for_clinical_use
+weights_available: api_only
+code_available: "yes"
+paper_url: https://www.nature.com/articles/s41586-025-10014-0
+repo_url: https://github.com/google-deepmind/alphagenome
+hf_url: null
+evidence_summary:
+  - Nature (Jan 2026) reports single-base multimodal track + variant-effect prediction.
+limitations:
+  - API-gated; throughput and terms depend on the hosted service.
+  - Commercial/clinical terms require a primary read before relying on them.
+safety_notes: [research-use model metadata only]
+sources:
+  - url: https://www.nature.com/articles/s41586-025-10014-0
+    source_type: paper
+    date_accessed: "2026-06-09"
+  - url: https://www.alphagenomedocs.com/
+    source_type: docs
+    notes: Official API docs; confirm terms of use here.
+review_status: draft
+field_confidence:
+  model_class: high
+  license: low                 # API terms not fetched; commercial set to restricted as conservative
+  commercial_use_status: low
+  clinical_use_status: high

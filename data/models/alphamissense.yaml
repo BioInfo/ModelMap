@@ -1,0 +1,64 @@
+id: alphamissense
+name: AlphaMissense
+aliases: [alphamissense]
+object_type: model
+model_class: variant_effect_predictor
+secondary_classes: [protein_language_model]
+plain_language_summary: >
+  DeepMind's pathogenicity predictor for missense (protein-coding amino-acid-changing)
+  variants, building on AlphaFold structural context. It scores how damaging a
+  coding substitution is. It does NOT score non-coding/regulatory variants and is
+  explicitly research-use, not clinical.
+best_for:
+  - prioritizing missense (coding) variants by predicted pathogenicity
+  - proteome-wide pathogenicity lookups from released predictions
+  - filtering coding variant lists for follow-up
+not_for:
+  - non-coding / regulatory variant effects (wrong variant class)
+  - cohort-level GWAS association
+  - clinical interpretation or diagnosis
+common_confusions:
+  - applied to non-coding variants (it is missense/coding only)
+  - treated as a validated clinical classifier (it is research-use)
+wrong_tool_warning: >
+  AlphaMissense scores coding missense variants only. For regulatory/non-coding
+  variants use a sequence-based regulatory VEP; for cohort association use a
+  statistical genetics engine. Not for clinical use.
+input_types: [protein_variant, vcf_variants]
+output_types: [variant_effect_score]
+organism_coverage: [human]
+modality: [protein_sequence, dna_sequence]
+max_context_bp: null
+architecture: AlphaFold-derived model fine-tuned for missense pathogenicity
+parameter_count: null
+license:
+  code: Apache-2.0              # repo code (GitHub SPDX, confirmed this session)
+  predictions: CC-BY-NC-SA-4.0  # released prediction database is non-commercial
+commercial_use_status: restricted
+clinical_use_status: not_for_clinical_use
+weights_available: api_only
+code_available: "yes"
+paper_url: https://www.science.org/doi/10.1126/science.adg7492
+repo_url: https://github.com/google-deepmind/alphamissense
+hf_url: null
+evidence_summary:
+  - Cheng et al., Science 2023; proteome-wide missense pathogenicity from AlphaFold context.
+  - Released predictions are CC BY-NC-SA; authors state research-use, not clinical.
+limitations:
+  - Coding missense only; silent on non-coding/regulatory variation.
+  - Predictions are not validated clinical classifications.
+safety_notes: [coding-vs-regulatory variant anchor; research-use only]
+sources:
+  - url: https://www.science.org/doi/10.1126/science.adg7492
+    source_type: paper
+    date_accessed: "2026-06-09"
+  - url: https://github.com/google-deepmind/alphamissense
+    source_type: license
+    date_accessed: "2026-06-09"
+    notes: Code Apache-2.0 (SPDX); README flags a separately-licensed predictions Database (CC BY-NC-SA, non-commercial). Read this session.
+review_status: reviewed
+field_confidence:
+  model_class: high
+  license: high
+  commercial_use_status: high
+  clinical_use_status: high

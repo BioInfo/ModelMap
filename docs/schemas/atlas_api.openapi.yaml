@@ -1,0 +1,112 @@
+openapi: 3.1.0
+info:
+  title: Genomic AI Atlas API
+  version: 0.1.0
+  description: Agent-readable API for genomic AI model triage, wrong-tool detection, recommendation, and evidence retrieval.
+paths:
+  /triage:
+    post:
+      summary: Classify a user problem into method classes.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [user_goal]
+              properties:
+                user_goal:
+                  type: string
+                input_type:
+                  type: string
+                organism:
+                  type: string
+                sequence_length_bp:
+                  type: integer
+                constraints:
+                  type: object
+      responses:
+        '200':
+          description: Triage result
+  /wrong-tool-check:
+    post:
+      summary: Detect category mismatches between user goal and candidate tools.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [user_goal, candidate_tools]
+              properties:
+                user_goal:
+                  type: string
+                candidate_tools:
+                  type: array
+                  items:
+                    type: string
+                input_type:
+                  type: string
+      responses:
+        '200':
+          description: Wrong-tool analysis
+  /recommend:
+    post:
+      summary: Recommend model classes and candidate models for a structured use case.
+      responses:
+        '200':
+          description: Recommendation
+  /compare:
+    post:
+      summary: Compare models across schema fields and benchmark evidence.
+      responses:
+        '200':
+          description: Comparison
+  /models:
+    get:
+      summary: Search model/tool cards.
+      responses:
+        '200':
+          description: Model list
+  /models/{id}:
+    get:
+      summary: Get one model/tool card.
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Model card
+  /benchmarks:
+    get:
+      summary: Search benchmark cards.
+      responses:
+        '200':
+          description: Benchmark list
+  /datasets:
+    get:
+      summary: Search dataset cards.
+      responses:
+        '200':
+          description: Dataset list
+  /evidence:
+    get:
+      summary: Retrieve benchmark evidence records.
+      responses:
+        '200':
+          description: Evidence records
+  /explain-category/{id}:
+    get:
+      summary: Explain a model/tool class in plain language.
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Category explanation

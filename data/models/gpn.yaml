@@ -1,0 +1,102 @@
+id: gpn
+name: Genomic Pre-trained Network (GPN)
+aliases:
+- GPN
+object_type: model
+model_class: dna_language_model
+secondary_classes:
+- variant_effect_predictor
+plain_language_summary: GPN is a neural network pretrained on raw DNA sequence that learns
+  to score the functional impact of genetic variants across a genome. It is trained without
+  labels and can be applied to any species with a reference genome, and it has been used to
+  outperform conservation-based methods for variant effect prediction in Arabidopsis thaliana.
+expert_summary: An unsupervised DNA language model (BERT-style) pretrained on reference genomes
+  that produces variant effect scores via the likelihood ratio between alternate and reference
+  alleles. The published Arabidopsis model is trained on unaligned genomes of A. thaliana
+  and seven Brassicales species, and the repository provides code to train GPN for arbitrary
+  species from DNA sequence alone. The model also learns gene structure and DNA motifs without
+  supervision, and predictions for A. thaliana are visualized as sequence logos in the UCSC
+  Genome Browser.
+best_for:
+- Genome-wide variant effect prediction in species with a reference genome but limited functional
+  genomics data
+- Noncoding and coding variant prioritization as an alternative to conservation scores like
+  phyloP/phastCons
+- Cross-species transfer by retraining on a new genome
+not_for:
+- Population-level genotype-phenotype association testing (GWAS)
+- Clinical interpretation of rare disease variants in patients
+- Tasks requiring a calibrated functional genomics readout without fine-tuning
+common_confusions:
+- Confusing GPN with a supervised sequence-to-function model like DeepSEA or Enformer — GPN
+  is unsupervised and does not require functional genomics labels
+- Treating GPN as a protein language model such as ESM — GPN reads nucleotides, not amino
+  acids
+wrong_tool_warning: Do not use GPN's raw embedding or likelihood score as a validated clinical
+  variant interpretation. GPN is a research model trained on reference genomes; for population-level
+  association testing use a proper statistical genetics engine, and for clinical reporting
+  use a validated clinical interpreter.
+input_types:
+- DNA sequence (reference genome)
+output_types:
+- variant effect scores (log-likelihood ratios of alternate vs. reference alleles)
+- sequence embeddings
+organism_coverage:
+- Arabidopsis thaliana (published)
+- seven Brassicales species (training)
+- any species with a reference genome (trainable, per authors)
+modality:
+- dna
+max_context_bp: null
+architecture: BERT-style unsupervised DNA language model (transformer); specific parameter
+  count and context window not stated in the provided sources
+tokenization: DNA sequence tokenization (nucleotide-level); exact tokenization scheme not
+  detailed in the provided sources
+parameter_count: null
+pretraining_corpus: Unaligned reference genomes of Arabidopsis thaliana and seven related
+  Brassicales species
+license:
+  code: MIT   # repo LICENSE read this session = MIT
+commercial_use_status: allowed   # MIT is permissive; commercial use permitted
+clinical_use_status: not_for_clinical_use
+weights_available: 'yes'
+code_available: 'yes'
+paper_url: https://www.pnas.org/doi/10.1073/pnas.2311219120
+repo_url: https://github.com/songlab-cal/gpn
+hf_url: null
+evidence_summary:
+- GPN is introduced in a PNAS publication (Benegas et al.) as a DNA language model pretrained
+  on Arabidopsis and Brassicales genomes that predicts variant effects without supervision,
+  outperforming phyloP and phastCons when evaluated against 1001 Genomes Project allele frequencies
+  and GWAS hits. The songlab-cal/gpn GitHub repository provides code to train GPN for any
+  species from DNA sequence alone, hosts a LICENSE file (terms not retrieved here), and links
+  to a UCSC Genome Browser track for A. thaliana predictions. A more recent commit in the
+  repository references a Sorghum gene expression prediction application (Groover et al.,
+  Nature Biotechnology 2026), indicating GPN is also being used for cis-regulatory variant
+  and expression prediction in crops.
+limitations:
+- Performance is demonstrated primarily in Arabidopsis thaliana; transfer to other species
+  requires retraining
+- Variant effect score is a model-derived likelihood ratio, not a validated clinical or functional
+  assay readout
+- Trained on reference genomes, so it may not capture population-level variation directly
+- Does not replace GWAS fine-mapping or population-level statistical association tests
+safety_notes:
+- Predictions are research-grade and not validated for clinical variant interpretation
+sources:
+- url: https://www.pnas.org/doi/10.1073/pnas.2311219120
+  source_type: web
+  date_accessed: '2026-06-09'
+- url: https://github.com/songlab-cal/gpn
+  source_type: repo
+  date_accessed: '2026-06-09'
+- url: https://github.com/songlab-cal/gpn/blob/main/LICENSE
+  source_type: license
+  date_accessed: '2026-06-09'
+  notes: LICENSE text read this session = MIT (commercial use permitted).
+review_status: reviewed
+field_confidence:
+  model_class: high
+  license: high
+  commercial_use_status: high
+  clinical_use_status: high

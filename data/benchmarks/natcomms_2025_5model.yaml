@@ -1,0 +1,35 @@
+id: natcomms_2025_5model
+name: Nature Communications 2025 unbiased genomic-LM benchmark
+aliases: [natcomms-5model-benchmark]
+object_type: benchmark
+model_class: benchmark_suite
+plain_language_summary: >
+  An independent, "unbiased" benchmark comparing five genomic language models
+  (DNABERT-2, Nucleotide Transformer v2, HyenaDNA, Caduceus-Ph, GROVER) across
+  genomic and genetic tasks. Valuable because it is third-party and head-to-head.
+  Use it to compare these specific models, not to run your own sequence.
+best_for:
+  - third-party head-to-head comparison of named DNA-LMs
+  - separating genomic-task from genetic-task performance
+not_for:
+  - being run on your own sequence (it scores models, not data)
+  - models outside its five-model set
+task_families: [genomic_tasks, genetic_tasks, classification]
+organisms: [human]
+modalities: [dna_sequence]
+evaluation_regimes: [probe, fine_tuning]
+model_classes_evaluated: [dna_language_model]
+models_evaluated: [dnabert_2, nucleotide_transformer_v2, hyena_dna, caduceus, grover]
+metrics: [task-specific (accuracy, correlation, AUROC)]
+limitations:
+  - Caduceus-Ph and GROVER variants; map exact checkpoints at curation time.
+  - Per-task numeric tables require primary extraction.
+sources:
+  - url: https://www.nature.com/articles/s41467-025-65823-8
+    source_type: paper
+    date_accessed: "2026-06-09"
+    notes: Nov 2025; unbiased 5-model benchmark. Verified in landscape sweep.
+review_status: reviewed
+field_confidence:
+  model_class: high
+  numeric_claims: not_applicable   # descriptive anchor: lists task families + metric names, no per-task scores surfaced (facts verified in landscape sweep)

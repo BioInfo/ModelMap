@@ -1,0 +1,63 @@
+id: caduceus
+name: Caduceus
+aliases: [caduceus]
+object_type: model
+model_class: dna_language_model
+secondary_classes: []
+plain_language_summary: >
+  A DNA language model built on a bidirectional Mamba (state-space) backbone that
+  is reverse-complement equivariant by construction. Trades the transformer's
+  quadratic attention for long-range scaling, producing embeddings/likelihoods you
+  fine-tune for a downstream task.
+best_for:
+  - long-range sequence embeddings and representation learning
+  - fine-tuning backbone for variant/regulatory downstream tasks
+  - reverse-complement-aware modeling of human DNA
+not_for:
+  - out-of-the-box expression/assay prediction (needs a downstream head)
+  - cohort-level GWAS association
+  - clinical variant calls without validation
+common_confusions:
+  - expected to output calibrated assay values directly (it outputs representations)
+  - compared head-to-head with Enformer/Borzoi as if same class
+wrong_tool_warning: >
+  Caduceus produces representations/likelihoods, not assay outputs or population
+  statistics. You add a task head; it is not a sequence-to-function predictor.
+input_types: [dna_sequence, fasta_sequence]
+output_types: [embedding, likelihood]
+organism_coverage: [human]
+modality: [dna_sequence]
+max_context_bp: 131072
+architecture: bidirectional Mamba (state-space), reverse-complement equivariant
+parameter_count: null
+license:
+  code: Apache-2.0
+commercial_use_status: allowed
+clinical_use_status: not_for_clinical_use
+weights_available: "yes"
+code_available: "yes"
+paper_url: https://arxiv.org/abs/2403.03234
+repo_url: https://github.com/kuleshov-group/caduceus
+hf_url: https://huggingface.co/kuleshov-group
+evidence_summary:
+  - Schiff et al. 2024; introduces RC-equivariant Mamba DNA LM with long-context scaling.
+limitations:
+  - A backbone, not a task model; needs fine-tuning/heads for concrete predictions.
+  - Pretraining is human-centric; cross-species transfer uncertain.
+safety_notes: [research-use model metadata only]
+sources:
+  - url: https://arxiv.org/abs/2403.03234
+    source_type: paper
+    date_accessed: "2026-06-09"
+  - url: https://github.com/kuleshov-group/caduceus
+    source_type: github
+  - url: https://github.com/kuleshov-group/caduceus
+    source_type: license
+    date_accessed: "2026-06-09"
+    notes: Apache-2.0 via GitHub SPDX, confirmed this session.
+review_status: reviewed
+field_confidence:
+  model_class: high
+  license: high
+  commercial_use_status: high
+  clinical_use_status: high

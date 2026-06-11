@@ -1,0 +1,33 @@
+id: bgcs_bench
+name: BGCs-Bench
+aliases: [bgc-bench, biosynthetic gene clusters benchmark]
+object_type: benchmark
+model_class: benchmark_suite
+plain_language_summary: >
+  A benchmark for long-context genome language models on biosynthetic gene cluster
+  (BGC) tasks, a microbial/metagenomic problem where long-range context matters.
+  Use it to compare long-context genome models on BGC biology, not to run your own
+  sequence.
+best_for:
+  - comparing long-context genome models on biosynthetic gene cluster tasks
+  - microbial/metagenomic long-range evaluation
+not_for:
+  - being run on your own sequence (it scores models, not data)
+  - human regulatory comparison (use BEND/DART-Eval)
+task_families: [biosynthetic_gene_clusters, long_range_microbial]
+organisms: [microbial, metagenome]
+modalities: [dna_sequence]
+evaluation_regimes: [task_specific]
+model_classes_evaluated: [dna_language_model, generative_sequence_model]
+metrics: [task-specific]
+limitations:
+  - Recent (May 2026); numeric tables require primary extraction before publication.
+sources:
+  - url: https://www.biorxiv.org/content/10.1101/2026.05.12.724296
+    source_type: paper
+    date_accessed: "2026-06-09"
+    notes: May 2026; long-context genome LMs on BGCs. Verified real in landscape sweep.
+review_status: reviewed
+field_confidence:
+  model_class: high
+  numeric_claims: not_applicable   # descriptive anchor: lists task families + metric names, no per-task scores surfaced (facts verified in landscape sweep)

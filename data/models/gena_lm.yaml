@@ -1,0 +1,64 @@
+id: gena_lm
+name: GENA-LM
+aliases: [gena-lm, GENA_LM]
+object_type: model
+model_class: dna_language_model
+secondary_classes: []
+plain_language_summary: >
+  A BERT-family DNA language model from AIRI trained on the human T2T genome with
+  BPE tokenization, which lets it cover long inputs at modest token counts.
+  Produces embeddings/likelihoods for downstream fine-tuning.
+best_for:
+  - long-input human sequence embeddings via BPE tokenization
+  - fine-tuning backbone for promoter/splice/enhancer classification
+  - a DNA-LM baseline alongside DNABERT-2 and NT
+not_for:
+  - out-of-the-box assay/expression prediction
+  - cohort-level GWAS association
+  - clinical variant interpretation
+common_confusions:
+  - compared as if interchangeable with sequence-to-function predictors
+  - BPE token span confused with single-base resolution
+wrong_tool_warning: >
+  GENA-LM emits representations, not assay values or population statistics. Add a
+  downstream head; it is not a sequence-to-function or statistical-genetics tool.
+input_types: [dna_sequence, fasta_sequence]
+output_types: [embedding, likelihood]
+organism_coverage: [human]
+modality: [dna_sequence]
+max_context_bp: 36000
+architecture: BERT-family transformer, BPE tokenization (T2T pretraining)
+parameter_count: null
+tokenization: byte-pair encoding (BPE)
+license:
+  code: MIT
+commercial_use_status: allowed
+clinical_use_status: not_for_clinical_use
+weights_available: "yes"
+code_available: "yes"
+paper_url: https://academic.oup.com/nar/article/doi/10.1093/nar/gkae1310
+repo_url: https://github.com/AIRI-Institute/GENA_LM
+hf_url: https://huggingface.co/AIRI-Institute/gena-lm-bert-base-t2t
+evidence_summary:
+  - Fishman et al.; BPE-tokenized open-genome DNA LM with long effective context.
+limitations:
+  - Human-centric pretraining; cross-species transfer uncertain.
+  - BPE spans trade base-resolution for context length.
+safety_notes: [research-use model metadata only]
+sources:
+  - url: https://github.com/AIRI-Institute/GENA_LM
+    source_type: github
+    date_accessed: "2026-06-09"
+  - url: https://academic.oup.com/nar/article/doi/10.1093/nar/gkae1310
+    source_type: paper
+    notes: Verify exact NAR citation/DOI at curation time.
+  - url: https://github.com/AIRI-Institute/GENA_LM/blob/main/LICENSE
+    source_type: license
+    date_accessed: "2026-06-09"
+    notes: MIT (GitHub-detected SPDX), confirmed this session.
+review_status: reviewed
+field_confidence:
+  model_class: high
+  license: high
+  commercial_use_status: high
+  clinical_use_status: high

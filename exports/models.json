@@ -1,0 +1,2667 @@
+[
+  {
+    "id": "alphagenome",
+    "name": "AlphaGenome",
+    "aliases": [],
+    "object_type": "hosted_api",
+    "model_class": "variant_effect_predictor",
+    "secondary_classes": [
+      "sequence_to_function_predictor"
+    ],
+    "plain_language_summary": "DeepMind's multimodal regulatory model. Takes up to 1 Mb of DNA and predicts functional tracks at single-base resolution, including variant effects. Access is via a hosted API, not open weights.\n",
+    "best_for": [
+      "regulatory variant-effect scoring",
+      "multimodal track prediction from long sequence"
+    ],
+    "not_for": [
+      "clinical diagnosis or patient-specific decisions",
+      "commercial use without confirming the API terms",
+      "cohort association testing"
+    ],
+    "common_confusions": [
+      "assumed to be open weights (it is API-only)",
+      "assumed clinically validated (it is not)"
+    ],
+    "wrong_tool_warning": "AlphaGenome is an API-only predictor. Do not treat its outputs as clinical evidence, and verify the API terms before any commercial use.\n",
+    "input_types": [
+      "dna_sequence",
+      "genomic_interval",
+      "vcf_variants"
+    ],
+    "output_types": [
+      "variant_effect_score",
+      "regulatory_track",
+      "expression_prediction"
+    ],
+    "organism_coverage": [
+      "human",
+      "mouse"
+    ],
+    "modality": [
+      "dna_sequence"
+    ],
+    "max_context_bp": 1000000,
+    "architecture": "deep learning, single-base-resolution multimodal track prediction",
+    "parameter_count": null,
+    "commercial_use_status": "restricted",
+    "clinical_use_status": "not_for_clinical_use",
+    "weights_available": "api_only",
+    "code_available": "yes",
+    "paper_url": "https://www.nature.com/articles/s41586-025-10014-0",
+    "repo_url": "https://github.com/google-deepmind/alphagenome",
+    "hf_url": null,
+    "evidence_summary": [
+      "Nature (Jan 2026) reports single-base multimodal track + variant-effect prediction."
+    ],
+    "limitations": [
+      "API-gated; throughput and terms depend on the hosted service.",
+      "Commercial/clinical terms require a primary read before relying on them."
+    ],
+    "safety_notes": [
+      "research-use model metadata only"
+    ],
+    "sources": [
+      {
+        "url": "https://www.nature.com/articles/s41586-025-10014-0",
+        "source_type": "paper",
+        "date_accessed": "2026-06-09"
+      },
+      {
+        "url": "https://www.alphagenomedocs.com/",
+        "source_type": "docs",
+        "notes": "Official API docs; confirm terms of use here."
+      }
+    ],
+    "review_status": "draft",
+    "field_confidence": {
+      "model_class": "high",
+      "license": "low",
+      "commercial_use_status": "low",
+      "clinical_use_status": "high"
+    }
+  },
+  {
+    "id": "alphamissense",
+    "name": "AlphaMissense",
+    "aliases": [
+      "alphamissense"
+    ],
+    "object_type": "model",
+    "model_class": "variant_effect_predictor",
+    "secondary_classes": [
+      "protein_language_model"
+    ],
+    "plain_language_summary": "DeepMind's pathogenicity predictor for missense (protein-coding amino-acid-changing) variants, building on AlphaFold structural context. It scores how damaging a coding substitution is. It does NOT score non-coding/regulatory variants and is explicitly research-use, not clinical.\n",
+    "best_for": [
+      "prioritizing missense (coding) variants by predicted pathogenicity",
+      "proteome-wide pathogenicity lookups from released predictions",
+      "filtering coding variant lists for follow-up"
+    ],
+    "not_for": [
+      "non-coding / regulatory variant effects (wrong variant class)",
+      "cohort-level GWAS association",
+      "clinical interpretation or diagnosis"
+    ],
+    "common_confusions": [
+      "applied to non-coding variants (it is missense/coding only)",
+      "treated as a validated clinical classifier (it is research-use)"
+    ],
+    "wrong_tool_warning": "AlphaMissense scores coding missense variants only. For regulatory/non-coding variants use a sequence-based regulatory VEP; for cohort association use a statistical genetics engine. Not for clinical use.\n",
+    "input_types": [
+      "protein_variant",
+      "vcf_variants"
+    ],
+    "output_types": [
+      "variant_effect_score"
+    ],
+    "organism_coverage": [
+      "human"
+    ],
+    "modality": [
+      "protein_sequence",
+      "dna_sequence"
+    ],
+    "max_context_bp": null,
+    "architecture": "AlphaFold-derived model fine-tuned for missense pathogenicity",
+    "parameter_count": null,
+    "license": {
+      "code": "Apache-2.0",
+      "predictions": "CC-BY-NC-SA-4.0"
+    },
+    "commercial_use_status": "restricted",
+    "clinical_use_status": "not_for_clinical_use",
+    "weights_available": "api_only",
+    "code_available": "yes",
+    "paper_url": "https://www.science.org/doi/10.1126/science.adg7492",
+    "repo_url": "https://github.com/google-deepmind/alphamissense",
+    "hf_url": null,
+    "evidence_summary": [
+      "Cheng et al., Science 2023; proteome-wide missense pathogenicity from AlphaFold context.",
+      "Released predictions are CC BY-NC-SA; authors state research-use, not clinical."
+    ],
+    "limitations": [
+      "Coding missense only; silent on non-coding/regulatory variation.",
+      "Predictions are not validated clinical classifications."
+    ],
+    "safety_notes": [
+      "coding-vs-regulatory variant anchor; research-use only"
+    ],
+    "sources": [
+      {
+        "url": "https://www.science.org/doi/10.1126/science.adg7492",
+        "source_type": "paper",
+        "date_accessed": "2026-06-09"
+      },
+      {
+        "url": "https://github.com/google-deepmind/alphamissense",
+        "source_type": "license",
+        "date_accessed": "2026-06-09",
+        "notes": "Code Apache-2.0 (SPDX); README flags a separately-licensed predictions Database (CC BY-NC-SA, non-commercial). Read this session."
+      }
+    ],
+    "review_status": "reviewed",
+    "field_confidence": {
+      "model_class": "high",
+      "license": "high",
+      "commercial_use_status": "high",
+      "clinical_use_status": "high"
+    }
+  },
+  {
+    "id": "bolt_lmm",
+    "name": "BOLT-LMM",
+    "aliases": [
+      "bolt-lmm",
+      "bolt"
+    ],
+    "object_type": "statistical_tool",
+    "model_class": "statistical_genetics_engine",
+    "secondary_classes": [],
+    "plain_language_summary": "A scalable linear mixed-model method for GWAS of quantitative traits in large cohorts, using a Bayesian mixed model to boost power while controlling structure and relatedness. Operates on cohort genotypes/phenotypes, not on raw sequence.\n",
+    "best_for": [
+      "large-cohort GWAS of quantitative traits",
+      "controlling relatedness and population structure",
+      "power gains via Bayesian mixed-model association"
+    ],
+    "not_for": [
+      "reading a single FASTA/DNA sequence",
+      "promoter/enhancer activity prediction",
+      "sequence-based variant-effect prediction"
+    ],
+    "common_confusions": [
+      "listed beside sequence models as if interchangeable",
+      "applied to severely imbalanced binary traits (SAIGE fits better)"
+    ],
+    "wrong_tool_warning": "BOLT-LMM is a statistical genetics engine for cohorts. It needs genotypes and phenotypes, not a raw sequence, and is tuned for quantitative traits.\n",
+    "input_types": [
+      "genotype_matrix",
+      "phenotype_table",
+      "covariate_table"
+    ],
+    "output_types": [
+      "association_statistics"
+    ],
+    "organism_coverage": [
+      "human"
+    ],
+    "modality": [
+      "genotype"
+    ],
+    "max_context_bp": null,
+    "architecture": "Bayesian linear mixed model (BOLT-LMM / BOLT-REML)",
+    "parameter_count": null,
+    "license": {
+      "code": "GPL-3.0"
+    },
+    "commercial_use_status": "allowed",
+    "clinical_use_status": "not_for_clinical_use",
+    "weights_available": "no",
+    "code_available": "yes",
+    "paper_url": "https://www.nature.com/articles/ng.3190",
+    "repo_url": "https://alkesgroup.broadinstitute.org/BOLT-LMM/",
+    "hf_url": null,
+    "evidence_summary": [
+      "Loh et al., Nature Genetics 2015; scalable mixed-model association for large cohorts."
+    ],
+    "limitations": [
+      "Tuned for quantitative traits; case-control imbalance is better served by SAIGE."
+    ],
+    "safety_notes": [
+      "statistical-genetics category anchor"
+    ],
+    "sources": [
+      {
+        "url": "https://www.nature.com/articles/ng.3190",
+        "source_type": "paper",
+        "date_accessed": "2026-06-09"
+      },
+      {
+        "url": "https://alkesgroup.broadinstitute.org/BOLT-LMM/BOLT-LMM_manual.html",
+        "source_type": "docs",
+        "date_accessed": "2026-06-09",
+        "notes": "Manual License section: source licensed under GPLv3 (Dec 8, 2014). Read this session."
+      }
+    ],
+    "review_status": "reviewed",
+    "field_confidence": {
+      "model_class": "high",
+      "license": "high",
+      "commercial_use_status": "high",
+      "clinical_use_status": "high"
+    }
+  },
+  {
+    "id": "borzoi",
+    "name": "Borzoi",
+    "aliases": [
+      "borzoi"
+    ],
+    "object_type": "model",
+    "model_class": "sequence_to_function_predictor",
+    "secondary_classes": [
+      "variant_effect_predictor"
+    ],
+    "plain_language_summary": "Calico's successor to Enformer. Predicts RNA-seq coverage (and other regulatory tracks) directly from DNA sequence across a long receptive field, so it reads expression and splicing signal that stop-at-CAGE models miss. The current go-to anchor for \"I have a sequence and want a functional/RNA readout.\"\n",
+    "best_for": [
+      "predicting RNA-seq coverage and regulatory tracks from sequence",
+      "regulatory/expression variant-effect scoring from sequence",
+      "human/mouse enhancer, promoter, and splicing signal"
+    ],
+    "not_for": [
+      "cohort-level GWAS association",
+      "clinical diagnosis",
+      "organisms/assays far outside its training set"
+    ],
+    "common_confusions": [
+      "treated as interchangeable with DNA language models (different class)",
+      "used for population association (wrong class entirely)"
+    ],
+    "wrong_tool_warning": "Borzoi maps a sequence to predicted assay tracks. It is not a population association tool and not a clinical diagnostic.\n",
+    "input_types": [
+      "dna_sequence",
+      "genomic_interval"
+    ],
+    "output_types": [
+      "expression_prediction",
+      "regulatory_track",
+      "variant_effect_score"
+    ],
+    "organism_coverage": [
+      "human",
+      "mouse"
+    ],
+    "modality": [
+      "dna_sequence"
+    ],
+    "max_context_bp": 524288,
+    "architecture": "U-Net-style CNN+transformer trunk over a ~500kb input window",
+    "parameter_count": null,
+    "license": {
+      "code": "Apache-2.0"
+    },
+    "commercial_use_status": "allowed",
+    "clinical_use_status": "not_for_clinical_use",
+    "weights_available": "yes",
+    "code_available": "yes",
+    "paper_url": "https://www.nature.com/articles/s41588-024-02053-6",
+    "repo_url": "https://github.com/calico/borzoi",
+    "hf_url": null,
+    "evidence_summary": [
+      "Nature Genetics 2025 (Linder et al.); extends Enformer to RNA-seq coverage prediction.",
+      "Frequently the regulatory-prediction baseline in 2025 sequence-model benchmarks."
+    ],
+    "limitations": [
+      "Bounded by training assays/cell types; transfer outside human/mouse is uncertain.",
+      "Track predictions are not calibrated clinical evidence."
+    ],
+    "safety_notes": [
+      "research-use model metadata only"
+    ],
+    "sources": [
+      {
+        "url": "https://www.nature.com/articles/s41588-024-02053-6",
+        "source_type": "paper",
+        "date_accessed": "2026-06-09"
+      },
+      {
+        "url": "https://github.com/calico/borzoi",
+        "source_type": "github",
+        "notes": "Reference implementation + weights."
+      },
+      {
+        "url": "https://github.com/calico/borzoi",
+        "source_type": "license",
+        "date_accessed": "2026-06-09",
+        "notes": "Apache-2.0 via GitHub SPDX, confirmed this session."
+      }
+    ],
+    "review_status": "reviewed",
+    "field_confidence": {
+      "model_class": "high",
+      "license": "high",
+      "commercial_use_status": "high",
+      "clinical_use_status": "high"
+    }
+  },
+  {
+    "id": "cadd",
+    "name": "CADD",
+    "aliases": [
+      "Combined Annotation Dependent Depletion"
+    ],
+    "object_type": "model",
+    "model_class": "variant_effect_predictor",
+    "secondary_classes": [],
+    "plain_language_summary": "A genome-wide variant deleteriousness score that integrates many functional annotations into one trained model, producing a PHRED-scaled score per variant (coding and non-coding). A long-standing prioritization baseline rather than a deep sequence model.\n",
+    "best_for": [
+      "genome-wide variant prioritization (coding + non-coding)",
+      "a standard annotation-based deleteriousness baseline",
+      "ranking large variant lists for follow-up"
+    ],
+    "not_for": [
+      "cohort-level GWAS association",
+      "mechanism-specific regulatory prediction (it is an aggregate score)",
+      "clinical interpretation without validation"
+    ],
+    "common_confusions": [
+      "read as a clinical pathogenicity classifier (it is a prioritization score)",
+      "assumed to be a deep sequence model (it is an annotation ensemble)"
+    ],
+    "wrong_tool_warning": "CADD outputs an aggregate deleteriousness score from annotations. It is not a cohort association test and not a validated clinical classifier.\n",
+    "input_types": [
+      "vcf_variants"
+    ],
+    "output_types": [
+      "variant_effect_score"
+    ],
+    "organism_coverage": [
+      "human"
+    ],
+    "modality": [
+      "variant_annotation"
+    ],
+    "max_context_bp": null,
+    "architecture": "supervised model over aggregated functional annotations (PHRED-scaled)",
+    "parameter_count": null,
+    "license": {
+      "notes": "Free for non-commercial use; commercial use requires a paid license from the University of Washington (per the official CADD site)."
+    },
+    "commercial_use_status": "restricted",
+    "clinical_use_status": "not_for_clinical_use",
+    "weights_available": "api_only",
+    "code_available": "yes",
+    "paper_url": "https://academic.oup.com/nar/article/47/D1/D886/5146191",
+    "repo_url": "https://github.com/kircherlab/CADD-scripts",
+    "hf_url": null,
+    "evidence_summary": [
+      "Rentzsch et al., NAR 2019 (CADD v1.4+); integrates diverse annotations into one score.",
+      "Free for non-commercial use; commercial use requires a license (verify terms)."
+    ],
+    "limitations": [
+      "Aggregate score; no per-mechanism regulatory interpretation.",
+      "Score scale is relative, not a calibrated clinical probability."
+    ],
+    "safety_notes": [
+      "research-use model metadata only"
+    ],
+    "sources": [
+      {
+        "url": "https://academic.oup.com/nar/article/47/D1/D886/5146191",
+        "source_type": "paper",
+        "date_accessed": "2026-06-09"
+      },
+      {
+        "url": "https://cadd.gs.washington.edu/",
+        "source_type": "license",
+        "date_accessed": "2026-06-09",
+        "notes": "Site states: free for non-commercial; commercial requires a UW license. Read this session."
+      }
+    ],
+    "review_status": "reviewed",
+    "field_confidence": {
+      "model_class": "high",
+      "license": "high",
+      "commercial_use_status": "high",
+      "clinical_use_status": "high"
+    }
+  },
+  {
+    "id": "caduceus",
+    "name": "Caduceus",
+    "aliases": [
+      "caduceus"
+    ],
+    "object_type": "model",
+    "model_class": "dna_language_model",
+    "secondary_classes": [],
+    "plain_language_summary": "A DNA language model built on a bidirectional Mamba (state-space) backbone that is reverse-complement equivariant by construction. Trades the transformer's quadratic attention for long-range scaling, producing embeddings/likelihoods you fine-tune for a downstream task.\n",
+    "best_for": [
+      "long-range sequence embeddings and representation learning",
+      "fine-tuning backbone for variant/regulatory downstream tasks",
+      "reverse-complement-aware modeling of human DNA"
+    ],
+    "not_for": [
+      "out-of-the-box expression/assay prediction (needs a downstream head)",
+      "cohort-level GWAS association",
+      "clinical variant calls without validation"
+    ],
+    "common_confusions": [
+      "expected to output calibrated assay values directly (it outputs representations)",
+      "compared head-to-head with Enformer/Borzoi as if same class"
+    ],
+    "wrong_tool_warning": "Caduceus produces representations/likelihoods, not assay outputs or population statistics. You add a task head; it is not a sequence-to-function predictor.\n",
+    "input_types": [
+      "dna_sequence",
+      "fasta_sequence"
+    ],
+    "output_types": [
+      "embedding",
+      "likelihood"
+    ],
+    "organism_coverage": [
+      "human"
+    ],
+    "modality": [
+      "dna_sequence"
+    ],
+    "max_context_bp": 131072,
+    "architecture": "bidirectional Mamba (state-space), reverse-complement equivariant",
+    "parameter_count": null,
+    "license": {
+      "code": "Apache-2.0"
+    },
+    "commercial_use_status": "allowed",
+    "clinical_use_status": "not_for_clinical_use",
+    "weights_available": "yes",
+    "code_available": "yes",
+    "paper_url": "https://arxiv.org/abs/2403.03234",
+    "repo_url": "https://github.com/kuleshov-group/caduceus",
+    "hf_url": "https://huggingface.co/kuleshov-group",
+    "evidence_summary": [
+      "Schiff et al. 2024; introduces RC-equivariant Mamba DNA LM with long-context scaling."
+    ],
+    "limitations": [
+      "A backbone, not a task model; needs fine-tuning/heads for concrete predictions.",
+      "Pretraining is human-centric; cross-species transfer uncertain."
+    ],
+    "safety_notes": [
+      "research-use model metadata only"
+    ],
+    "sources": [
+      {
+        "url": "https://arxiv.org/abs/2403.03234",
+        "source_type": "paper",
+        "date_accessed": "2026-06-09"
+      },
+      {
+        "url": "https://github.com/kuleshov-group/caduceus",
+        "source_type": "github"
+      },
+      {
+        "url": "https://github.com/kuleshov-group/caduceus",
+        "source_type": "license",
+        "date_accessed": "2026-06-09",
+        "notes": "Apache-2.0 via GitHub SPDX, confirmed this session."
+      }
+    ],
+    "review_status": "reviewed",
+    "field_confidence": {
+      "model_class": "high",
+      "license": "high",
+      "commercial_use_status": "high",
+      "clinical_use_status": "high"
+    }
+  },
+  {
+    "id": "chrombpnet",
+    "name": "ChromBPNet",
+    "aliases": [
+      "chrombpnet"
+    ],
+    "object_type": "model",
+    "model_class": "sequence_to_function_predictor",
+    "secondary_classes": [
+      "variant_effect_predictor"
+    ],
+    "plain_language_summary": "A base-resolution CNN that predicts chromatin accessibility (ATAC-seq / DNase-seq) from DNA sequence and explicitly models the enzyme-bias track, so its learned motifs and TF footprints are interpretable. Single-task and lightweight relative to genome-wide multi-track models.\n",
+    "best_for": [
+      "base-resolution accessibility prediction from sequence",
+      "TF motif / footprint discovery and interpretation",
+      "scoring regulatory variant effects on accessibility"
+    ],
+    "not_for": [
+      "cohort-level GWAS association",
+      "expression/RNA readouts (it models accessibility, not transcription)",
+      "clinical diagnosis"
+    ],
+    "common_confusions": [
+      "expected to predict expression like Enformer/Borzoi (it predicts accessibility)",
+      "assumed to be a foundation model (it is trained per cell type/task)"
+    ],
+    "wrong_tool_warning": "ChromBPNet predicts accessibility tracks at base resolution. It is not an expression model, not a population test, and not a clinical tool.\n",
+    "input_types": [
+      "dna_sequence",
+      "genomic_interval"
+    ],
+    "output_types": [
+      "chromatin_prediction",
+      "regulatory_track",
+      "variant_effect_score"
+    ],
+    "organism_coverage": [
+      "human",
+      "mouse"
+    ],
+    "modality": [
+      "dna_sequence"
+    ],
+    "max_context_bp": 2114,
+    "architecture": "bias-corrected dilated CNN (BPNet lineage), base-resolution output",
+    "parameter_count": null,
+    "license": {
+      "code": "MIT"
+    },
+    "commercial_use_status": "allowed",
+    "clinical_use_status": "not_for_clinical_use",
+    "weights_available": "yes",
+    "code_available": "yes",
+    "paper_url": "https://www.nature.com/articles/s41588-025-02137-x",
+    "repo_url": "https://github.com/kundajelab/chrombpnet",
+    "hf_url": null,
+    "evidence_summary": [
+      "Kundaje lab; Nature Genetics 2025 (Pampari et al.) reports base-resolution accessibility + interpretable footprints.",
+      "Cited as comparable to Enformer on some non-coding tasks despite being single-task (arXiv 2411.11158)."
+    ],
+    "limitations": [
+      "Trained per cell type/assay; not a transferable foundation model.",
+      "Models accessibility only, not expression or splicing."
+    ],
+    "safety_notes": [
+      "research-use model metadata only"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/kundajelab/chrombpnet",
+        "source_type": "github",
+        "date_accessed": "2026-06-09"
+      },
+      {
+        "url": "https://www.nature.com/articles/s41588-025-02137-x",
+        "source_type": "paper",
+        "notes": "Verify exact volume/DOI at curation time."
+      },
+      {
+        "url": "https://github.com/kundajelab/chrombpnet/blob/master/LICENSE",
+        "source_type": "license",
+        "date_accessed": "2026-06-09",
+        "notes": "MIT (GitHub-detected SPDX), confirmed this session."
+      }
+    ],
+    "review_status": "reviewed",
+    "field_confidence": {
+      "model_class": "high",
+      "license": "high",
+      "commercial_use_status": "high",
+      "clinical_use_status": "high"
+    }
+  },
+  {
+    "id": "dnabert",
+    "name": "DNABERT",
+    "aliases": [
+      "dnabert-1",
+      "DNABERT (original)"
+    ],
+    "object_type": "model",
+    "model_class": "dna_language_model",
+    "secondary_classes": [],
+    "plain_language_summary": "The original BERT-style DNA language model: human genome, overlapping k-mer tokenization, 512-token context. Largely superseded by DNABERT-2 (BPE, multispecies) but kept here as a category anchor because the two are routinely confused.\n",
+    "best_for": [
+      "short-window human sequence embeddings",
+      "fine-tuning for promoter/splice-site/TF-binding classification",
+      "a historical DNA-LM baseline"
+    ],
+    "not_for": [
+      "long-range context (capped near 512 k-mer tokens)",
+      "assay/expression prediction out of the box",
+      "cohort-level GWAS association"
+    ],
+    "common_confusions": [
+      "cited as \"DNABERT\" when results actually come from DNABERT-2",
+      "k-mer overlap mistaken for single-base resolution"
+    ],
+    "wrong_tool_warning": "DNABERT is a short-context representation model. For long-range or multispecies work use DNABERT-2 / NT; it is not a sequence-to-function or population tool.\n",
+    "input_types": [
+      "dna_sequence",
+      "fasta_sequence"
+    ],
+    "output_types": [
+      "embedding",
+      "likelihood"
+    ],
+    "organism_coverage": [
+      "human"
+    ],
+    "modality": [
+      "dna_sequence"
+    ],
+    "max_context_bp": 512,
+    "architecture": "BERT encoder, overlapping k-mer tokenization (k=3..6)",
+    "parameter_count": null,
+    "tokenization": "overlapping k-mer",
+    "license": {
+      "code": "Apache-2.0"
+    },
+    "commercial_use_status": "allowed",
+    "clinical_use_status": "not_for_clinical_use",
+    "weights_available": "yes",
+    "code_available": "yes",
+    "paper_url": "https://academic.oup.com/bioinformatics/article/37/15/2112/6128680",
+    "repo_url": "https://github.com/jerryji1993/DNABERT",
+    "hf_url": null,
+    "evidence_summary": [
+      "Ji et al., Bioinformatics 2021; first BERT-style DNA LM, anchor for the DNABERT-2 confusion."
+    ],
+    "limitations": [
+      "Short context and k-mer tokenization; superseded by DNABERT-2 on most tasks."
+    ],
+    "safety_notes": [
+      "category anchor to prevent version confusion"
+    ],
+    "sources": [
+      {
+        "url": "https://academic.oup.com/bioinformatics/article/37/15/2112/6128680",
+        "source_type": "paper",
+        "date_accessed": "2026-06-09"
+      },
+      {
+        "url": "https://github.com/jerryji1993/DNABERT",
+        "source_type": "github"
+      },
+      {
+        "url": "https://github.com/jerryji1993/DNABERT",
+        "source_type": "license",
+        "date_accessed": "2026-06-09",
+        "notes": "Apache-2.0 via GitHub SPDX, confirmed this session."
+      }
+    ],
+    "review_status": "reviewed",
+    "field_confidence": {
+      "model_class": "high",
+      "license": "high",
+      "commercial_use_status": "high",
+      "clinical_use_status": "high"
+    }
+  },
+  {
+    "id": "dnabert_2",
+    "name": "DNABERT-2",
+    "aliases": [
+      "DNABERT2"
+    ],
+    "object_type": "model",
+    "model_class": "dna_language_model",
+    "secondary_classes": [],
+    "plain_language_summary": "A BPE-tokenized multi-species DNA language model. Produces embeddings and fine-tunable representations; it introduced the GUE benchmark. Not a GWAS tool.\n",
+    "best_for": [
+      "multi-species DNA embeddings",
+      "fine-tuning for classification (e.g. GUE tasks)"
+    ],
+    "not_for": [
+      "cohort-level GWAS association",
+      "direct expression/assay prediction without a downstream head",
+      "clinical diagnosis"
+    ],
+    "common_confusions": [
+      "asked to do GWAS (it cannot; that is a statistical genetics engine's job)",
+      "expected to output promoter activity directly (needs fine-tuning)"
+    ],
+    "wrong_tool_warning": "DNABERT-2 is a sequence language model. For cohort association use a statistical genetics engine; for direct regulatory activity use a sequence-to-function predictor.\n",
+    "input_types": [
+      "fasta_sequence",
+      "dna_sequence"
+    ],
+    "output_types": [
+      "embedding",
+      "likelihood"
+    ],
+    "organism_coverage": [
+      "multi_species"
+    ],
+    "modality": [
+      "dna_sequence"
+    ],
+    "max_context_bp": null,
+    "architecture": "Transformer encoder, BPE tokenization",
+    "parameter_count": 117000000,
+    "license": {
+      "code": "Apache-2.0"
+    },
+    "commercial_use_status": "allowed",
+    "clinical_use_status": "not_for_clinical_use",
+    "weights_available": "yes",
+    "code_available": "yes",
+    "paper_url": "https://arxiv.org/abs/2306.15006",
+    "repo_url": "https://github.com/MAGICS-LAB/DNABERT_2",
+    "hf_url": "https://huggingface.co/zhihan1996/DNABERT-2-117M",
+    "evidence_summary": [
+      "Introduced GUE (Genome Understanding Evaluation).",
+      "Evaluated in BEND and the Nature Communications 2025 5-model DNA-FM benchmark."
+    ],
+    "limitations": [
+      "Classification-oriented; not a generative or assay-prediction model."
+    ],
+    "safety_notes": [
+      "research-use model metadata only"
+    ],
+    "sources": [
+      {
+        "url": "https://arxiv.org/abs/2306.15006",
+        "source_type": "paper",
+        "date_accessed": "2026-06-09"
+      },
+      {
+        "url": "https://www.nature.com/articles/s41467-025-65823-8",
+        "source_type": "paper",
+        "notes": "Nov 2025 unbiased 5-model DNA-FM benchmark including DNABERT-2."
+      },
+      {
+        "url": "https://github.com/MAGICS-LAB/DNABERT_2",
+        "source_type": "license",
+        "date_accessed": "2026-06-09",
+        "notes": "Apache-2.0 via GitHub SPDX, confirmed this session."
+      }
+    ],
+    "review_status": "reviewed",
+    "field_confidence": {
+      "model_class": "high",
+      "license": "high",
+      "commercial_use_status": "high",
+      "clinical_use_status": "high"
+    }
+  },
+  {
+    "id": "enformer",
+    "name": "Enformer",
+    "aliases": [],
+    "object_type": "model",
+    "model_class": "sequence_to_function_predictor",
+    "secondary_classes": [],
+    "plain_language_summary": "A regulatory sequence-to-function model. Predicts gene expression and regulatory tracks from DNA sequence with long-range interactions. The canonical anchor for \"I have a sequence and want a functional readout.\"\n",
+    "best_for": [
+      "predicting regulatory activity / expression from sequence",
+      "enhancer/promoter activity in human/mouse",
+      "chromatin and CAGE/track prediction"
+    ],
+    "not_for": [
+      "cohort-level GWAS association",
+      "clinical diagnosis",
+      "tasks far outside its training assays/organisms"
+    ],
+    "common_confusions": [
+      "compared head-to-head with DNA language models as if interchangeable",
+      "used for case/control association (wrong class)"
+    ],
+    "wrong_tool_warning": "Enformer predicts assay outputs from sequence. It is not a population-level association tool and not a clinical diagnostic.\n",
+    "input_types": [
+      "dna_sequence",
+      "genomic_interval"
+    ],
+    "output_types": [
+      "expression_prediction",
+      "regulatory_track",
+      "chromatin_prediction"
+    ],
+    "organism_coverage": [
+      "human",
+      "mouse"
+    ],
+    "modality": [
+      "dna_sequence"
+    ],
+    "max_context_bp": 196608,
+    "architecture": "Transformer over CNN, ~200kb receptive field",
+    "parameter_count": null,
+    "license": {
+      "code": "Apache-2.0"
+    },
+    "commercial_use_status": "allowed",
+    "clinical_use_status": "not_for_clinical_use",
+    "weights_available": "yes",
+    "code_available": "yes",
+    "paper_url": "https://www.nature.com/articles/s41592-021-01252-x",
+    "repo_url": "https://github.com/google-deepmind/deepmind-research/tree/master/enformer",
+    "hf_url": "https://huggingface.co/EleutherAI/enformer-official-rough",
+    "evidence_summary": [
+      "Canonical regulatory predictor; Borzoi (Nature Genetics 2025) extends it to RNA-seq coverage.",
+      "ChromBPNet single-task models reportedly comparable on some non-coding tasks (arXiv 2411.11158)."
+    ],
+    "limitations": [
+      "Bounded by training assays/cell types; transfer outside human/mouse is uncertain."
+    ],
+    "safety_notes": [
+      "research-use model metadata only"
+    ],
+    "sources": [
+      {
+        "url": "https://www.nature.com/articles/s41592-021-01252-x",
+        "source_type": "paper",
+        "date_accessed": "2026-06-09"
+      },
+      {
+        "url": "https://www.nature.com/articles/s41588-024-02053-6",
+        "source_type": "paper",
+        "notes": "Borzoi, successor regulatory model."
+      },
+      {
+        "url": "https://github.com/google-deepmind/deepmind-research/tree/master/enformer",
+        "source_type": "license",
+        "date_accessed": "2026-06-09",
+        "notes": "Apache-2.0 via GitHub SPDX, confirmed this session."
+      }
+    ],
+    "review_status": "reviewed",
+    "field_confidence": {
+      "model_class": "high",
+      "license": "high",
+      "commercial_use_status": "high",
+      "clinical_use_status": "high"
+    }
+  },
+  {
+    "id": "esm2",
+    "name": "ESM-2",
+    "aliases": [
+      "esm2",
+      "evolutionary scale modeling 2"
+    ],
+    "object_type": "model",
+    "model_class": "protein_language_model",
+    "secondary_classes": [],
+    "plain_language_summary": "Meta's protein language model trained on amino-acid sequences (8M to 15B params). Produces protein embeddings used for structure/function features and as the backbone behind ESMFold. Included here as the DNA-vs-protein category anchor.\n",
+    "best_for": [
+      "protein sequence embeddings and representation learning",
+      "structure/function feature extraction (ESMFold backbone)",
+      "variant/effect features on protein sequence"
+    ],
+    "not_for": [
+      "any DNA-sequence task (it reads amino acids, not nucleotides)",
+      "cohort-level GWAS association",
+      "clinical diagnosis"
+    ],
+    "common_confusions": [
+      "reached for on a DNA-sequence problem (wrong alphabet entirely)",
+      "assumed to predict 3D structure directly (that is ESMFold downstream)"
+    ],
+    "wrong_tool_warning": "ESM-2 reads protein (amino-acid) sequence. It is the wrong tool for any DNA task. If your input is nucleotides, you need a DNA model, not ESM-2.\n",
+    "input_types": [
+      "protein_sequence"
+    ],
+    "output_types": [
+      "embedding",
+      "likelihood"
+    ],
+    "organism_coverage": [
+      "pan-species proteins"
+    ],
+    "modality": [
+      "protein_sequence"
+    ],
+    "max_context_bp": null,
+    "architecture": "encoder transformer over amino acids (8M-15B param family)",
+    "parameter_count": null,
+    "license": {
+      "code": "MIT"
+    },
+    "commercial_use_status": "allowed",
+    "clinical_use_status": "not_for_clinical_use",
+    "weights_available": "yes",
+    "code_available": "yes",
+    "paper_url": "https://www.science.org/doi/10.1126/science.ade2574",
+    "repo_url": "https://github.com/facebookresearch/esm",
+    "hf_url": "https://huggingface.co/facebook/esm2_t33_650M_UR50D",
+    "evidence_summary": [
+      "Lin et al., Science 2023; protein LM enabling atomic-resolution structure prediction (ESMFold).",
+      "MIT-licensed weights are the basis of the \"allowed\" commercial status (verify current terms)."
+    ],
+    "limitations": [
+      "Protein-only; carries no notion of DNA sequence or regulation."
+    ],
+    "safety_notes": [
+      "DNA-vs-protein category anchor"
+    ],
+    "sources": [
+      {
+        "url": "https://www.science.org/doi/10.1126/science.ade2574",
+        "source_type": "paper",
+        "date_accessed": "2026-06-09"
+      },
+      {
+        "url": "https://github.com/facebookresearch/esm",
+        "source_type": "github",
+        "notes": "MIT license stated in repo; confirm at curation time."
+      },
+      {
+        "url": "https://github.com/facebookresearch/esm",
+        "source_type": "license",
+        "date_accessed": "2026-06-09",
+        "notes": "MIT via GitHub SPDX, confirmed this session."
+      }
+    ],
+    "review_status": "reviewed",
+    "field_confidence": {
+      "model_class": "high",
+      "license": "medium",
+      "commercial_use_status": "medium",
+      "clinical_use_status": "high"
+    }
+  },
+  {
+    "id": "evo2",
+    "name": "Evo 2",
+    "aliases": [
+      "Evo2"
+    ],
+    "object_type": "model",
+    "model_class": "generative_sequence_model",
+    "secondary_classes": [
+      "dna_language_model"
+    ],
+    "plain_language_summary": "Arc Institute's biological foundation model trained on ~9 trillion DNA base pairs across all domains of life. Generalist prediction and design across DNA, RNA, and proteins. Generative capability means it carries the atlas's main safety surface.\n",
+    "best_for": [
+      "generalist sequence prediction across domains of life",
+      "sequence design / generation under constraints",
+      "zero-shot variant effect signals"
+    ],
+    "not_for": [
+      "cohort GWAS association",
+      "clinical diagnosis",
+      "pathogen design or gain-of-function (prohibited)"
+    ],
+    "common_confusions": [
+      "treated as a plug-and-play assay predictor"
+    ],
+    "wrong_tool_warning": "Evo 2 is a generative foundation model. It is research-use only and must not be used for pathogen design, gain-of-function, or clinical decisions.\n",
+    "input_types": [
+      "dna_sequence",
+      "text_prompt"
+    ],
+    "output_types": [
+      "generated_sequence",
+      "embedding",
+      "likelihood"
+    ],
+    "organism_coverage": [
+      "all_domains_of_life"
+    ],
+    "modality": [
+      "dna_sequence",
+      "rna_sequence",
+      "protein_sequence"
+    ],
+    "max_context_bp": 1000000,
+    "architecture": "frontier deep-learning sequence model (StripedHyena-class)",
+    "parameter_count": null,
+    "license": {
+      "code": "Apache-2.0"
+    },
+    "commercial_use_status": "allowed",
+    "clinical_use_status": "not_for_clinical_use",
+    "weights_available": "yes",
+    "code_available": "yes",
+    "safety_class": "high_generative_sequence_design",
+    "paper_url": "https://www.nature.com/articles/s41586-026-10176-5",
+    "repo_url": "https://github.com/ArcInstitute/evo2",
+    "hf_url": "https://huggingface.co/arcinstitute",
+    "evidence_summary": [
+      "Nature (Mar 2026) reports modeling and design across all domains of life."
+    ],
+    "limitations": [
+      "Generalist; specialist models can beat it on specific regulatory/long-range tasks."
+    ],
+    "safety_notes": [
+      "Generative -> high safety_class. Research-use only; no pathogen/gain-of-function use."
+    ],
+    "sources": [
+      {
+        "url": "https://www.nature.com/articles/s41586-026-10176-5",
+        "source_type": "paper",
+        "date_accessed": "2026-06-09"
+      },
+      {
+        "url": "https://arcinstitute.org/tools/evo",
+        "source_type": "docs"
+      },
+      {
+        "url": "https://github.com/ArcInstitute/evo2",
+        "source_type": "license",
+        "date_accessed": "2026-06-09",
+        "notes": "Apache-2.0 via GitHub SPDX, confirmed this session."
+      }
+    ],
+    "review_status": "reviewed",
+    "field_confidence": {
+      "model_class": "high",
+      "license": "high",
+      "commercial_use_status": "high",
+      "clinical_use_status": "high",
+      "safety_class": "high"
+    }
+  },
+  {
+    "id": "gcta",
+    "name": "GCTA",
+    "aliases": [
+      "gcta",
+      "GREML",
+      "fastGWA"
+    ],
+    "object_type": "statistical_tool",
+    "model_class": "statistical_genetics_engine",
+    "secondary_classes": [],
+    "plain_language_summary": "A statistical genetics suite best known for GREML heritability estimation from genome-wide SNPs, plus conditional analysis (COJO) and a scalable mixed-model GWAS (fastGWA). Answers population-genetics questions about cohorts, not sequence-level function.\n",
+    "best_for": [
+      "SNP-based heritability estimation (GREML)",
+      "conditional/joint analysis of GWAS signals (COJO)",
+      "scalable mixed-model GWAS (fastGWA / fastGWA-GLMM)"
+    ],
+    "not_for": [
+      "reading a single FASTA/DNA sequence",
+      "promoter/enhancer activity prediction",
+      "sequence-based variant-effect prediction"
+    ],
+    "common_confusions": [
+      "heritability estimation confused with per-variant effect prediction",
+      "listed beside sequence models as if interchangeable"
+    ],
+    "wrong_tool_warning": "GCTA estimates population-genetic quantities (heritability, joint effects) from cohorts. It is not a sequence model and not a per-sequence predictor.\n",
+    "input_types": [
+      "genotype_matrix",
+      "phenotype_table",
+      "covariate_table"
+    ],
+    "output_types": [
+      "association_statistics",
+      "heritability_estimate"
+    ],
+    "organism_coverage": [
+      "human"
+    ],
+    "modality": [
+      "genotype"
+    ],
+    "max_context_bp": null,
+    "architecture": "GREML (REML on a genetic relationship matrix) + COJO + fastGWA mixed model",
+    "parameter_count": null,
+    "license": {
+      "code": "GPL-3.0",
+      "binaries": "MIT"
+    },
+    "commercial_use_status": "allowed",
+    "clinical_use_status": "not_for_clinical_use",
+    "weights_available": "no",
+    "code_available": "yes",
+    "paper_url": "https://www.cell.com/ajhg/fulltext/S0002-9297(10)00598-7",
+    "repo_url": "https://yanglab.westlake.edu.cn/software/gcta/",
+    "hf_url": null,
+    "evidence_summary": [
+      "Yang et al., AJHG 2011; GREML heritability estimation. fastGWA (Jiang et al., Nat Genet 2019) adds scalable GWAS."
+    ],
+    "limitations": [
+      "Population-level estimands; not a per-variant functional predictor."
+    ],
+    "safety_notes": [
+      "statistical-genetics category anchor"
+    ],
+    "sources": [
+      {
+        "url": "https://www.cell.com/ajhg/fulltext/S0002-9297(10)00598-7",
+        "source_type": "paper",
+        "date_accessed": "2026-06-09"
+      },
+      {
+        "url": "https://yanglab.westlake.edu.cn/software/gcta/",
+        "source_type": "docs",
+        "date_accessed": "2026-06-09",
+        "notes": "Official site states: executables MIT, source GPLv3. Read this session."
+      }
+    ],
+    "review_status": "reviewed",
+    "field_confidence": {
+      "model_class": "high",
+      "license": "high",
+      "commercial_use_status": "high",
+      "clinical_use_status": "high"
+    }
+  },
+  {
+    "id": "gena_lm",
+    "name": "GENA-LM",
+    "aliases": [
+      "gena-lm",
+      "GENA_LM"
+    ],
+    "object_type": "model",
+    "model_class": "dna_language_model",
+    "secondary_classes": [],
+    "plain_language_summary": "A BERT-family DNA language model from AIRI trained on the human T2T genome with BPE tokenization, which lets it cover long inputs at modest token counts. Produces embeddings/likelihoods for downstream fine-tuning.\n",
+    "best_for": [
+      "long-input human sequence embeddings via BPE tokenization",
+      "fine-tuning backbone for promoter/splice/enhancer classification",
+      "a DNA-LM baseline alongside DNABERT-2 and NT"
+    ],
+    "not_for": [
+      "out-of-the-box assay/expression prediction",
+      "cohort-level GWAS association",
+      "clinical variant interpretation"
+    ],
+    "common_confusions": [
+      "compared as if interchangeable with sequence-to-function predictors",
+      "BPE token span confused with single-base resolution"
+    ],
+    "wrong_tool_warning": "GENA-LM emits representations, not assay values or population statistics. Add a downstream head; it is not a sequence-to-function or statistical-genetics tool.\n",
+    "input_types": [
+      "dna_sequence",
+      "fasta_sequence"
+    ],
+    "output_types": [
+      "embedding",
+      "likelihood"
+    ],
+    "organism_coverage": [
+      "human"
+    ],
+    "modality": [
+      "dna_sequence"
+    ],
+    "max_context_bp": 36000,
+    "architecture": "BERT-family transformer, BPE tokenization (T2T pretraining)",
+    "parameter_count": null,
+    "tokenization": "byte-pair encoding (BPE)",
+    "license": {
+      "code": "MIT"
+    },
+    "commercial_use_status": "allowed",
+    "clinical_use_status": "not_for_clinical_use",
+    "weights_available": "yes",
+    "code_available": "yes",
+    "paper_url": "https://academic.oup.com/nar/article/doi/10.1093/nar/gkae1310",
+    "repo_url": "https://github.com/AIRI-Institute/GENA_LM",
+    "hf_url": "https://huggingface.co/AIRI-Institute/gena-lm-bert-base-t2t",
+    "evidence_summary": [
+      "Fishman et al.; BPE-tokenized open-genome DNA LM with long effective context."
+    ],
+    "limitations": [
+      "Human-centric pretraining; cross-species transfer uncertain.",
+      "BPE spans trade base-resolution for context length."
+    ],
+    "safety_notes": [
+      "research-use model metadata only"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/AIRI-Institute/GENA_LM",
+        "source_type": "github",
+        "date_accessed": "2026-06-09"
+      },
+      {
+        "url": "https://academic.oup.com/nar/article/doi/10.1093/nar/gkae1310",
+        "source_type": "paper",
+        "notes": "Verify exact NAR citation/DOI at curation time."
+      },
+      {
+        "url": "https://github.com/AIRI-Institute/GENA_LM/blob/main/LICENSE",
+        "source_type": "license",
+        "date_accessed": "2026-06-09",
+        "notes": "MIT (GitHub-detected SPDX), confirmed this session."
+      }
+    ],
+    "review_status": "reviewed",
+    "field_confidence": {
+      "model_class": "high",
+      "license": "high",
+      "commercial_use_status": "high",
+      "clinical_use_status": "high"
+    }
+  },
+  {
+    "id": "geneformer",
+    "name": "Geneformer",
+    "aliases": [
+      "geneformer"
+    ],
+    "object_type": "model",
+    "model_class": "single_cell_foundation_model",
+    "secondary_classes": [],
+    "plain_language_summary": "A transformer pretrained on ~30M single-cell transcriptomes (Genecorpus-30M) using rank-value encoding of each cell's expression. Produces cell/gene embeddings for annotation, in-silico perturbation, and network analysis. Works on expression matrices, not DNA sequence.\n",
+    "best_for": [
+      "cell-type annotation and cell embeddings",
+      "in-silico perturbation / gene-network inference",
+      "transfer learning with limited labeled single-cell data"
+    ],
+    "not_for": [
+      "scoring a raw FASTA/DNA sequence",
+      "cohort-level GWAS association",
+      "clinical diagnosis"
+    ],
+    "common_confusions": [
+      "listed beside DNA language models as if it read sequence (it reads expression)",
+      "assumed to take raw counts without rank-value tokenization"
+    ],
+    "wrong_tool_warning": "Geneformer operates on single-cell expression matrices via rank-value encoding. It cannot take a DNA sequence and is not a population or clinical tool.\n",
+    "input_types": [
+      "single_cell_matrix",
+      "expression_matrix"
+    ],
+    "output_types": [
+      "embedding",
+      "annotation"
+    ],
+    "organism_coverage": [
+      "human"
+    ],
+    "modality": [
+      "single_cell_expression"
+    ],
+    "max_context_bp": null,
+    "architecture": "BERT-style transformer, rank-value gene tokenization",
+    "parameter_count": null,
+    "tokenization": "rank-value encoding of per-cell expression",
+    "commercial_use_status": "unclear",
+    "clinical_use_status": "not_for_clinical_use",
+    "weights_available": "yes",
+    "code_available": "yes",
+    "paper_url": "https://www.nature.com/articles/s41586-023-06139-9",
+    "repo_url": "https://huggingface.co/ctheodoris/Geneformer",
+    "hf_url": "https://huggingface.co/ctheodoris/Geneformer",
+    "evidence_summary": [
+      "Theodoris et al., Nature 2023; transfer learning from ~30M single-cell transcriptomes."
+    ],
+    "limitations": [
+      "Operates on expression, not sequence; bounded by Genecorpus composition."
+    ],
+    "safety_notes": [
+      "research-use model metadata only"
+    ],
+    "sources": [
+      {
+        "url": "https://www.nature.com/articles/s41586-023-06139-9",
+        "source_type": "paper",
+        "date_accessed": "2026-06-09"
+      },
+      {
+        "url": "https://huggingface.co/ctheodoris/Geneformer",
+        "source_type": "docs"
+      }
+    ],
+    "review_status": "draft",
+    "field_confidence": {
+      "model_class": "high",
+      "license": "low",
+      "commercial_use_status": "low",
+      "clinical_use_status": "high"
+    }
+  },
+  {
+    "id": "generator",
+    "name": "GENERator",
+    "aliases": [
+      "generator-eukaryote"
+    ],
+    "object_type": "model",
+    "model_class": "generative_sequence_model",
+    "secondary_classes": [
+      "dna_language_model"
+    ],
+    "plain_language_summary": "A decoder-style generative genomic foundation model for eukaryotic DNA, trained to generate sequence under context and reach long windows. Unlike encoder DNA-LMs it produces sequence, so it sits in the generative class with the attendant safety surface.\n",
+    "best_for": [
+      "in-silico eukaryotic sequence generation/continuation",
+      "generative pretraining backbone for sequence tasks",
+      "long-context sequence modeling"
+    ],
+    "not_for": [
+      "population association testing",
+      "clinical diagnosis",
+      "pathogen or hazardous-sequence design (out of scope, research-use only)"
+    ],
+    "common_confusions": [
+      "treated as a plain embedding model (it is generative)",
+      "assumed to predict assays directly"
+    ],
+    "wrong_tool_warning": "GENERator generates sequence. It is not an assay predictor and not a population tool; generation is research-use only with the safety constraints of its class.\n",
+    "input_types": [
+      "dna_sequence",
+      "text_prompt"
+    ],
+    "output_types": [
+      "generated_sequence",
+      "embedding"
+    ],
+    "organism_coverage": [
+      "eukaryote",
+      "human"
+    ],
+    "modality": [
+      "dna_sequence"
+    ],
+    "max_context_bp": 98304,
+    "architecture": "decoder transformer (generative genomic foundation model)",
+    "parameter_count": null,
+    "license": {
+      "code": "MIT"
+    },
+    "commercial_use_status": "allowed",
+    "clinical_use_status": "not_for_clinical_use",
+    "weights_available": "yes",
+    "code_available": "yes",
+    "paper_url": "https://arxiv.org/abs/2502.07272",
+    "repo_url": "https://github.com/GenerTeam/GENERator",
+    "hf_url": "https://huggingface.co/GenerTeam/GENERator-eukaryote-1.2b-base",
+    "evidence_summary": [
+      "Wu et al. 2025; generative eukaryotic genomic foundation model with long context."
+    ],
+    "limitations": [
+      "Generative outputs require validation; no calibrated assay or clinical meaning."
+    ],
+    "safety_notes": [
+      "generative class carries the atlas's main safety surface; research-use only"
+    ],
+    "sources": [
+      {
+        "url": "https://arxiv.org/abs/2502.07272",
+        "source_type": "paper",
+        "date_accessed": "2026-06-09"
+      },
+      {
+        "url": "https://huggingface.co/GenerTeam/GENERator-eukaryote-1.2b-base",
+        "source_type": "docs"
+      },
+      {
+        "url": "https://github.com/GenerTeam/GENERator",
+        "source_type": "license",
+        "date_accessed": "2026-06-09",
+        "notes": "MIT via GitHub SPDX, confirmed this session."
+      }
+    ],
+    "review_status": "reviewed",
+    "field_confidence": {
+      "model_class": "high",
+      "license": "high",
+      "commercial_use_status": "high",
+      "clinical_use_status": "high"
+    }
+  },
+  {
+    "id": "genomeocean",
+    "name": "GenomeOcean",
+    "aliases": [
+      "genome-ocean"
+    ],
+    "object_type": "model",
+    "model_class": "generative_sequence_model",
+    "secondary_classes": [
+      "dna_language_model"
+    ],
+    "plain_language_summary": "A generative genomic foundation model trained at scale on metagenomic (environmental microbial) sequence, optimized for efficient long-sequence generation and representation. Microbial focus distinguishes it from the human/eukaryote-centric DNA models.\n",
+    "best_for": [
+      "generative modeling of microbial/metagenomic sequence",
+      "efficient long-sequence generation and embeddings",
+      "representation learning on environmental genomes"
+    ],
+    "not_for": [
+      "human cohort association testing",
+      "clinical diagnosis",
+      "pathogen design (out of scope, research-use only)"
+    ],
+    "common_confusions": [
+      "assumed human-genome-centric (it is metagenomic/microbial)",
+      "treated as an embedding-only model (it is generative)"
+    ],
+    "wrong_tool_warning": "GenomeOcean generates microbial sequence. It is not a human regulatory predictor, not a population tool, and generation is research-use only.\n",
+    "input_types": [
+      "dna_sequence",
+      "text_prompt"
+    ],
+    "output_types": [
+      "generated_sequence",
+      "embedding"
+    ],
+    "organism_coverage": [
+      "microbial",
+      "metagenome"
+    ],
+    "modality": [
+      "dna_sequence"
+    ],
+    "max_context_bp": null,
+    "architecture": "decoder transformer trained on metagenomic corpora",
+    "parameter_count": null,
+    "license": {
+      "weights": "BSD-3-Clause-LBNL"
+    },
+    "commercial_use_status": "allowed",
+    "clinical_use_status": "not_for_clinical_use",
+    "weights_available": "yes",
+    "code_available": "yes",
+    "paper_url": "https://www.biorxiv.org/content/10.1101/2025.01.30.635558",
+    "repo_url": "https://github.com/jgi-genomes/GenomeOcean",
+    "hf_url": "https://huggingface.co/pGenomeOcean/GenomeOcean-4B",
+    "evidence_summary": [
+      "Zhou et al. 2025 (bioRxiv); efficient generative genome model trained on metagenomic data."
+    ],
+    "limitations": [
+      "Microbial/metagenomic training; not validated on human regulatory tasks.",
+      "Generative outputs require validation."
+    ],
+    "safety_notes": [
+      "generative class; microbial focus",
+      "research-use only"
+    ],
+    "sources": [
+      {
+        "url": "https://www.biorxiv.org/content/10.1101/2025.01.30.635558",
+        "source_type": "paper",
+        "date_accessed": "2026-06-09",
+        "notes": "Verify exact bioRxiv DOI/version at curation time."
+      },
+      {
+        "url": "https://huggingface.co/pGenomeOcean/GenomeOcean-4B",
+        "source_type": "license",
+        "date_accessed": "2026-06-09",
+        "notes": "HF API cardData.license = \"bsd\" (tag \"license:bsd\"), read this session. LBNL/DOE government-rights BSD grant; BSD is commercial-permissive."
+      }
+    ],
+    "review_status": "reviewed",
+    "field_confidence": {
+      "model_class": "high",
+      "license": "high",
+      "commercial_use_status": "high",
+      "clinical_use_status": "high"
+    }
+  },
+  {
+    "id": "gpn",
+    "name": "Genomic Pre-trained Network (GPN)",
+    "aliases": [
+      "GPN"
+    ],
+    "object_type": "model",
+    "model_class": "dna_language_model",
+    "secondary_classes": [
+      "variant_effect_predictor"
+    ],
+    "plain_language_summary": "GPN is a neural network pretrained on raw DNA sequence that learns to score the functional impact of genetic variants across a genome. It is trained without labels and can be applied to any species with a reference genome, and it has been used to outperform conservation-based methods for variant effect prediction in Arabidopsis thaliana.",
+    "expert_summary": "An unsupervised DNA language model (BERT-style) pretrained on reference genomes that produces variant effect scores via the likelihood ratio between alternate and reference alleles. The published Arabidopsis model is trained on unaligned genomes of A. thaliana and seven Brassicales species, and the repository provides code to train GPN for arbitrary species from DNA sequence alone. The model also learns gene structure and DNA motifs without supervision, and predictions for A. thaliana are visualized as sequence logos in the UCSC Genome Browser.",
+    "best_for": [
+      "Genome-wide variant effect prediction in species with a reference genome but limited functional genomics data",
+      "Noncoding and coding variant prioritization as an alternative to conservation scores like phyloP/phastCons",
+      "Cross-species transfer by retraining on a new genome"
+    ],
+    "not_for": [
+      "Population-level genotype-phenotype association testing (GWAS)",
+      "Clinical interpretation of rare disease variants in patients",
+      "Tasks requiring a calibrated functional genomics readout without fine-tuning"
+    ],
+    "common_confusions": [
+      "Confusing GPN with a supervised sequence-to-function model like DeepSEA or Enformer \u2014 GPN is unsupervised and does not require functional genomics labels",
+      "Treating GPN as a protein language model such as ESM \u2014 GPN reads nucleotides, not amino acids"
+    ],
+    "wrong_tool_warning": "Do not use GPN's raw embedding or likelihood score as a validated clinical variant interpretation. GPN is a research model trained on reference genomes; for population-level association testing use a proper statistical genetics engine, and for clinical reporting use a validated clinical interpreter.",
+    "input_types": [
+      "DNA sequence (reference genome)"
+    ],
+    "output_types": [
+      "variant effect scores (log-likelihood ratios of alternate vs. reference alleles)",
+      "sequence embeddings"
+    ],
+    "organism_coverage": [
+      "Arabidopsis thaliana (published)",
+      "seven Brassicales species (training)",
+      "any species with a reference genome (trainable, per authors)"
+    ],
+    "modality": [
+      "dna"
+    ],
+    "max_context_bp": null,
+    "architecture": "BERT-style unsupervised DNA language model (transformer); specific parameter count and context window not stated in the provided sources",
+    "tokenization": "DNA sequence tokenization (nucleotide-level); exact tokenization scheme not detailed in the provided sources",
+    "parameter_count": null,
+    "pretraining_corpus": "Unaligned reference genomes of Arabidopsis thaliana and seven related Brassicales species",
+    "license": {
+      "code": "MIT"
+    },
+    "commercial_use_status": "allowed",
+    "clinical_use_status": "not_for_clinical_use",
+    "weights_available": "yes",
+    "code_available": "yes",
+    "paper_url": "https://www.pnas.org/doi/10.1073/pnas.2311219120",
+    "repo_url": "https://github.com/songlab-cal/gpn",
+    "hf_url": null,
+    "evidence_summary": [
+      "GPN is introduced in a PNAS publication (Benegas et al.) as a DNA language model pretrained on Arabidopsis and Brassicales genomes that predicts variant effects without supervision, outperforming phyloP and phastCons when evaluated against 1001 Genomes Project allele frequencies and GWAS hits. The songlab-cal/gpn GitHub repository provides code to train GPN for any species from DNA sequence alone, hosts a LICENSE file (terms not retrieved here), and links to a UCSC Genome Browser track for A. thaliana predictions. A more recent commit in the repository references a Sorghum gene expression prediction application (Groover et al., Nature Biotechnology 2026), indicating GPN is also being used for cis-regulatory variant and expression prediction in crops."
+    ],
+    "limitations": [
+      "Performance is demonstrated primarily in Arabidopsis thaliana; transfer to other species requires retraining",
+      "Variant effect score is a model-derived likelihood ratio, not a validated clinical or functional assay readout",
+      "Trained on reference genomes, so it may not capture population-level variation directly",
+      "Does not replace GWAS fine-mapping or population-level statistical association tests"
+    ],
+    "safety_notes": [
+      "Predictions are research-grade and not validated for clinical variant interpretation"
+    ],
+    "sources": [
+      {
+        "url": "https://www.pnas.org/doi/10.1073/pnas.2311219120",
+        "source_type": "web",
+        "date_accessed": "2026-06-09"
+      },
+      {
+        "url": "https://github.com/songlab-cal/gpn",
+        "source_type": "repo",
+        "date_accessed": "2026-06-09"
+      },
+      {
+        "url": "https://github.com/songlab-cal/gpn/blob/main/LICENSE",
+        "source_type": "license",
+        "date_accessed": "2026-06-09",
+        "notes": "LICENSE text read this session = MIT (commercial use permitted)."
+      }
+    ],
+    "review_status": "reviewed",
+    "field_confidence": {
+      "model_class": "high",
+      "license": "high",
+      "commercial_use_status": "high",
+      "clinical_use_status": "high"
+    }
+  },
+  {
+    "id": "gpn_msa",
+    "name": "GPN-MSA",
+    "aliases": [
+      "Genomic Pre-trained Network with Multiple Sequence Alignment"
+    ],
+    "object_type": "model",
+    "model_class": "dna_language_model",
+    "secondary_classes": [
+      "variant_effect_predictor"
+    ],
+    "plain_language_summary": "GPN-MSA is a DNA language model that conditions on a multiple sequence alignment (MSA) of vertebrate genomes anchored to the human reference. Its headline use is genome-wide, zero-shot variant effect prediction: it scores how likely a nucleotide change is to be functionally disruptive, without task-specific labels. It is the alignment-based member of the GPN (Genomic Pre-trained Network) family from the Song Lab.\n",
+    "expert_summary": "GPN-MSA (Benegas, Albors, Aw, Ye, Song; Nat Biotechnol 2025) is a masked DNA language model trained on whole-genome MSAs (the human reference plus aligned vertebrate genomes). By giving the model cross-species conservation context as input, it reaches competitive zero-shot performance on deleterious-variant identification, which single-sequence DNA language models had not previously achieved on a genome as complex as the human one. It is distributed as code (MIT) plus a Hugging Face model collection and a precomputed genome-wide hg38 score track. A practical constraint: at inference it expects an MSA for the same species set used in training, which limits transfer to non-human genomes and to human regions that do not align well.\n",
+    "best_for": [
+      "zero-shot deleterious / non-coding variant effect prediction on the human genome",
+      "evolutionarily informed DNA sequence representations (MSA-conditioned embeddings)",
+      "a backbone for downstream human regulatory / variant-interpretation tasks"
+    ],
+    "not_for": [
+      "variant effect prediction in species without a suitable vertebrate MSA",
+      "human regions that cannot be aligned to the training MSA",
+      "population-scale genotype/phenotype association testing (that is a GWAS engine's job)",
+      "protein / amino-acid sequence tasks"
+    ],
+    "common_confusions": [
+      "Confusing GPN-MSA (MSA-conditioned, alignment-based) with the original single-genome GPN (reference-sequence only).",
+      "Treating it as a single-sequence DNA LM like DNABERT-2 or GROVER; GPN-MSA's whole premise is that the alignment context is what makes zero-shot human VEP competitive.",
+      "Reading its scores as clinical evidence; it is a research-grade predictor, not validated for clinical interpretation."
+    ],
+    "wrong_tool_warning": "GPN-MSA is a DNA language model whose strength is alignment-conditioned, zero-shot variant scoring. Do not reach for it on non-human genomes or on human regions that cannot be aligned to the training MSA (it needs the alignment at inference), for cohort-level association testing (use a statistical-genetics engine), for clinical variant reporting (use a validated clinical pipeline), or for protein tasks (use a protein language model).\n",
+    "input_types": [
+      "DNA multiple sequence alignment (human reference plus aligned vertebrate genomes)",
+      "genomic coordinates / variants within MSA-covered regions"
+    ],
+    "output_types": [
+      "variant effect / deleteriousness scores (zero-shot)",
+      "sequence embeddings and likelihoods for downstream tasks"
+    ],
+    "organism_coverage": [
+      "human (hg38), with cross-species vertebrate genomes used in the alignment"
+    ],
+    "modality": [
+      "DNA sequence (alignment-conditioned)"
+    ],
+    "max_context_bp": null,
+    "architecture": "Masked DNA language model conditioned on a whole-genome multiple sequence alignment.",
+    "tokenization": null,
+    "parameter_count": null,
+    "pretraining_corpus": "Whole-genome multiple sequence alignment of the human reference (hg38) with aligned vertebrate genomes; conservation signal from the alignment is central to training.\n",
+    "license": {
+      "code": "MIT",
+      "weights": "see Hugging Face model collection (songlab/gpn-msa)"
+    },
+    "commercial_use_status": "allowed",
+    "clinical_use_status": "not_for_clinical_use",
+    "weights_available": "yes",
+    "code_available": "yes",
+    "paper_url": "https://www.nature.com/articles/s41587-024-02511-w",
+    "repo_url": "https://github.com/songlab-cal/gpn",
+    "hf_url": "https://huggingface.co/collections/songlab/gpn-msa-65319280c93c85e11c803887",
+    "evidence_summary": [
+      "Nature Biotechnology (2025) introduces GPN-MSA as an alignment-based DNA language model reaching competitive zero-shot variant effect prediction on the human genome, where single-sequence DNA LMs had not.",
+      "Code is released MIT (LICENSE in songlab-cal/gpn, Song Lab @ Cal). Model weights are distributed via the songlab/gpn-msa Hugging Face collection; a precomputed genome-wide hg38 score track and a UCSC browser session are also provided."
+    ],
+    "limitations": [
+      "Requires a vertebrate-to-human MSA at inference, limiting use on non-human species and on poorly aligned human regions.",
+      "Not a population-genetics association tool and not a validated clinical variant interpreter.",
+      "Architecture, parameter count, and exact benchmark numbers were not transcribed here; confirm against the paper before quoting figures."
+    ],
+    "safety_notes": [
+      "Research-use only; outputs are research-grade variant effect scores, not clinical evidence.",
+      "Inference-time MSA dependence means predictions can silently degrade or be invalid outside the training alignment's species/region coverage."
+    ],
+    "sources": [
+      {
+        "url": "https://www.nature.com/articles/s41587-024-02511-w",
+        "source_type": "paper",
+        "date_accessed": "2026-06-09",
+        "notes": "Nature Biotechnology 2025 \u2014 canonical paper; title frames it as a DNA language model for VEP."
+      },
+      {
+        "url": "https://github.com/songlab-cal/gpn",
+        "source_type": "repo",
+        "date_accessed": "2026-06-09",
+        "notes": "MIT LICENSE (Song Lab @ Cal, 2022) read this session; confirms code availability."
+      },
+      {
+        "url": "https://huggingface.co/collections/songlab/gpn-msa-65319280c93c85e11c803887",
+        "source_type": "model_hub",
+        "date_accessed": "2026-06-09",
+        "notes": "Official GPN-MSA model collection (weights)."
+      }
+    ],
+    "review_status": "reviewed",
+    "field_confidence": {
+      "model_class": "high",
+      "license": "high",
+      "commercial_use_status": "high",
+      "clinical_use_status": "high"
+    }
+  },
+  {
+    "id": "grover",
+    "name": "GROVER",
+    "aliases": [
+      "Genome Rules Obtained Via Extracted Representations"
+    ],
+    "object_type": "model",
+    "model_class": "dna_language_model",
+    "secondary_classes": [],
+    "plain_language_summary": "GROVER is a foundation language model pretrained on the human genome using a custom byte-pair encoding vocabulary built for next-k-mer prediction. It learns sequence context from raw DNA and is fine-tuned for downstream tasks such as genome element identification and protein-DNA binding prediction, where it reportedly outperforms other models.",
+    "expert_summary": "GROVER is a transformer-based DNA foundation model trained on the human genome with a BPE tokenization scheme whose vocabulary was selected via a custom next-k-mer prediction task. The authors show that learned token embeddings encode frequency, sequence content, and length information, that average embeddings of genomic regions correlate with functional annotations, and that fine-tuned GROVER exceeds other models on genome element identification and protein-DNA binding tasks.",
+    "best_for": [
+      "pretraining-style DNA representation learning on the human genome",
+      "fine-tuning for genome element identification",
+      "fine-tuning for protein-DNA binding prediction",
+      "fill-mask / masked language modeling over human DNA"
+    ],
+    "not_for": [
+      "variant effect prediction or clinical interpretation",
+      "non-human genomes without retraining (vocabulary tuned to human genome)",
+      "short sequences (<50 nt) without padding due to BPE re-tokenization edge effects"
+    ],
+    "common_confusions": [
+      "Confusing GROVER (DNA language model) with protein language models \u2014 it reads nucleotides, not amino acids.",
+      "Mistaking GROVER for a variant-effect predictor or a sequence-to-function model out of the box \u2014 it is a foundation model that needs fine-tuning for specific functional readouts."
+    ],
+    "wrong_tool_warning": "Do not run GROVER on your sequence expecting a calibrated functional assay readout or variant pathogenicity score. It is a pretrained DNA language model that produces embeddings/likelihoods and only yields task-specific predictions after fine-tuning.",
+    "input_types": [
+      "DNA sequence (human genome; recommend padding ~100 nt on each side)"
+    ],
+    "output_types": [
+      "token embeddings",
+      "masked-token likelihoods (fill-mask)",
+      "task-specific predictions after fine-tuning"
+    ],
+    "organism_coverage": [
+      "human (Homo sapiens)"
+    ],
+    "modality": [
+      "dna_sequence"
+    ],
+    "max_context_bp": null,
+    "architecture": "transformer (BERT-style masked language model)",
+    "tokenization": "byte-pair encoding (BPE) on the human genome, with vocabulary selected via a custom next-k-mer prediction task",
+    "parameter_count": null,
+    "pretraining_corpus": "human genome (tokenized chromosomes provided)",
+    "commercial_use_status": "unclear",
+    "clinical_use_status": "not_for_clinical_use",
+    "weights_available": "yes",
+    "code_available": "unknown",
+    "paper_url": "https://www.nature.com/articles/s42256-024-00872-0",
+    "repo_url": null,
+    "hf_url": "https://huggingface.co/PoetschLab/GROVER",
+    "evidence_summary": [
+      "Sources describe GROVER as a DNA foundation language model introduced in Nature Machine Intelligence (Sanabria et al., 2024), pretrained on the human genome with a custom BPE vocabulary selected by next-k-mer prediction, and made available on Hugging Face as PoetschLab/GROVER for use with the transformers library (AutoTokenizer, AutoModelForMaskedLM)."
+    ],
+    "limitations": [
+      "Vocabulary and pretraining are specific to the human genome; transfer to other species is not established.",
+      "BPE re-tokenization is unstable for sequences shorter than ~50 nucleotides; authors recommend adding ~100 nt flanks.",
+      "Out-of-the-box outputs are embeddings or masked-token scores, not calibrated functional readouts.",
+      "Context window length is not stated in the provided sources."
+    ],
+    "safety_notes": [
+      "Not validated or intended for clinical use.",
+      "License terms are not stated in the provided sources; commercial use is unclear."
+    ],
+    "sources": [
+      {
+        "url": "https://www.nature.com/articles/s42256-024-00872-0",
+        "source_type": "paper",
+        "date_accessed": "2026-06-09"
+      },
+      {
+        "url": "https://huggingface.co/PoetschLab/GROVER",
+        "source_type": "model_hub",
+        "date_accessed": "2026-06-09",
+        "notes": "Checked this session \u2014 HF README has NO license in its YAML frontmatter and the HF API returns no cardData.license; no GitHub repo declared. License genuinely undeclared."
+      }
+    ],
+    "review_status": "needs_verification",
+    "field_confidence": {
+      "model_class": "high",
+      "license": "low",
+      "commercial_use_status": "low",
+      "clinical_use_status": "high"
+    }
+  },
+  {
+    "id": "hyena_dna",
+    "name": "HyenaDNA",
+    "aliases": [
+      "Hyena DNA"
+    ],
+    "object_type": "model",
+    "model_class": "dna_language_model",
+    "secondary_classes": [],
+    "plain_language_summary": "A long-context DNA sequence language model (Hyena architecture). A backbone for embeddings and fine-tuning, not a direct assay predictor or a GWAS engine.\n",
+    "best_for": [
+      "long-context DNA sequence embeddings",
+      "representation learning",
+      "fine-tuning backbone for downstream tasks"
+    ],
+    "not_for": [
+      "cohort-level genotype/phenotype association",
+      "direct promoter/expression prediction without a downstream head",
+      "clinical variant interpretation"
+    ],
+    "common_confusions": [
+      "confused with statistical genetics tools (PLINK/REGENIE)",
+      "confused with sequence-to-function predictors (Enformer/Borzoi)"
+    ],
+    "wrong_tool_warning": "HyenaDNA reads DNA and produces representations or likelihoods. It is not a statistical genetics engine and not a validated clinical diagnostic.\n",
+    "input_types": [
+      "fasta_sequence",
+      "dna_sequence"
+    ],
+    "output_types": [
+      "embedding",
+      "likelihood"
+    ],
+    "organism_coverage": [
+      "human"
+    ],
+    "modality": [
+      "dna_sequence"
+    ],
+    "max_context_bp": 1000000,
+    "architecture": "Hyena long-convolution sequence model",
+    "parameter_count": null,
+    "license": {
+      "code": "Apache-2.0"
+    },
+    "commercial_use_status": "allowed",
+    "clinical_use_status": "not_for_clinical_use",
+    "weights_available": "yes",
+    "code_available": "yes",
+    "paper_url": "https://arxiv.org/abs/2306.15794",
+    "repo_url": "https://github.com/HazyResearch/hyena-dna",
+    "hf_url": "https://huggingface.co/LongSafari",
+    "evidence_summary": [
+      "Evaluated in GENEB (40-model embedding benchmark) and DNALONGBENCH long-range tasks."
+    ],
+    "limitations": [
+      "Long context does not guarantee strong long-range regulatory performance.",
+      "Caduceus reportedly beats a similar-size HyenaDNA on most histone/regulatory tasks (PMC12189541)."
+    ],
+    "safety_notes": [
+      "research-use model metadata only"
+    ],
+    "sources": [
+      {
+        "url": "https://arxiv.org/abs/2306.15794",
+        "source_type": "paper",
+        "date_accessed": "2026-06-09"
+      },
+      {
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12189541/",
+        "source_type": "paper",
+        "notes": "Caduceus paper, comparative reference for HyenaDNA."
+      },
+      {
+        "url": "https://github.com/HazyResearch/hyena-dna",
+        "source_type": "license",
+        "date_accessed": "2026-06-09",
+        "notes": "Apache-2.0 via GitHub SPDX, confirmed this session."
+      }
+    ],
+    "review_status": "reviewed",
+    "field_confidence": {
+      "model_class": "high",
+      "license": "low",
+      "commercial_use_status": "high",
+      "clinical_use_status": "high"
+    }
+  },
+  {
+    "id": "nucleotide_transformer_v2",
+    "name": "Nucleotide Transformer v2",
+    "aliases": [
+      "NT-v2",
+      "nucleotide-transformer-v2",
+      "NTv2"
+    ],
+    "object_type": "model",
+    "model_class": "dna_language_model",
+    "secondary_classes": [],
+    "plain_language_summary": "InstaDeep's multispecies DNA language model family (50M-500M params in v2), pretrained across many genomes with 6-mer tokenization. Produces embeddings you probe or fine-tune; widely used as a representation backbone and benchmark baseline.\n",
+    "best_for": [
+      "multispecies sequence embeddings and probing",
+      "fine-tuning backbone for regulatory/chromatin downstream tasks",
+      "a standard DNA-LM baseline for benchmarking"
+    ],
+    "not_for": [
+      "out-of-the-box expression/assay prediction (needs a head)",
+      "cohort-level GWAS association",
+      "clinical variant interpretation"
+    ],
+    "common_confusions": [
+      "confused with the v1 release (v2 is smaller/more efficient, retrained)",
+      "expected to predict function directly rather than embed"
+    ],
+    "wrong_tool_warning": "NT-v2 outputs representations/likelihoods. It is not a sequence-to-function predictor and not a population association tool.\n",
+    "input_types": [
+      "dna_sequence",
+      "fasta_sequence"
+    ],
+    "output_types": [
+      "embedding",
+      "likelihood"
+    ],
+    "organism_coverage": [
+      "human",
+      "multispecies"
+    ],
+    "modality": [
+      "dna_sequence"
+    ],
+    "max_context_bp": 12288,
+    "architecture": "encoder transformer, 6-mer tokenization (v2 family, 50M-500M params)",
+    "parameter_count": null,
+    "tokenization": "6-mer (non-overlapping)",
+    "license": {
+      "weights": "CC-BY-NC-SA-4.0",
+      "code": "CC-BY-NC-SA-4.0"
+    },
+    "commercial_use_status": "restricted",
+    "clinical_use_status": "not_for_clinical_use",
+    "weights_available": "yes",
+    "code_available": "yes",
+    "paper_url": "https://www.nature.com/articles/s41592-024-02523-z",
+    "repo_url": "https://github.com/instadeepai/nucleotide-transformer",
+    "hf_url": "https://huggingface.co/InstaDeepAI/nucleotide-transformer-v2-500m-multi-species",
+    "evidence_summary": [
+      "Dalla-Torre et al., Nature Methods 2024; multispecies DNA LM with v2 efficiency-focused models."
+    ],
+    "limitations": [
+      "6-mer tokenization caps effective base-pair context vs single-nucleotide models.",
+      "A backbone; concrete tasks need fine-tuning."
+    ],
+    "safety_notes": [
+      "research-use model metadata only"
+    ],
+    "sources": [
+      {
+        "url": "https://www.nature.com/articles/s41592-024-02523-z",
+        "source_type": "paper",
+        "date_accessed": "2026-06-09"
+      },
+      {
+        "url": "https://huggingface.co/InstaDeepAI/nucleotide-transformer-v2-500m-multi-species",
+        "source_type": "license",
+        "date_accessed": "2026-06-09",
+        "notes": "HF model card YAML license = cc-by-nc-sa-4.0 (read this session)."
+      }
+    ],
+    "review_status": "reviewed",
+    "field_confidence": {
+      "model_class": "high",
+      "license": "high",
+      "commercial_use_status": "high",
+      "clinical_use_status": "high"
+    }
+  },
+  {
+    "id": "pangolin",
+    "name": "Pangolin",
+    "aliases": [],
+    "object_type": "model",
+    "model_class": "sequence_to_function_predictor",
+    "secondary_classes": [
+      "variant_effect_predictor"
+    ],
+    "plain_language_summary": "Pangolin is a deep-learning model that takes a DNA sequence and predicts how strongly splice sites will be used (RNA splicing strength) in multiple human tissues. It can also score how genetic variants disrupt splicing, helping flag potential splice-disrupting mutations.",
+    "expert_summary": "Pangolin is a deep neural network (based on an extended SpliceAI-style architecture) that predicts splice site strength directly from DNA sequence in a tissue-aware manner. It outperforms prior splicing prediction methods on diverse tasks, including predicting variant effects on splicing for common, rare, and lineage-specific variants, and identifying loss-of-function splice mutations including non-missense/non-nonsense pathogenic variants.",
+    "best_for": [
+      "predicting splice site usage/strength from a DNA sequence",
+      "scoring the impact of genetic variants on RNA splicing",
+      "identifying candidate splice-disrupting or splice loss-of-function variants"
+    ],
+    "not_for": [
+      "predicting gene expression levels from sequence",
+      "population-level genotype-phenotype association testing",
+      "protein function or amino-acid sequence analysis",
+      "validated clinical variant interpretation"
+    ],
+    "common_confusions": [
+      "Confused with a general variant pathogenicity predictor \u2014 it specifically scores splicing effects, not overall variant pathogenicity.",
+      "Confused with SpliceAI \u2014 Pangolin extends SpliceAI-like ideas with multi-tissue modeling and improved variant effect prediction."
+    ],
+    "wrong_tool_warning": "Do not use Pangolin to make clinical calls about variant pathogenicity; it is a research splice-site strength predictor, not a validated clinical variant interpreter, and does not assess protein-level or population-level effects.",
+    "input_types": [
+      "DNA sequence (with optional gene/interval annotation)",
+      "VCF variants for splice-impact scoring"
+    ],
+    "output_types": [
+      "splice site strength scores across tissues",
+      "variant-level splicing impact predictions",
+      "VCF INFO annotations (Pangolin field)"
+    ],
+    "organism_coverage": [
+      "Homo sapiens"
+    ],
+    "modality": [
+      "DNA sequence -> splicing/regulatory prediction"
+    ],
+    "max_context_bp": null,
+    "architecture": "Deep learning model (SpliceAI-style/extended) predicting splice site usage from sequence with tissue-aware outputs",
+    "tokenization": null,
+    "parameter_count": null,
+    "pretraining_corpus": null,
+    "license": {
+      "code": "GPL-3.0"
+    },
+    "commercial_use_status": "allowed",
+    "clinical_use_status": "not_for_clinical_use",
+    "weights_available": "yes",
+    "code_available": "yes",
+    "paper_url": "https://genomebiology.biomedcentral.com/articles/10.1186/s13059-022-02664-4",
+    "repo_url": "https://github.com/tkzeng/Pangolin",
+    "hf_url": null,
+    "evidence_summary": [
+      "Described in a 2022 Genome Biology open-access method paper. Public GitHub repository with examples, CLI scripts, and a Colab notebook; repository is actively maintained with multiple commits and forks."
+    ],
+    "limitations": [
+      "Designed and trained for human RNA splicing; transfer to other organisms is not established in the sources.",
+      "Provides splice-site strength and variant splicing-impact predictions, not calibrated clinical pathogenicity.",
+      "Specific context length and parameter count are not stated in the fetched sources."
+    ],
+    "safety_notes": [
+      "Research use only; not validated for clinical variant interpretation or diagnostic use."
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/tkzeng/Pangolin",
+        "source_type": "repo",
+        "date_accessed": "2026-06-09"
+      },
+      {
+        "url": "https://genomebiology.biomedcentral.com/articles/10.1186/s13059-022-02664-4",
+        "source_type": "paper",
+        "date_accessed": "2026-06-09"
+      },
+      {
+        "url": "https://github.com/tkzeng/Pangolin/blob/main/LICENSE",
+        "source_type": "license",
+        "date_accessed": "2026-06-09",
+        "notes": "LICENSE text read this session = GNU General Public License v3 (commercial use permitted under copyleft)."
+      }
+    ],
+    "review_status": "reviewed",
+    "field_confidence": {
+      "model_class": "high",
+      "license": "high",
+      "commercial_use_status": "high",
+      "clinical_use_status": "high"
+    }
+  },
+  {
+    "id": "plink",
+    "name": "PLINK",
+    "aliases": [
+      "plink",
+      "plink1.9",
+      "plink2"
+    ],
+    "object_type": "statistical_tool",
+    "model_class": "statistical_genetics_engine",
+    "secondary_classes": [],
+    "plain_language_summary": "The workhorse toolkit for genotype data: QC, filtering, LD, relatedness, PCA, and basic association testing across a cohort. PLINK 2 scales to biobank data. It operates on genotype/phenotype tables, not on raw DNA sequence grammar.\n",
+    "best_for": [
+      "genotype QC, filtering, LD pruning, PCA, relatedness",
+      "basic cohort association testing and data management",
+      "preparing inputs for mixed-model GWAS tools"
+    ],
+    "not_for": [
+      "reading a single FASTA/DNA sequence",
+      "promoter/enhancer activity prediction",
+      "sequence-based variant-effect prediction"
+    ],
+    "common_confusions": [
+      "listed next to DNABERT/Enformer as if it were a sequence model",
+      "expected to score a single sequence (wrong class entirely)"
+    ],
+    "wrong_tool_warning": "PLINK is a statistical genetics toolkit. It needs cohort genotypes/phenotypes, not a raw sequence. For sequence questions use a sequence model instead.\n",
+    "input_types": [
+      "genotype_matrix",
+      "phenotype_table",
+      "covariate_table",
+      "vcf_variants"
+    ],
+    "output_types": [
+      "association_statistics"
+    ],
+    "organism_coverage": [
+      "human",
+      "any"
+    ],
+    "modality": [
+      "genotype"
+    ],
+    "max_context_bp": null,
+    "architecture": "genotype data toolkit + regression-based association (PLINK 1.9 / 2)",
+    "parameter_count": null,
+    "license": {
+      "code": "GPL-3.0"
+    },
+    "commercial_use_status": "allowed",
+    "clinical_use_status": "not_for_clinical_use",
+    "weights_available": "no",
+    "code_available": "yes",
+    "paper_url": "https://gigascience.biomedcentral.com/articles/10.1186/s13742-015-0047-8",
+    "repo_url": "https://github.com/chrchang/plink-ng",
+    "hf_url": null,
+    "evidence_summary": [
+      "Chang et al., GigaScience 2015 (PLINK 1.9 rewrite); Purcell et al., AJHG 2007 (original).",
+      "GPLv3; the basis for the \"allowed\" commercial status (verify current terms)."
+    ],
+    "limitations": [
+      "Basic association only; for relatedness/imbalance use REGENIE/SAIGE/BOLT-LMM.",
+      "Not a sequence model; no notion of sequence grammar."
+    ],
+    "safety_notes": [
+      "statistical-genetics category anchor"
+    ],
+    "sources": [
+      {
+        "url": "https://gigascience.biomedcentral.com/articles/10.1186/s13742-015-0047-8",
+        "source_type": "paper",
+        "date_accessed": "2026-06-09"
+      },
+      {
+        "url": "https://www.cog-genomics.org/plink/",
+        "source_type": "docs"
+      },
+      {
+        "url": "https://github.com/chrchang/plink-ng/blob/master/2.0/COPYING",
+        "source_type": "license",
+        "date_accessed": "2026-06-09",
+        "notes": "2.0/COPYING read this session = \"GNU GENERAL PUBLIC LICENSE Version 3, 29 June 2007\"; 2.0/COPYING.LESSER = LGPLv3. No root LICENSE file (so the GitHub SPDX detector reports none), but the COPYING files are unambiguous."
+      }
+    ],
+    "review_status": "reviewed",
+    "field_confidence": {
+      "model_class": "high",
+      "license": "high",
+      "commercial_use_status": "high",
+      "clinical_use_status": "high"
+    }
+  },
+  {
+    "id": "regenie",
+    "name": "REGENIE",
+    "aliases": [
+      "regenie"
+    ],
+    "object_type": "statistical_tool",
+    "model_class": "statistical_genetics_engine",
+    "secondary_classes": [],
+    "plain_language_summary": "A whole-genome regression method for GWAS at biobank scale. Tests genotype/phenotype association across a cohort. It is NOT an AI sequence model and does not read DNA grammar from a single sequence.\n",
+    "best_for": [
+      "GWAS of quantitative and binary traits at biobank scale",
+      "cohort genotype/phenotype association with covariates",
+      "handling relatedness and population structure"
+    ],
+    "not_for": [
+      "reading a single FASTA sequence",
+      "promoter/enhancer activity prediction",
+      "variant functional-effect prediction from sequence"
+    ],
+    "common_confusions": [
+      "listed alongside DNABERT/Enformer as if it were a sequence model",
+      "expected to score a single promoter sequence (wrong class entirely)"
+    ],
+    "wrong_tool_warning": "REGENIE is a statistical genetics engine. It needs a cohort of genotypes and phenotypes, not a raw sequence. For sequence-from-function questions use a sequence-to-function predictor instead.\n",
+    "input_types": [
+      "genotype_matrix",
+      "phenotype_table",
+      "covariate_table",
+      "vcf_variants"
+    ],
+    "output_types": [
+      "association_statistics"
+    ],
+    "organism_coverage": [
+      "human"
+    ],
+    "modality": [
+      "genotype"
+    ],
+    "max_context_bp": null,
+    "architecture": "whole-genome regression (stacked ridge + LMM-style step)",
+    "parameter_count": null,
+    "license": {
+      "code": "MIT"
+    },
+    "commercial_use_status": "allowed",
+    "clinical_use_status": "not_for_clinical_use",
+    "weights_available": "no",
+    "code_available": "yes",
+    "paper_url": "https://www.nature.com/articles/s41588-021-00870-7",
+    "repo_url": "https://github.com/rgcgithub/regenie",
+    "hf_url": null,
+    "evidence_summary": [
+      "Widely benchmarked GWAS engine (PMC9544087 compares GENESIS/SAIGE/REGENIE/fastGWA-GLMM)."
+    ],
+    "limitations": [
+      "Not a sequence model; carries no notion of sequence grammar or function."
+    ],
+    "safety_notes": [
+      "category anchor to prevent wrong-tool recommendations"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/rgcgithub/regenie",
+        "source_type": "github",
+        "date_accessed": "2026-06-09"
+      },
+      {
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9544087/",
+        "source_type": "paper",
+        "notes": "GWAS-tool comparison incl. REGENIE/SAIGE."
+      },
+      {
+        "url": "https://raw.githubusercontent.com/rgcgithub/regenie/master/LICENSE",
+        "source_type": "license",
+        "date_accessed": "2026-06-09",
+        "notes": "MIT License (2020-2021 Mbatchou, Ziyatdinov, Marchini), read this session."
+      }
+    ],
+    "review_status": "reviewed",
+    "field_confidence": {
+      "model_class": "high",
+      "license": "high",
+      "commercial_use_status": "high",
+      "clinical_use_status": "high"
+    }
+  },
+  {
+    "id": "saige",
+    "name": "SAIGE",
+    "aliases": [
+      "saige"
+    ],
+    "object_type": "statistical_tool",
+    "model_class": "statistical_genetics_engine",
+    "secondary_classes": [],
+    "plain_language_summary": "A mixed-model GWAS method built for binary traits with severe case-control imbalance at biobank scale, with a region-based test (SAIGE-GENE+) for rare variants. Tests cohort genotype/phenotype association; it is not a sequence model.\n",
+    "best_for": [
+      "case-control GWAS with heavy imbalance at biobank scale",
+      "controlling relatedness and population structure",
+      "rare-variant region/gene-based tests (SAIGE-GENE+)"
+    ],
+    "not_for": [
+      "reading a single FASTA/DNA sequence",
+      "promoter/enhancer activity prediction",
+      "sequence-based variant-effect prediction"
+    ],
+    "common_confusions": [
+      "grouped with sequence models as if interchangeable",
+      "expected to score a single promoter sequence (wrong class)"
+    ],
+    "wrong_tool_warning": "SAIGE is a statistical genetics engine for cohorts. It needs genotypes and phenotypes, not a raw sequence. For sequence questions use a sequence model.\n",
+    "input_types": [
+      "genotype_matrix",
+      "phenotype_table",
+      "covariate_table",
+      "vcf_variants"
+    ],
+    "output_types": [
+      "association_statistics"
+    ],
+    "organism_coverage": [
+      "human"
+    ],
+    "modality": [
+      "genotype"
+    ],
+    "max_context_bp": null,
+    "architecture": "logistic mixed model with saddlepoint approximation (SAIGE-GENE+ for rare variants)",
+    "parameter_count": null,
+    "license": {
+      "code": "GPL-3.0"
+    },
+    "commercial_use_status": "allowed",
+    "clinical_use_status": "not_for_clinical_use",
+    "weights_available": "no",
+    "code_available": "yes",
+    "paper_url": "https://www.nature.com/articles/s41588-018-0184-y",
+    "repo_url": "https://github.com/saigegit/SAIGE",
+    "hf_url": null,
+    "evidence_summary": [
+      "Zhou et al., Nature Genetics 2018; mixed model for imbalanced binary traits at scale.",
+      "Benchmarked against REGENIE/fastGWA (PMC9544087)."
+    ],
+    "limitations": [
+      "Specialized for case-control imbalance; not a general sequence tool."
+    ],
+    "safety_notes": [
+      "statistical-genetics category anchor"
+    ],
+    "sources": [
+      {
+        "url": "https://www.nature.com/articles/s41588-018-0184-y",
+        "source_type": "paper",
+        "date_accessed": "2026-06-09"
+      },
+      {
+        "url": "https://github.com/saigegit/SAIGE",
+        "source_type": "github"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/saigegit/SAIGE/main/LICENSE",
+        "source_type": "license",
+        "date_accessed": "2026-06-09",
+        "notes": "GNU GPL v3 (full license text in repo), read this session."
+      }
+    ],
+    "review_status": "reviewed",
+    "field_confidence": {
+      "model_class": "high",
+      "license": "high",
+      "commercial_use_status": "high",
+      "clinical_use_status": "high"
+    }
+  },
+  {
+    "id": "scfoundation",
+    "name": "scFoundation",
+    "aliases": [
+      "scfoundation",
+      "xTrimoGene"
+    ],
+    "object_type": "model",
+    "model_class": "single_cell_foundation_model",
+    "secondary_classes": [],
+    "plain_language_summary": "A large single-cell foundation model (~100M params over ~20k genes) with a read-depth-aware (xTrimoGene) architecture, pretrained on tens of millions of cells. Produces cell embeddings for annotation, perturbation, and drug-response tasks from expression matrices.\n",
+    "best_for": [
+      "cell embeddings and annotation across tissues",
+      "perturbation and drug-response prediction",
+      "read-depth-robust single-cell representation"
+    ],
+    "not_for": [
+      "raw DNA sequence tasks",
+      "cohort-level GWAS association",
+      "clinical diagnosis"
+    ],
+    "common_confusions": [
+      "grouped with DNA sequence models (different modality entirely)",
+      "assumed to need uniform sequencing depth (it models read depth explicitly)"
+    ],
+    "wrong_tool_warning": "scFoundation works on single-cell expression, not DNA sequence, and is not a population or clinical tool.\n",
+    "input_types": [
+      "single_cell_matrix",
+      "expression_matrix"
+    ],
+    "output_types": [
+      "embedding",
+      "annotation"
+    ],
+    "organism_coverage": [
+      "human"
+    ],
+    "modality": [
+      "single_cell_expression"
+    ],
+    "max_context_bp": null,
+    "architecture": "xTrimoGene (read-depth-aware) transformer, ~100M params",
+    "parameter_count": null,
+    "license": {
+      "code": "Apache-2.0"
+    },
+    "commercial_use_status": "unclear",
+    "clinical_use_status": "not_for_clinical_use",
+    "weights_available": "yes",
+    "code_available": "yes",
+    "paper_url": "https://www.nature.com/articles/s41592-024-02305-7",
+    "repo_url": "https://github.com/biomap-research/scFoundation",
+    "hf_url": null,
+    "evidence_summary": [
+      "Hao et al., Nature Methods 2024; large read-depth-aware single-cell foundation model."
+    ],
+    "limitations": [
+      "Expression-only; bounded by pretraining cell composition.",
+      "Code is Apache-2.0, but weights are distributed via access request; confirm the weights' commercial terms before relying on them."
+    ],
+    "safety_notes": [
+      "research-use model metadata only"
+    ],
+    "sources": [
+      {
+        "url": "https://www.nature.com/articles/s41592-024-02305-7",
+        "source_type": "paper",
+        "date_accessed": "2026-06-09"
+      },
+      {
+        "url": "https://github.com/biomap-research/scFoundation",
+        "source_type": "github"
+      },
+      {
+        "url": "https://github.com/biomap-research/scFoundation/blob/main/LICENSE",
+        "source_type": "license",
+        "date_accessed": "2026-06-09",
+        "notes": "Code Apache-2.0 (GitHub-detected). Weights access-gated; commercial terms of the weights not confirmed this session."
+      }
+    ],
+    "review_status": "needs_verification",
+    "field_confidence": {
+      "model_class": "high",
+      "license": "high",
+      "commercial_use_status": "low",
+      "clinical_use_status": "high"
+    }
+  },
+  {
+    "id": "scgpt",
+    "name": "scGPT",
+    "aliases": [],
+    "object_type": "model",
+    "model_class": "single_cell_foundation_model",
+    "secondary_classes": [],
+    "plain_language_summary": "A single-cell foundation model trained on cell-by-gene expression. Produces cell embeddings and supports annotation and perturbation tasks. It works on expression matrices, not raw DNA sequence.\n",
+    "best_for": [
+      "cell-type annotation",
+      "cell embeddings / integration",
+      "perturbation prediction (fine-tuned)"
+    ],
+    "not_for": [
+      "scoring a raw FASTA/DNA sequence",
+      "GWAS association",
+      "regulatory activity from sequence"
+    ],
+    "common_confusions": [
+      "expected to take a DNA sequence (it takes an expression matrix)"
+    ],
+    "wrong_tool_warning": "scGPT operates on single-cell expression matrices. For a DNA-sequence question use a DNA language model or sequence-to-function predictor instead.\n",
+    "input_types": [
+      "single_cell_matrix",
+      "expression_matrix"
+    ],
+    "output_types": [
+      "embedding",
+      "annotation"
+    ],
+    "organism_coverage": [
+      "human"
+    ],
+    "modality": [
+      "expression"
+    ],
+    "max_context_bp": null,
+    "architecture": "Transformer over gene-expression tokens",
+    "parameter_count": null,
+    "license": {
+      "code": "MIT"
+    },
+    "commercial_use_status": "allowed",
+    "clinical_use_status": "not_for_clinical_use",
+    "weights_available": "yes",
+    "code_available": "yes",
+    "paper_url": "https://www.nature.com/articles/s41592-024-02201-0",
+    "repo_url": "https://github.com/bowang-lab/scGPT",
+    "hf_url": null,
+    "evidence_summary": [
+      "A zero-shot evaluation (Genome Biology 2025, s13059-025-03574-x) found scGPT and Geneformer underperform simpler embeddings in zero-shot settings."
+    ],
+    "limitations": [
+      "Zero-shot performance can trail simpler baselines; fine-tuning often needed."
+    ],
+    "safety_notes": [
+      "research-use model metadata only"
+    ],
+    "sources": [
+      {
+        "url": "https://www.nature.com/articles/s41592-024-02201-0",
+        "source_type": "paper",
+        "date_accessed": "2026-06-09"
+      },
+      {
+        "url": "https://link.springer.com/article/10.1186/s13059-025-03574-x",
+        "source_type": "paper",
+        "notes": "Zero-shot limitations of scGPT/Geneformer."
+      },
+      {
+        "url": "https://github.com/bowang-lab/scGPT",
+        "source_type": "license",
+        "date_accessed": "2026-06-09",
+        "notes": "MIT via GitHub SPDX, confirmed this session."
+      }
+    ],
+    "review_status": "reviewed",
+    "field_confidence": {
+      "model_class": "high",
+      "license": "high",
+      "commercial_use_status": "high",
+      "clinical_use_status": "high"
+    }
+  },
+  {
+    "id": "sei",
+    "name": "Sei",
+    "aliases": [
+      "sei-framework"
+    ],
+    "object_type": "model",
+    "model_class": "variant_effect_predictor",
+    "secondary_classes": [
+      "sequence_to_function_predictor"
+    ],
+    "plain_language_summary": "A sequence model that predicts ~21,907 chromatin profiles from DNA and summarizes them into 40 interpretable \"sequence classes,\" used to score the regulatory effect of non-coding variants. Bridges sequence-to-function prediction and variant-effect scoring for regulatory (non-coding) variation.\n",
+    "best_for": [
+      "scoring regulatory/non-coding variant effects from sequence",
+      "assigning sequence to interpretable regulatory classes",
+      "chromatin-profile prediction from sequence"
+    ],
+    "not_for": [
+      "coding/missense pathogenicity (use a coding VEP)",
+      "cohort-level GWAS association",
+      "clinical interpretation without validation"
+    ],
+    "common_confusions": [
+      "confused with coding variant predictors like AlphaMissense (Sei is regulatory)",
+      "treated purely as a predictor when its value is the sequence-class summary"
+    ],
+    "wrong_tool_warning": "Sei scores regulatory/non-coding variants via chromatin-profile prediction. It is not a coding-variant classifier and not a population association tool.\n",
+    "input_types": [
+      "dna_sequence",
+      "genomic_interval",
+      "vcf_variants"
+    ],
+    "output_types": [
+      "chromatin_prediction",
+      "variant_effect_score",
+      "regulatory_impact"
+    ],
+    "organism_coverage": [
+      "human"
+    ],
+    "modality": [
+      "dna_sequence"
+    ],
+    "max_context_bp": 4096,
+    "architecture": "deep CNN predicting ~21,907 chromatin profiles -> 40 sequence classes",
+    "parameter_count": null,
+    "license": {
+      "code": "NonCommercial-Academic",
+      "weights": "NonCommercial-Academic",
+      "notes": "Princeton/Simons/UTSW license: redistribution and use permitted for academic and research use only. Commercial use not permitted without a separate grant."
+    },
+    "commercial_use_status": "restricted",
+    "clinical_use_status": "not_for_clinical_use",
+    "weights_available": "yes",
+    "code_available": "yes",
+    "paper_url": "https://www.nature.com/articles/s41588-022-01102-2",
+    "repo_url": "https://github.com/FunctionLab/sei-framework",
+    "hf_url": null,
+    "evidence_summary": [
+      "Chen et al., Nature Genetics 2022; sequence-class framework for regulatory variant effect."
+    ],
+    "limitations": [
+      "Regulatory/non-coding focus; not for coding pathogenicity.",
+      "Human chromatin profiles only."
+    ],
+    "safety_notes": [
+      "coding-vs-regulatory variant anchor"
+    ],
+    "sources": [
+      {
+        "url": "https://www.nature.com/articles/s41588-022-01102-2",
+        "source_type": "paper",
+        "date_accessed": "2026-06-09"
+      },
+      {
+        "url": "https://github.com/FunctionLab/sei-framework",
+        "source_type": "github"
+      },
+      {
+        "url": "https://github.com/FunctionLab/sei-framework/blob/master/LICENSE",
+        "source_type": "license",
+        "date_accessed": "2026-06-09",
+        "notes": "LICENSE text read this session (Trustees of Princeton, Simons Foundation, UTSW): \"permitted for academic and research use only.\" Non-commercial."
+      }
+    ],
+    "review_status": "reviewed",
+    "field_confidence": {
+      "model_class": "high",
+      "license": "high",
+      "commercial_use_status": "high",
+      "clinical_use_status": "high"
+    }
+  },
+  {
+    "id": "spliceai",
+    "name": "SpliceAI",
+    "aliases": [],
+    "object_type": "model",
+    "model_class": "variant_effect_predictor",
+    "secondary_classes": [
+      "sequence_to_function_predictor"
+    ],
+    "plain_language_summary": "SpliceAI is a deep learning tool that takes a DNA sequence and predicts where splice sites occur, and also scores how much a genetic variant is likely to disrupt splicing. It is widely used to flag candidate splice-altering variants from sequencing studies.",
+    "expert_summary": "SpliceAI is a 32-layer dilated convolutional neural network (originally described as a deep residual network with 1D convolutions) trained on pre-mRNA transcript annotations from GENCODE/RefSeq to predict splice site positions (acceptor, donor, neither) from a 10,000 bp input sequence window. It outputs per-base probabilities and delta scores indicating the gain/loss of splice sites for a given variant, enabling annotation of substitution and short insertion/deletion variants for their predicted splice-altering effects.",
+    "best_for": [
+      "Annotating genetic variants (SNVs and short indels) with predicted splice-altering effects",
+      "Predicting splice site locations from raw DNA sequence",
+      "Prioritizing candidate variants for splice disruption in rare disease studies"
+    ],
+    "not_for": [
+      "Population-level genotype/phenotype association testing",
+      "Clinical variant interpretation or diagnostic reporting",
+      "Protein-level functional effect prediction",
+      "Predicting expression levels or chromatin accessibility"
+    ],
+    "common_confusions": [
+      "Confused with a general variant pathogenicity predictor (e.g., CADD) \u2014 SpliceAI is splice-specific",
+      "Confused with a population genetics/GWAS tool \u2014 it scores sequence context, not cohorts",
+      "Confused with clinical splice interpreters \u2014 it is a research predictor, not a validated clinical classifier"
+    ],
+    "wrong_tool_warning": "SpliceAI predicts splice site usage from sequence; it does not perform variant pathogenicity classification, does not test for population associations, and is not a validated clinical decision support tool. Use dedicated clinical/ACMG interpreters for diagnostic workflows.",
+    "input_types": [
+      "DNA sequence (FASTA) with optional VCF variants"
+    ],
+    "output_types": [
+      "Per-base splice site probabilities (acceptor/donor/neither)",
+      "Per-variant delta scores for splice site gain/loss"
+    ],
+    "organism_coverage": [
+      "human"
+    ],
+    "modality": [
+      "dna_sequence"
+    ],
+    "max_context_bp": 10000,
+    "architecture": "Deep dilated 1D convolutional neural network (residual blocks) predicting per-position splice site type",
+    "tokenization": "Raw one-hot DNA sequence (A/C/G/T + masking)",
+    "parameter_count": null,
+    "pretraining_corpus": "Splice site annotations from GENCODE and RefSeq transcript reference databases (human pre-mRNA)",
+    "license": {
+      "code": "PolyForm-Strict-1.0.0",
+      "weights": "PolyForm-Strict-1.0.0"
+    },
+    "commercial_use_status": "restricted",
+    "clinical_use_status": "not_for_clinical_use",
+    "weights_available": "yes",
+    "code_available": "yes",
+    "paper_url": "https://doi.org/10.1016/j.cell.2018.12.015",
+    "repo_url": "https://github.com/Illumina/SpliceAI",
+    "hf_url": null,
+    "evidence_summary": [
+      "SpliceAI was published in Cell (Jaganathan et al., 2019) and is distributed as an open-source Python package by Illumina on GitHub. The repository provides pre-trained model weights and inference scripts for annotating variants with predicted splice effects."
+    ],
+    "limitations": [
+      "Trained primarily on human reference transcript annotations; performance on non-human or non-canonical splicing may be limited",
+      "Outputs are sequence-based predictions and do not account for tissue-specific splicing regulation",
+      "Originally a research tool; not validated as a clinical diagnostic classifier",
+      "Cannot capture long-range RNA structure or trans-acting splicing factors",
+      "Pre-computed annotations cover only SNVs and small (1\u20134 bp) indels at the time of original release"
+    ],
+    "safety_notes": [
+      "License was updated to PolyForm Strict, which restricts commercial use; check current LICENSE terms before any commercial deployment",
+      "GitHub repository has been archived and is read-only; users should consider community forks for active maintenance",
+      "Predictions should not be used as sole evidence for clinical variant interpretation without orthogonal validation"
+    ],
+    "sources": [
+      {
+        "url": "https://www.cell.com/cell/fulltext/S0092-8674(18)31629-5",
+        "source_type": "paper",
+        "date_accessed": "2026-06-09"
+      },
+      {
+        "url": "https://github.com/Illumina/SpliceAI",
+        "source_type": "repo",
+        "date_accessed": "2026-06-09"
+      },
+      {
+        "url": "https://github.com/Illumina/SpliceAI/blob/master/LICENSE",
+        "source_type": "license",
+        "date_accessed": "2026-06-09",
+        "notes": "LICENSE text read this session = PolyForm Strict License 1.0.0 (noncommercial purposes only). Repo is archived/read-only."
+      }
+    ],
+    "review_status": "reviewed",
+    "field_confidence": {
+      "model_class": "high",
+      "license": "high",
+      "commercial_use_status": "high",
+      "clinical_use_status": "high"
+    }
+  }
+]

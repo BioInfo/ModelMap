@@ -1,0 +1,481 @@
+[
+  {
+    "id": "bend",
+    "name": "BEND",
+    "aliases": [
+      "Benchmarking DNA Language models"
+    ],
+    "object_type": "benchmark",
+    "model_class": "benchmark_suite",
+    "plain_language_summary": "A benchmark that evaluates DNA language models on biologically meaningful human-genome tasks (gene finding, enhancer annotation, chromatin, variant effects, CpG methylation). Use it to compare DNA-LMs on realistic biology, not to run your own sequence.\n",
+    "best_for": [
+      "comparing DNA-LMs on realistic human-genome tasks",
+      "assessing long- and short-range biological tasks together"
+    ],
+    "not_for": [
+      "being run on your own sequence (it scores models, not data)",
+      "producing a single universal \"best model\""
+    ],
+    "task_families": [
+      "gene_finding",
+      "enhancer_annotation",
+      "chromatin_accessibility",
+      "variant_effect",
+      "cpg_methylation"
+    ],
+    "organisms": [
+      "human"
+    ],
+    "modalities": [
+      "dna_sequence"
+    ],
+    "evaluation_regimes": [
+      "linear_probe",
+      "supervised_head"
+    ],
+    "model_classes_evaluated": [
+      "dna_language_model",
+      "sequence_to_function_predictor"
+    ],
+    "metrics": [
+      "task-specific (AUROC",
+      "correlation",
+      "accuracy)"
+    ],
+    "limitations": [
+      "Per-task numeric tables require primary extraction before publication."
+    ],
+    "sources": [
+      {
+        "url": "https://arxiv.org/abs/2311.12570",
+        "source_type": "preprint",
+        "date_accessed": "2026-06-09",
+        "notes": "ICLR 2024; biologically meaningful DNA-LM tasks. Verified in landscape sweep."
+      }
+    ],
+    "review_status": "reviewed",
+    "field_confidence": {
+      "model_class": "high",
+      "numeric_claims": "not_applicable"
+    }
+  },
+  {
+    "id": "bgcs_bench",
+    "name": "BGCs-Bench",
+    "aliases": [
+      "bgc-bench",
+      "biosynthetic gene clusters benchmark"
+    ],
+    "object_type": "benchmark",
+    "model_class": "benchmark_suite",
+    "plain_language_summary": "A benchmark for long-context genome language models on biosynthetic gene cluster (BGC) tasks, a microbial/metagenomic problem where long-range context matters. Use it to compare long-context genome models on BGC biology, not to run your own sequence.\n",
+    "best_for": [
+      "comparing long-context genome models on biosynthetic gene cluster tasks",
+      "microbial/metagenomic long-range evaluation"
+    ],
+    "not_for": [
+      "being run on your own sequence (it scores models, not data)",
+      "human regulatory comparison (use BEND/DART-Eval)"
+    ],
+    "task_families": [
+      "biosynthetic_gene_clusters",
+      "long_range_microbial"
+    ],
+    "organisms": [
+      "microbial",
+      "metagenome"
+    ],
+    "modalities": [
+      "dna_sequence"
+    ],
+    "evaluation_regimes": [
+      "task_specific"
+    ],
+    "model_classes_evaluated": [
+      "dna_language_model",
+      "generative_sequence_model"
+    ],
+    "metrics": [
+      "task-specific"
+    ],
+    "limitations": [
+      "Recent (May 2026); numeric tables require primary extraction before publication."
+    ],
+    "sources": [
+      {
+        "url": "https://www.biorxiv.org/content/10.1101/2026.05.12.724296",
+        "source_type": "paper",
+        "date_accessed": "2026-06-09",
+        "notes": "May 2026; long-context genome LMs on BGCs. Verified real in landscape sweep."
+      }
+    ],
+    "review_status": "reviewed",
+    "field_confidence": {
+      "model_class": "high",
+      "numeric_claims": "not_applicable"
+    }
+  },
+  {
+    "id": "dart_eval",
+    "name": "DART-Eval",
+    "aliases": [
+      "dart-eval"
+    ],
+    "object_type": "benchmark",
+    "model_class": "benchmark_suite",
+    "plain_language_summary": "A benchmark for DNA language models on regulatory (cis-regulatory) DNA tasks, evaluated across increasing difficulty and multiple regimes (zero-shot, probing, fine-tuning). Use it to compare DNA-LM representations on regulatory biology, not to run your own sequence.\n",
+    "best_for": [
+      "comparing DNA-LM representations on regulatory tasks",
+      "assessing zero-shot vs probe vs fine-tune behavior"
+    ],
+    "not_for": [
+      "being run on your own sequence (it scores models, not data)",
+      "producing a single universal \"best model\""
+    ],
+    "task_families": [
+      "regulatory_dna",
+      "enhancer",
+      "tf_binding",
+      "chromatin_accessibility"
+    ],
+    "organisms": [
+      "human"
+    ],
+    "modalities": [
+      "dna_sequence"
+    ],
+    "evaluation_regimes": [
+      "zero_shot",
+      "linear_probe",
+      "fine_tuning"
+    ],
+    "model_classes_evaluated": [
+      "dna_language_model",
+      "sequence_to_function_predictor"
+    ],
+    "metrics": [
+      "task-specific (accuracy",
+      "correlation",
+      "AUROC)"
+    ],
+    "limitations": [
+      "Exact per-task numeric tables require primary extraction before publication."
+    ],
+    "sources": [
+      {
+        "url": "https://arxiv.org/abs/2412.05430",
+        "source_type": "preprint",
+        "date_accessed": "2026-06-09",
+        "notes": "NeurIPS 2024 Datasets & Benchmarks; verified in landscape sweep."
+      }
+    ],
+    "review_status": "reviewed",
+    "field_confidence": {
+      "model_class": "high",
+      "numeric_claims": "not_applicable"
+    }
+  },
+  {
+    "id": "dgeb",
+    "name": "DGEB",
+    "aliases": [
+      "Diverse Genomic Embedding Benchmark"
+    ],
+    "object_type": "benchmark",
+    "model_class": "benchmark_suite",
+    "plain_language_summary": "A genomic embedding benchmark (in the spirit of MTEB) covering six task types across 18 datasets spanning all three domains of life, for both nucleic-acid and protein models. Use it to compare embedding quality broadly across taxa, not to run your own sequence.\n",
+    "best_for": [
+      "comparing genomic/protein embedding quality across diverse taxa",
+      "broad multi-domain-of-life evaluation"
+    ],
+    "not_for": [
+      "being run on your own sequence (it scores models, not data)",
+      "human-only regulatory comparison (use DART-Eval/BEND)"
+    ],
+    "task_families": [
+      "classification",
+      "retrieval",
+      "clustering",
+      "embedding_quality"
+    ],
+    "organisms": [
+      "bacteria",
+      "archaea",
+      "eukaryote",
+      "multi_species"
+    ],
+    "modalities": [
+      "dna_sequence",
+      "protein_sequence"
+    ],
+    "evaluation_regimes": [
+      "embedding_probe"
+    ],
+    "model_classes_evaluated": [
+      "dna_language_model",
+      "protein_language_model"
+    ],
+    "metrics": [
+      "task-specific embedding metrics"
+    ],
+    "n_tasks": 6,
+    "n_datasets": 18,
+    "limitations": [
+      "Embedding-probe protocol; not fine-tuned performance."
+    ],
+    "sources": [
+      {
+        "url": "https://www.biorxiv.org/content/10.1101/2024.07.10.602933",
+        "source_type": "paper",
+        "date_accessed": "2026-06-09",
+        "notes": "TattaBio; six tasks / 18 datasets / 3 domains. Verified in landscape sweep."
+      }
+    ],
+    "review_status": "reviewed",
+    "field_confidence": {
+      "model_class": "high",
+      "numeric_claims": "not_applicable"
+    }
+  },
+  {
+    "id": "dnalongbench",
+    "name": "DNALONGBENCH",
+    "aliases": [
+      "dna-long-bench"
+    ],
+    "object_type": "benchmark",
+    "model_class": "benchmark_suite",
+    "plain_language_summary": "A benchmark of five long-range genomic prediction tasks that require context up to 1 Mbp (e.g. contact maps, eQTL, regulatory readouts). It probes whether models actually use long-range context. Use it to compare long-context models, not to run your own sequence.\n",
+    "best_for": [
+      "comparing models on genuinely long-range (up to 1 Mbp) tasks",
+      "testing whether a model exploits long context"
+    ],
+    "not_for": [
+      "being run on your own sequence (it scores models, not data)",
+      "short-window task comparison (use GUE/GENEB)"
+    ],
+    "task_families": [
+      "contact_map",
+      "eqtl",
+      "long_range_regulatory"
+    ],
+    "organisms": [
+      "human"
+    ],
+    "modalities": [
+      "dna_sequence"
+    ],
+    "evaluation_regimes": [
+      "task_specific"
+    ],
+    "model_classes_evaluated": [
+      "sequence_to_function_predictor",
+      "dna_language_model"
+    ],
+    "metrics": [
+      "task-specific (correlation",
+      "accuracy)"
+    ],
+    "limitations": [
+      "Exact Akita/Caduceus-PS/HyenaDNA contact-map numbers require primary extraction."
+    ],
+    "sources": [
+      {
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12627797/",
+        "source_type": "paper",
+        "date_accessed": "2026-06-09",
+        "notes": "Nov 2025; five long-range tasks up to 1 Mbp. Verified in landscape sweep."
+      }
+    ],
+    "review_status": "reviewed",
+    "field_confidence": {
+      "model_class": "high",
+      "numeric_claims": "not_applicable"
+    }
+  },
+  {
+    "id": "geneb",
+    "name": "GENEB",
+    "aliases": [
+      "GENEB: Why Genomic Models Are Hard to Compare"
+    ],
+    "object_type": "benchmark",
+    "model_class": "benchmark_suite",
+    "plain_language_summary": "A large-scale diagnostic benchmark that evaluates frozen representations from 40 genomic foundation models across 100 tasks. Its core finding: rankings are task- and regime-dependent, bigger is not reliably better, and aggregate leaderboards mislead. Use it to compare models by task, not to crown a winner.\n",
+    "best_for": [
+      "comparing genomic FM embeddings by task family",
+      "understanding ranking instability across tasks/regimes"
+    ],
+    "not_for": [
+      "being run on your own sequence (it scores models, not data)",
+      "producing a single universal \"best model\""
+    ],
+    "task_families": [
+      "promoter_prediction",
+      "enhancer_prediction",
+      "chromatin_accessibility",
+      "splice_site_prediction",
+      "classification"
+    ],
+    "organisms": [
+      "human",
+      "multi_species"
+    ],
+    "modalities": [
+      "dna_sequence"
+    ],
+    "evaluation_regimes": [
+      "linear_probe",
+      "few_shot",
+      "full_data_probe"
+    ],
+    "model_classes_evaluated": [
+      "dna_language_model",
+      "sequence_to_function_predictor",
+      "generative_sequence_model"
+    ],
+    "metrics": [
+      "task-specific (accuracy",
+      "correlation",
+      "AUROC)"
+    ],
+    "n_models": 40,
+    "n_tasks": 100,
+    "limitations": [
+      "Frozen-representation (probing) protocol; not fine-tuned performance.",
+      "Exact numeric tables (param-count Spearman, SSM-vs-Transformer differentials) require primary extraction before publication."
+    ],
+    "sources": [
+      {
+        "url": "https://arxiv.org/abs/2606.04525",
+        "source_type": "preprint",
+        "date_accessed": "2026-06-09",
+        "notes": "Posted ~2026-06-04; v1 and v2 within days. Very current."
+      }
+    ],
+    "review_status": "reviewed",
+    "field_confidence": {
+      "model_class": "high",
+      "numeric_claims": "not_applicable"
+    }
+  },
+  {
+    "id": "mrnabench",
+    "name": "mRNABench",
+    "aliases": [
+      "mrna-bench"
+    ],
+    "object_type": "benchmark",
+    "model_class": "benchmark_suite",
+    "plain_language_summary": "A benchmark assessing the representational quality of models on mature mRNA, a modality between DNA and protein that is easy to mis-route to a DNA model. Use it to compare mRNA/RNA representations, not to run your own sequence.\n",
+    "best_for": [
+      "comparing model representations on mature-mRNA tasks",
+      "anchoring the RNA modality so DNA models are not misapplied to mRNA"
+    ],
+    "not_for": [
+      "being run on your own sequence (it scores models, not data)",
+      "DNA-only or protein-only comparison"
+    ],
+    "task_families": [
+      "mrna_representation",
+      "rna_property_prediction"
+    ],
+    "organisms": [
+      "human"
+    ],
+    "modalities": [
+      "rna_sequence"
+    ],
+    "evaluation_regimes": [
+      "embedding_probe"
+    ],
+    "model_classes_evaluated": [
+      "rna_language_model",
+      "dna_language_model"
+    ],
+    "metrics": [
+      "task-specific representational quality"
+    ],
+    "limitations": [
+      "Numeric tables require primary extraction before publication."
+    ],
+    "sources": [
+      {
+        "url": "https://pubmed.ncbi.nlm.nih.gov/40672173/",
+        "source_type": "paper",
+        "date_accessed": "2026-06-09",
+        "notes": "Jul 2025; mature-mRNA representational quality. Verified real in landscape sweep."
+      }
+    ],
+    "review_status": "reviewed",
+    "field_confidence": {
+      "model_class": "high",
+      "numeric_claims": "not_applicable"
+    }
+  },
+  {
+    "id": "natcomms_2025_5model",
+    "name": "Nature Communications 2025 unbiased genomic-LM benchmark",
+    "aliases": [
+      "natcomms-5model-benchmark"
+    ],
+    "object_type": "benchmark",
+    "model_class": "benchmark_suite",
+    "plain_language_summary": "An independent, \"unbiased\" benchmark comparing five genomic language models (DNABERT-2, Nucleotide Transformer v2, HyenaDNA, Caduceus-Ph, GROVER) across genomic and genetic tasks. Valuable because it is third-party and head-to-head. Use it to compare these specific models, not to run your own sequence.\n",
+    "best_for": [
+      "third-party head-to-head comparison of named DNA-LMs",
+      "separating genomic-task from genetic-task performance"
+    ],
+    "not_for": [
+      "being run on your own sequence (it scores models, not data)",
+      "models outside its five-model set"
+    ],
+    "task_families": [
+      "genomic_tasks",
+      "genetic_tasks",
+      "classification"
+    ],
+    "organisms": [
+      "human"
+    ],
+    "modalities": [
+      "dna_sequence"
+    ],
+    "evaluation_regimes": [
+      "probe",
+      "fine_tuning"
+    ],
+    "model_classes_evaluated": [
+      "dna_language_model"
+    ],
+    "models_evaluated": [
+      "dnabert_2",
+      "nucleotide_transformer_v2",
+      "hyena_dna",
+      "caduceus",
+      "grover"
+    ],
+    "metrics": [
+      "task-specific (accuracy",
+      "correlation",
+      "AUROC)"
+    ],
+    "limitations": [
+      "Caduceus-Ph and GROVER variants; map exact checkpoints at curation time.",
+      "Per-task numeric tables require primary extraction."
+    ],
+    "sources": [
+      {
+        "url": "https://www.nature.com/articles/s41467-025-65823-8",
+        "source_type": "paper",
+        "date_accessed": "2026-06-09",
+        "notes": "Nov 2025; unbiased 5-model benchmark. Verified in landscape sweep."
+      }
+    ],
+    "review_status": "reviewed",
+    "field_confidence": {
+      "model_class": "high",
+      "numeric_claims": "not_applicable"
+    }
+  }
+]

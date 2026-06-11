@@ -1,0 +1,62 @@
+id: saige
+name: SAIGE
+aliases: [saige]
+object_type: statistical_tool
+model_class: statistical_genetics_engine
+secondary_classes: []
+plain_language_summary: >
+  A mixed-model GWAS method built for binary traits with severe case-control
+  imbalance at biobank scale, with a region-based test (SAIGE-GENE+) for rare
+  variants. Tests cohort genotype/phenotype association; it is not a sequence model.
+best_for:
+  - case-control GWAS with heavy imbalance at biobank scale
+  - controlling relatedness and population structure
+  - rare-variant region/gene-based tests (SAIGE-GENE+)
+not_for:
+  - reading a single FASTA/DNA sequence
+  - promoter/enhancer activity prediction
+  - sequence-based variant-effect prediction
+common_confusions:
+  - grouped with sequence models as if interchangeable
+  - expected to score a single promoter sequence (wrong class)
+wrong_tool_warning: >
+  SAIGE is a statistical genetics engine for cohorts. It needs genotypes and
+  phenotypes, not a raw sequence. For sequence questions use a sequence model.
+input_types: [genotype_matrix, phenotype_table, covariate_table, vcf_variants]
+output_types: [association_statistics]
+organism_coverage: [human]
+modality: [genotype]
+max_context_bp: null
+architecture: logistic mixed model with saddlepoint approximation (SAIGE-GENE+ for rare variants)
+parameter_count: null
+license:
+  code: GPL-3.0
+commercial_use_status: allowed   # GPLv3 is copyleft: commercial use is permitted; derivative redistribution must stay GPL
+clinical_use_status: not_for_clinical_use
+weights_available: "no"
+code_available: "yes"
+paper_url: https://www.nature.com/articles/s41588-018-0184-y
+repo_url: https://github.com/saigegit/SAIGE
+hf_url: null
+evidence_summary:
+  - Zhou et al., Nature Genetics 2018; mixed model for imbalanced binary traits at scale.
+  - Benchmarked against REGENIE/fastGWA (PMC9544087).
+limitations:
+  - Specialized for case-control imbalance; not a general sequence tool.
+safety_notes: [statistical-genetics category anchor]
+sources:
+  - url: https://www.nature.com/articles/s41588-018-0184-y
+    source_type: paper
+    date_accessed: "2026-06-09"
+  - url: https://github.com/saigegit/SAIGE
+    source_type: github
+  - url: https://raw.githubusercontent.com/saigegit/SAIGE/main/LICENSE
+    source_type: license
+    date_accessed: "2026-06-09"
+    notes: GNU GPL v3 (full license text in repo), read this session.
+review_status: reviewed
+field_confidence:
+  model_class: high
+  license: high
+  commercial_use_status: high
+  clinical_use_status: high

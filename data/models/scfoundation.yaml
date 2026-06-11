@@ -1,0 +1,63 @@
+id: scfoundation
+name: scFoundation
+aliases: [scfoundation, xTrimoGene]
+object_type: model
+model_class: single_cell_foundation_model
+secondary_classes: []
+plain_language_summary: >
+  A large single-cell foundation model (~100M params over ~20k genes) with a
+  read-depth-aware (xTrimoGene) architecture, pretrained on tens of millions of
+  cells. Produces cell embeddings for annotation, perturbation, and drug-response
+  tasks from expression matrices.
+best_for:
+  - cell embeddings and annotation across tissues
+  - perturbation and drug-response prediction
+  - read-depth-robust single-cell representation
+not_for:
+  - raw DNA sequence tasks
+  - cohort-level GWAS association
+  - clinical diagnosis
+common_confusions:
+  - grouped with DNA sequence models (different modality entirely)
+  - assumed to need uniform sequencing depth (it models read depth explicitly)
+wrong_tool_warning: >
+  scFoundation works on single-cell expression, not DNA sequence, and is not a
+  population or clinical tool.
+input_types: [single_cell_matrix, expression_matrix]
+output_types: [embedding, annotation]
+organism_coverage: [human]
+modality: [single_cell_expression]
+max_context_bp: null
+architecture: xTrimoGene (read-depth-aware) transformer, ~100M params
+parameter_count: null
+license:
+  code: Apache-2.0          # repo code; model weights are access-gated, terms not separately confirmed
+commercial_use_status: unclear
+clinical_use_status: not_for_clinical_use
+weights_available: "yes"
+code_available: "yes"
+paper_url: https://www.nature.com/articles/s41592-024-02305-7
+repo_url: https://github.com/biomap-research/scFoundation
+hf_url: null
+evidence_summary:
+  - Hao et al., Nature Methods 2024; large read-depth-aware single-cell foundation model.
+limitations:
+  - Expression-only; bounded by pretraining cell composition.
+  - Code is Apache-2.0, but weights are distributed via access request; confirm the weights' commercial terms before relying on them.
+safety_notes: [research-use model metadata only]
+sources:
+  - url: https://www.nature.com/articles/s41592-024-02305-7
+    source_type: paper
+    date_accessed: "2026-06-09"
+  - url: https://github.com/biomap-research/scFoundation
+    source_type: github
+  - url: https://github.com/biomap-research/scFoundation/blob/main/LICENSE
+    source_type: license
+    date_accessed: "2026-06-09"
+    notes: Code Apache-2.0 (GitHub-detected). Weights access-gated; commercial terms of the weights not confirmed this session.
+review_status: needs_verification
+field_confidence:
+  model_class: high
+  license: high
+  commercial_use_status: low
+  clinical_use_status: high

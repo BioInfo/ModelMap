@@ -1,0 +1,63 @@
+id: enformer
+name: Enformer
+aliases: []
+object_type: model
+model_class: sequence_to_function_predictor
+secondary_classes: []
+plain_language_summary: >
+  A regulatory sequence-to-function model. Predicts gene expression and
+  regulatory tracks from DNA sequence with long-range interactions. The canonical
+  anchor for "I have a sequence and want a functional readout."
+best_for:
+  - predicting regulatory activity / expression from sequence
+  - enhancer/promoter activity in human/mouse
+  - chromatin and CAGE/track prediction
+not_for:
+  - cohort-level GWAS association
+  - clinical diagnosis
+  - tasks far outside its training assays/organisms
+common_confusions:
+  - compared head-to-head with DNA language models as if interchangeable
+  - used for case/control association (wrong class)
+wrong_tool_warning: >
+  Enformer predicts assay outputs from sequence. It is not a population-level
+  association tool and not a clinical diagnostic.
+input_types: [dna_sequence, genomic_interval]
+output_types: [expression_prediction, regulatory_track, chromatin_prediction]
+organism_coverage: [human, mouse]
+modality: [dna_sequence]
+max_context_bp: 196608
+architecture: Transformer over CNN, ~200kb receptive field
+parameter_count: null
+license:
+  code: Apache-2.0
+commercial_use_status: allowed
+clinical_use_status: not_for_clinical_use
+weights_available: "yes"
+code_available: "yes"
+paper_url: https://www.nature.com/articles/s41592-021-01252-x
+repo_url: https://github.com/google-deepmind/deepmind-research/tree/master/enformer
+hf_url: https://huggingface.co/EleutherAI/enformer-official-rough
+evidence_summary:
+  - Canonical regulatory predictor; Borzoi (Nature Genetics 2025) extends it to RNA-seq coverage.
+  - ChromBPNet single-task models reportedly comparable on some non-coding tasks (arXiv 2411.11158).
+limitations:
+  - Bounded by training assays/cell types; transfer outside human/mouse is uncertain.
+safety_notes: [research-use model metadata only]
+sources:
+  - url: https://www.nature.com/articles/s41592-021-01252-x
+    source_type: paper
+    date_accessed: "2026-06-09"
+  - url: https://www.nature.com/articles/s41588-024-02053-6
+    source_type: paper
+    notes: Borzoi, successor regulatory model.
+  - url: https://github.com/google-deepmind/deepmind-research/tree/master/enformer
+    source_type: license
+    date_accessed: "2026-06-09"
+    notes: Apache-2.0 via GitHub SPDX, confirmed this session.
+review_status: reviewed
+field_confidence:
+  model_class: high
+  license: high
+  commercial_use_status: high
+  clinical_use_status: high

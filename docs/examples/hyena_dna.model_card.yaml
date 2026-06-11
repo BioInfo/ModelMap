@@ -1,0 +1,67 @@
+id: hyena_dna
+name: HyenaDNA
+aliases:
+  - Hyena DNA
+object_type: model
+model_class: dna_language_model
+secondary_classes: []
+plain_language_summary: >
+  A DNA sequence language model designed for long-context genomic sequence modeling.
+  It is useful as a representation model or backbone, not as a direct GWAS engine.
+expert_summary: >
+  Long-context genomic language model based on the Hyena architecture. Exact context
+  length, checkpoint availability, license, and benchmark evidence should be verified
+  from the current paper/repository before publication.
+best_for:
+  - long-context DNA sequence representation
+  - embedding extraction
+  - downstream fine-tuning experiments
+not_for:
+  - cohort-level genotype-phenotype association
+  - direct clinical diagnosis
+  - guaranteed regulatory variant interpretation without validation
+common_confusions:
+  - confused with statistical genetics tools like PLINK or REGENIE
+  - confused with direct sequence-to-function predictors
+wrong_tool_warning: >
+  HyenaDNA is a sequence language model. It reads DNA sequence and can produce
+  representations or likelihoods. It is not a statistical genetics engine for
+  cohort-level association testing and is not a validated clinical diagnostic tool.
+input_types:
+  - fasta_sequence
+  - dna_sequence
+output_types:
+  - embedding
+  - likelihood
+organism_coverage:
+  - unknown_verify
+modality:
+  - dna_sequence
+max_context_bp: null
+architecture: Hyena-style long-convolution sequence model
+tokenization: character-level_or_verify
+parameter_count: null
+pretraining_corpus: unknown_verify
+license:
+  code: unknown
+  weights: unknown
+  data: unknown
+commercial_use_status: unclear
+clinical_use_status: not_for_clinical_use
+weights_available: unknown
+code_available: unknown
+paper_url: null
+repo_url: null
+hf_url: null
+evidence_summary:
+  - Needs verified benchmark evidence from GENEB, DART-Eval, DNALONGBENCH, or other sources.
+limitations:
+  - Long context does not guarantee strong long-range regulatory performance.
+  - Task-specific expert models may outperform it on some regulatory tasks.
+safety_notes:
+  - Treat as research-use model metadata only.
+sources:
+  - url: https://arxiv.org/
+    source_type: placeholder
+    notes: Replace with primary HyenaDNA paper/repo before publication.
+review_status: draft

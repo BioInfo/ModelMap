@@ -1,0 +1,47 @@
+{
+  "request": {
+    "user_goal": "I have a 5kb promoter sequence and want to know if it drives expression.",
+    "candidate_tools": [
+      "BOLT-LMM",
+      "DNABERT",
+      "Enformer"
+    ],
+    "input_type": "fasta_sequence",
+    "organism": "human"
+  },
+  "response": {
+    "recommended_class": "sequence_to_function_predictor",
+    "secondary_classes": [
+      "dna_language_model"
+    ],
+    "avoid_classes": [
+      "statistical_genetics_engine"
+    ],
+    "mismatches": [
+      {
+        "tool": "BOLT-LMM",
+        "tool_class": "statistical_genetics_engine",
+        "reason": "BOLT-LMM is for cohort-level genotype/phenotype association, not single-sequence promoter activity prediction."
+      }
+    ],
+    "possibly_relevant": [
+      {
+        "tool": "DNABERT",
+        "note": "Could be useful for embeddings or fine-tuning, but is not a direct promoter assay predictor without downstream modeling."
+      },
+      {
+        "tool": "Enformer",
+        "note": "Closer to the sequence-to-function class for regulatory prediction."
+      }
+    ],
+    "missing_information": [
+      "tissue_or_cell_type",
+      "zero_shot_or_fine_tuning",
+      "commercial_use_constraint"
+    ],
+    "caveats": [
+      "Do not interpret model predictions as clinical evidence without validation.",
+      "Check organism and tissue/cell-type match."
+    ]
+  }
+}

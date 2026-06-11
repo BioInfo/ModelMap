@@ -1,0 +1,32 @@
+id: mrnabench
+name: mRNABench
+aliases: [mrna-bench]
+object_type: benchmark
+model_class: benchmark_suite
+plain_language_summary: >
+  A benchmark assessing the representational quality of models on mature mRNA, a
+  modality between DNA and protein that is easy to mis-route to a DNA model. Use it
+  to compare mRNA/RNA representations, not to run your own sequence.
+best_for:
+  - comparing model representations on mature-mRNA tasks
+  - anchoring the RNA modality so DNA models are not misapplied to mRNA
+not_for:
+  - being run on your own sequence (it scores models, not data)
+  - DNA-only or protein-only comparison
+task_families: [mrna_representation, rna_property_prediction]
+organisms: [human]
+modalities: [rna_sequence]
+evaluation_regimes: [embedding_probe]
+model_classes_evaluated: [rna_language_model, dna_language_model]
+metrics: [task-specific representational quality]
+limitations:
+  - Numeric tables require primary extraction before publication.
+sources:
+  - url: https://pubmed.ncbi.nlm.nih.gov/40672173/
+    source_type: paper
+    date_accessed: "2026-06-09"
+    notes: Jul 2025; mature-mRNA representational quality. Verified real in landscape sweep.
+review_status: reviewed
+field_confidence:
+  model_class: high
+  numeric_claims: not_applicable   # descriptive anchor: lists task families + metric names, no per-task scores surfaced (facts verified in landscape sweep)

@@ -1,0 +1,63 @@
+id: regenie
+name: REGENIE
+aliases: [regenie]
+object_type: statistical_tool
+model_class: statistical_genetics_engine
+secondary_classes: []
+plain_language_summary: >
+  A whole-genome regression method for GWAS at biobank scale. Tests
+  genotype/phenotype association across a cohort. It is NOT an AI sequence model
+  and does not read DNA grammar from a single sequence.
+best_for:
+  - GWAS of quantitative and binary traits at biobank scale
+  - cohort genotype/phenotype association with covariates
+  - handling relatedness and population structure
+not_for:
+  - reading a single FASTA sequence
+  - promoter/enhancer activity prediction
+  - variant functional-effect prediction from sequence
+common_confusions:
+  - listed alongside DNABERT/Enformer as if it were a sequence model
+  - expected to score a single promoter sequence (wrong class entirely)
+wrong_tool_warning: >
+  REGENIE is a statistical genetics engine. It needs a cohort of genotypes and
+  phenotypes, not a raw sequence. For sequence-from-function questions use a
+  sequence-to-function predictor instead.
+input_types: [genotype_matrix, phenotype_table, covariate_table, vcf_variants]
+output_types: [association_statistics]
+organism_coverage: [human]
+modality: [genotype]
+max_context_bp: null
+architecture: whole-genome regression (stacked ridge + LMM-style step)
+parameter_count: null
+license:
+  code: MIT
+commercial_use_status: allowed
+clinical_use_status: not_for_clinical_use
+weights_available: "no"
+code_available: "yes"
+paper_url: https://www.nature.com/articles/s41588-021-00870-7
+repo_url: https://github.com/rgcgithub/regenie
+hf_url: null
+evidence_summary:
+  - Widely benchmarked GWAS engine (PMC9544087 compares GENESIS/SAIGE/REGENIE/fastGWA-GLMM).
+limitations:
+  - Not a sequence model; carries no notion of sequence grammar or function.
+safety_notes: [category anchor to prevent wrong-tool recommendations]
+sources:
+  - url: https://github.com/rgcgithub/regenie
+    source_type: github
+    date_accessed: "2026-06-09"
+  - url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9544087/
+    source_type: paper
+    notes: GWAS-tool comparison incl. REGENIE/SAIGE.
+  - url: https://raw.githubusercontent.com/rgcgithub/regenie/master/LICENSE
+    source_type: license
+    date_accessed: "2026-06-09"
+    notes: MIT License (2020-2021 Mbatchou, Ziyatdinov, Marchini), read this session.
+review_status: reviewed
+field_confidence:
+  model_class: high
+  license: high
+  commercial_use_status: high
+  clinical_use_status: high

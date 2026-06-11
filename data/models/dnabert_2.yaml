@@ -1,0 +1,62 @@
+id: dnabert_2
+name: DNABERT-2
+aliases: [DNABERT2]
+object_type: model
+model_class: dna_language_model
+secondary_classes: []
+plain_language_summary: >
+  A BPE-tokenized multi-species DNA language model. Produces embeddings and
+  fine-tunable representations; it introduced the GUE benchmark. Not a GWAS tool.
+best_for:
+  - multi-species DNA embeddings
+  - fine-tuning for classification (e.g. GUE tasks)
+not_for:
+  - cohort-level GWAS association
+  - direct expression/assay prediction without a downstream head
+  - clinical diagnosis
+common_confusions:
+  - asked to do GWAS (it cannot; that is a statistical genetics engine's job)
+  - expected to output promoter activity directly (needs fine-tuning)
+wrong_tool_warning: >
+  DNABERT-2 is a sequence language model. For cohort association use a
+  statistical genetics engine; for direct regulatory activity use a
+  sequence-to-function predictor.
+input_types: [fasta_sequence, dna_sequence]
+output_types: [embedding, likelihood]
+organism_coverage: [multi_species]
+modality: [dna_sequence]
+max_context_bp: null
+architecture: Transformer encoder, BPE tokenization
+parameter_count: 117000000
+license:
+  code: Apache-2.0
+commercial_use_status: allowed
+clinical_use_status: not_for_clinical_use
+weights_available: "yes"
+code_available: "yes"
+paper_url: https://arxiv.org/abs/2306.15006
+repo_url: https://github.com/MAGICS-LAB/DNABERT_2
+hf_url: https://huggingface.co/zhihan1996/DNABERT-2-117M
+evidence_summary:
+  - Introduced GUE (Genome Understanding Evaluation).
+  - Evaluated in BEND and the Nature Communications 2025 5-model DNA-FM benchmark.
+limitations:
+  - Classification-oriented; not a generative or assay-prediction model.
+safety_notes: [research-use model metadata only]
+sources:
+  - url: https://arxiv.org/abs/2306.15006
+    source_type: paper
+    date_accessed: "2026-06-09"
+  - url: https://www.nature.com/articles/s41467-025-65823-8
+    source_type: paper
+    notes: Nov 2025 unbiased 5-model DNA-FM benchmark including DNABERT-2.
+  - url: https://github.com/MAGICS-LAB/DNABERT_2
+    source_type: license
+    date_accessed: "2026-06-09"
+    notes: Apache-2.0 via GitHub SPDX, confirmed this session.
+review_status: reviewed
+field_confidence:
+  model_class: high
+  license: high
+  commercial_use_status: high
+  clinical_use_status: high

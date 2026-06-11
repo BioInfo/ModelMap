@@ -1,0 +1,33 @@
+id: dart_eval
+name: DART-Eval
+aliases: [dart-eval]
+object_type: benchmark
+model_class: benchmark_suite
+plain_language_summary: >
+  A benchmark for DNA language models on regulatory (cis-regulatory) DNA tasks,
+  evaluated across increasing difficulty and multiple regimes (zero-shot, probing,
+  fine-tuning). Use it to compare DNA-LM representations on regulatory biology, not
+  to run your own sequence.
+best_for:
+  - comparing DNA-LM representations on regulatory tasks
+  - assessing zero-shot vs probe vs fine-tune behavior
+not_for:
+  - being run on your own sequence (it scores models, not data)
+  - producing a single universal "best model"
+task_families: [regulatory_dna, enhancer, tf_binding, chromatin_accessibility]
+organisms: [human]
+modalities: [dna_sequence]
+evaluation_regimes: [zero_shot, linear_probe, fine_tuning]
+model_classes_evaluated: [dna_language_model, sequence_to_function_predictor]
+metrics: [task-specific (accuracy, correlation, AUROC)]
+limitations:
+  - Exact per-task numeric tables require primary extraction before publication.
+sources:
+  - url: https://arxiv.org/abs/2412.05430
+    source_type: preprint
+    date_accessed: "2026-06-09"
+    notes: NeurIPS 2024 Datasets & Benchmarks; verified in landscape sweep.
+review_status: reviewed
+field_confidence:
+  model_class: high
+  numeric_claims: not_applicable   # descriptive anchor: lists task families + metric names, no per-task scores surfaced (facts verified in landscape sweep)

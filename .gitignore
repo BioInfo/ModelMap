@@ -1,0 +1,70 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+.venv/
+venv/
+env/
+.env
+.env.*
+!.env.example
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Node / web
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.next/
+dist/
+build/
+.vercel/
+
+# Data / generated artifacts
+*.sqlite
+*.sqlite3
+*.db
+*.parquet
+*.feather
+*.pkl
+*.pickle
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.7z
+*.log
+
+# Local stash (source zip, scratch)
+.attic/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Secrets / local config (deployment endpoints, keys — never tracked)
+secrets/
+*.pem
+*.key
+*.crt
+local.env
+
+# transient browser-verify / deploy screenshots
+deployed.png
+modelmap-render-check.png
+byok-ask-tab.png
+
+# transient browser-verify artifacts
+.playwright-mcp/
+*-viewer.png

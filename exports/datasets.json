@@ -1,0 +1,225 @@
+[
+  {
+    "id": "encode",
+    "name": "ENCODE",
+    "aliases": [
+      "Encyclopedia of DNA Elements"
+    ],
+    "object_type": "dataset",
+    "model_class": "dataset_resource",
+    "plain_language_summary": "The Encyclopedia of DNA Elements: a large catalog of functional genomics assay tracks (chromatin accessibility, histone marks, TF binding, expression) across many human and mouse cell types. It is the reference label/track resource that sequence-to-function models train and are evaluated against, not a model you run.\n",
+    "best_for": [
+      "training labels and ground-truth tracks for regulatory models",
+      "cell-type-resolved functional genomics reference data"
+    ],
+    "not_for": [
+      "being used as an inference model"
+    ],
+    "organisms": [
+      "human",
+      "mouse"
+    ],
+    "modality": [
+      "assay_track"
+    ],
+    "assay_type": "functional_genomics_tracks",
+    "task_labels": [
+      "chromatin_accessibility",
+      "histone_marks",
+      "tf_binding",
+      "expression"
+    ],
+    "split_strategy": "not_applicable",
+    "homology_aware_split": "not_applicable",
+    "version": "ENCODE phases 3/4 (rolling)",
+    "license_access": "open_research",
+    "known_overlap_with_training_data": "high",
+    "leakage_risk": "high",
+    "benchmark_usage": [
+      "enformer",
+      "borzoi",
+      "chrombpnet",
+      "sei"
+    ],
+    "sources": [
+      {
+        "url": "https://www.nature.com/articles/s41586-020-2493-4",
+        "source_type": "paper",
+        "date_accessed": "2026-06-09",
+        "notes": "ENCODE expanded encyclopedia (Nature 2020); also Nature 2012 (s41586 / nature11247)."
+      },
+      {
+        "url": "https://www.encodeproject.org/",
+        "source_type": "docs",
+        "notes": "Live data portal."
+      }
+    ],
+    "review_status": "draft",
+    "field_confidence": {
+      "model_class": "high",
+      "leakage_risk": "medium"
+    }
+  },
+  {
+    "id": "genecorpus_30m",
+    "name": "Genecorpus-30M",
+    "aliases": [
+      "genecorpus"
+    ],
+    "object_type": "dataset",
+    "model_class": "dataset_resource",
+    "plain_language_summary": "A corpus of roughly 30 million human single-cell transcriptomes assembled to pretrain Geneformer. It is single-cell training data, not a model you run, and is the reference example of a single-cell pretraining corpus.\n",
+    "best_for": [
+      "pretraining single-cell foundation models",
+      "reference for single-cell corpus scale/composition"
+    ],
+    "not_for": [
+      "being used as an inference model",
+      "DNA sequence tasks (it is expression data)"
+    ],
+    "organisms": [
+      "human"
+    ],
+    "modality": [
+      "single_cell_expression"
+    ],
+    "assay_type": "single_cell_rnaseq",
+    "task_labels": [
+      "pretraining_corpus"
+    ],
+    "split_strategy": "not_applicable",
+    "homology_aware_split": "not_applicable",
+    "version": "Geneformer release (Genecorpus-30M)",
+    "license_access": "open_research",
+    "known_overlap_with_training_data": "high",
+    "leakage_risk": "high",
+    "benchmark_usage": [
+      "geneformer"
+    ],
+    "sources": [
+      {
+        "url": "https://www.nature.com/articles/s41586-023-06139-9",
+        "source_type": "paper",
+        "date_accessed": "2026-06-09",
+        "notes": "Theodoris et al., Nature 2023; introduced Genecorpus-30M for Geneformer."
+      },
+      {
+        "url": "https://huggingface.co/datasets/ctheodoris/Genecorpus-30M",
+        "source_type": "docs"
+      }
+    ],
+    "review_status": "draft",
+    "field_confidence": {
+      "model_class": "high",
+      "leakage_risk": "medium"
+    }
+  },
+  {
+    "id": "genomic_benchmarks",
+    "name": "Genomic Benchmarks",
+    "aliases": [
+      "genomic-benchmarks"
+    ],
+    "object_type": "dataset",
+    "model_class": "dataset_resource",
+    "plain_language_summary": "A curated collection of genomic sequence classification datasets (human and other organisms) for training and evaluating DNA models. It is benchmark data, not a model you run.\n",
+    "best_for": [
+      "standardized labels for DNA sequence classification",
+      "quick baselines and teaching examples"
+    ],
+    "not_for": [
+      "being used as an inference model"
+    ],
+    "organisms": [
+      "human",
+      "mouse",
+      "multi_species"
+    ],
+    "modality": [
+      "dna_sequence"
+    ],
+    "assay_type": "sequence_classification",
+    "task_labels": [
+      "regulatory_elements",
+      "enhancers",
+      "promoters",
+      "coding_vs_noncoding",
+      "ocr"
+    ],
+    "split_strategy": "predefined_train_test",
+    "homology_aware_split": "unknown",
+    "version": "Gre\u0161ov\u00e1 et al. release",
+    "license_access": "open_research",
+    "known_overlap_with_training_data": "unknown",
+    "leakage_risk": "unknown",
+    "benchmark_usage": [
+      "dna_language_model baselines"
+    ],
+    "sources": [
+      {
+        "url": "https://bmcgenomdata.biomedcentral.com/articles/10.1186/s12863-023-01123-8",
+        "source_type": "paper",
+        "date_accessed": "2026-06-09",
+        "notes": "Gre\u0161ov\u00e1 et al., BMC Genomic Data 2023. Verify exact DOI at curation time."
+      }
+    ],
+    "review_status": "needs_verification",
+    "field_confidence": {
+      "model_class": "high",
+      "leakage_risk": "low"
+    }
+  },
+  {
+    "id": "gue",
+    "name": "GUE (Genome Understanding Evaluation)",
+    "aliases": [],
+    "object_type": "dataset",
+    "model_class": "dataset_resource",
+    "plain_language_summary": "A collection of genome classification tasks (sequences ~70-1000 bp) introduced with DNABERT-2. Used to evaluate DNA language models. It is benchmark data, not a model you run.\n",
+    "best_for": [
+      "fine-tuning/evaluation labels for DNA classification tasks",
+      "benchmarking DNA language models"
+    ],
+    "not_for": [
+      "being used as an inference model"
+    ],
+    "organisms": [
+      "human",
+      "multi_species"
+    ],
+    "modality": [
+      "dna_sequence"
+    ],
+    "assay_type": "sequence_classification",
+    "task_labels": [
+      "promoter",
+      "transcription_factor_binding",
+      "splice_site",
+      "core_promoter",
+      "species"
+    ],
+    "split_strategy": "predefined_train_test",
+    "homology_aware_split": "unknown",
+    "version": "DNABERT-2 release",
+    "license_access": "open_research",
+    "known_overlap_with_training_data": "unknown",
+    "leakage_risk": "unknown",
+    "benchmark_usage": [
+      "dnabert_2",
+      "BEND-referenced comparisons"
+    ],
+    "sources": [
+      {
+        "url": "https://arxiv.org/abs/2306.15006",
+        "source_type": "paper",
+        "date_accessed": "2026-06-09",
+        "notes": "DNABERT-2 paper introduced GUE."
+      }
+    ],
+    "review_status": "draft",
+    "field_confidence": {
+      "model_class": "high",
+      "leakage_risk": "low"
+    }
+  }
+]

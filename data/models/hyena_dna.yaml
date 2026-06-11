@@ -1,0 +1,62 @@
+id: hyena_dna
+name: HyenaDNA
+aliases: [Hyena DNA]
+object_type: model
+model_class: dna_language_model
+secondary_classes: []
+plain_language_summary: >
+  A long-context DNA sequence language model (Hyena architecture). A backbone for
+  embeddings and fine-tuning, not a direct assay predictor or a GWAS engine.
+best_for:
+  - long-context DNA sequence embeddings
+  - representation learning
+  - fine-tuning backbone for downstream tasks
+not_for:
+  - cohort-level genotype/phenotype association
+  - direct promoter/expression prediction without a downstream head
+  - clinical variant interpretation
+common_confusions:
+  - confused with statistical genetics tools (PLINK/REGENIE)
+  - confused with sequence-to-function predictors (Enformer/Borzoi)
+wrong_tool_warning: >
+  HyenaDNA reads DNA and produces representations or likelihoods. It is not a
+  statistical genetics engine and not a validated clinical diagnostic.
+input_types: [fasta_sequence, dna_sequence]
+output_types: [embedding, likelihood]
+organism_coverage: [human]
+modality: [dna_sequence]
+max_context_bp: 1000000
+architecture: Hyena long-convolution sequence model
+parameter_count: null
+license:
+  code: Apache-2.0
+commercial_use_status: allowed
+clinical_use_status: not_for_clinical_use
+weights_available: "yes"
+code_available: "yes"
+paper_url: https://arxiv.org/abs/2306.15794
+repo_url: https://github.com/HazyResearch/hyena-dna
+hf_url: https://huggingface.co/LongSafari
+evidence_summary:
+  - Evaluated in GENEB (40-model embedding benchmark) and DNALONGBENCH long-range tasks.
+limitations:
+  - Long context does not guarantee strong long-range regulatory performance.
+  - Caduceus reportedly beats a similar-size HyenaDNA on most histone/regulatory tasks (PMC12189541).
+safety_notes: [research-use model metadata only]
+sources:
+  - url: https://arxiv.org/abs/2306.15794
+    source_type: paper
+    date_accessed: "2026-06-09"
+  - url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12189541/
+    source_type: paper
+    notes: Caduceus paper, comparative reference for HyenaDNA.
+  - url: https://github.com/HazyResearch/hyena-dna
+    source_type: license
+    date_accessed: "2026-06-09"
+    notes: Apache-2.0 via GitHub SPDX, confirmed this session.
+review_status: reviewed
+field_confidence:
+  model_class: high          # verified vs primary source this session
+  license: low               # license text not fetched; commercial_use left unclear
+  commercial_use_status: high
+  clinical_use_status: high  # conservative default

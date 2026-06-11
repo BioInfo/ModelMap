@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://genomic-ai-atlas.org/schemas/benchmark_result.schema.json",
+  "title": "Genomic AI Atlas Benchmark Result",
+  "type": "object",
+  "required": [
+    "id",
+    "benchmark_id",
+    "model_id",
+    "dataset_id",
+    "task_family",
+    "metric",
+    "score",
+    "evaluation_regime",
+    "source_type",
+    "source_url",
+    "evidence_tier"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "benchmark_id": {
+      "type": "string"
+    },
+    "model_id": {
+      "type": "string"
+    },
+    "dataset_id": {
+      "type": "string"
+    },
+    "task_family": {
+      "type": "string"
+    },
+    "organism": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "modality": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "metric": {
+      "type": "string"
+    },
+    "score": {
+      "type": [
+        "number",
+        "string"
+      ]
+    },
+    "score_units": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "higher_is_better": {
+      "type": "boolean"
+    },
+    "protocol": {
+      "type": "string"
+    },
+    "evaluation_regime": {
+      "type": "string",
+      "enum": [
+        "zero_shot",
+        "linear_probe",
+        "few_shot",
+        "full_data_probe",
+        "fine_tuned",
+        "reported_only",
+        "unknown"
+      ]
+    },
+    "source_type": {
+      "type": "string",
+      "enum": [
+        "paper",
+        "preprint",
+        "github",
+        "leaderboard",
+        "atlas_reproduction",
+        "model_card",
+        "blog",
+        "unknown"
+      ]
+    },
+    "source_url": {
+      "type": "string"
+    },
+    "reproduced_by": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "evidence_tier": {
+      "type": "string",
+      "enum": [
+        "gold_independently_reproduced",
+        "silver_code_weights_available",
+        "bronze_paper_reported",
+        "gray_demo_or_blog",
+        "red_flag_unclear_or_high_risk"
+      ]
+    },
+    "caveats": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "date_accessed": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
+}

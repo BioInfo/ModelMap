@@ -1,0 +1,358 @@
+{
+  "classes": {
+    "dna_language_model": {
+      "label": "DNA language model",
+      "plain": "Learns representations of raw DNA sequence from large unlabeled genomes. Produces embeddings or likelihoods. Usually needs fine-tuning or a downstream classifier for a specific biological task.\n",
+      "typical_input": [
+        "fasta_sequence",
+        "dna_sequence"
+      ],
+      "typical_output": [
+        "embedding",
+        "likelihood"
+      ],
+      "best_for": [
+        "sequence embeddings",
+        "representation learning",
+        "fine-tuning backbone"
+      ],
+      "not_for": [
+        "cohort-level GWAS association",
+        "out-of-the-box clinical variant calls"
+      ],
+      "what_it_actually_does": "reads DNA sequence and produces a numeric representation; it does not, on its own, output a calibrated biological assay value or a population statistic.\n"
+    },
+    "sequence_to_function_predictor": {
+      "label": "Sequence-to-function / regulatory predictor",
+      "plain": "Predicts biological assay outputs (expression, chromatin, accessibility) directly from a DNA sequence or interval.\n",
+      "typical_input": [
+        "dna_sequence",
+        "genomic_interval"
+      ],
+      "typical_output": [
+        "expression_prediction",
+        "regulatory_track",
+        "chromatin_prediction"
+      ],
+      "best_for": [
+        "regulatory activity from sequence",
+        "expression prediction",
+        "enhancer/promoter activity"
+      ],
+      "not_for": [
+        "population genotype/phenotype association",
+        "clinical diagnosis"
+      ],
+      "what_it_actually_does": "maps a sequence to predicted assay tracks; closest fit when the user has raw sequence and wants a functional readout.\n"
+    },
+    "variant_effect_predictor": {
+      "label": "Variant-effect predictor",
+      "plain": "Scores the predicted functional impact of variants given sequence/genomic context.\n",
+      "typical_input": [
+        "vcf_variants",
+        "genomic_interval"
+      ],
+      "typical_output": [
+        "variant_effect_score",
+        "regulatory_impact"
+      ],
+      "best_for": [
+        "scoring regulatory/coding variant impact",
+        "prioritizing variants"
+      ],
+      "not_for": [
+        "cohort association testing",
+        "clinical interpretation without validation"
+      ],
+      "what_it_actually_does": "predicts how a variant changes a functional readout; not a population association test and not a validated clinical interpreter.\n"
+    },
+    "statistical_genetics_engine": {
+      "label": "Statistical genetics engine",
+      "plain": "Tests genotype/phenotype associations across populations using genotype matrices, phenotypes, and covariates.\n",
+      "typical_input": [
+        "genotype_matrix",
+        "phenotype_table",
+        "covariate_table",
+        "vcf_variants"
+      ],
+      "typical_output": [
+        "association_statistics"
+      ],
+      "best_for": [
+        "GWAS",
+        "heritability",
+        "cohort genotype/phenotype association"
+      ],
+      "not_for": [
+        "reading single-sequence grammar",
+        "promoter/enhancer activity from one sequence"
+      ],
+      "what_it_actually_does": "operates on cohorts of genotypes and phenotypes to produce p-values and effect sizes; it never reads raw sequence grammar.\n"
+    },
+    "single_cell_foundation_model": {
+      "label": "Single-cell / transcriptomic foundation model",
+      "plain": "Learns from cell-by-gene expression matrices. Produces cell embeddings, annotations, or perturbation predictions.\n",
+      "typical_input": [
+        "single_cell_matrix",
+        "expression_matrix"
+      ],
+      "typical_output": [
+        "embedding",
+        "annotation"
+      ],
+      "best_for": [
+        "cell-type annotation",
+        "cell embeddings",
+        "perturbation prediction"
+      ],
+      "not_for": [
+        "scoring a raw FASTA DNA sequence",
+        "GWAS association"
+      ],
+      "what_it_actually_does": "works on expression matrices, not raw DNA sequence; wrong tool for a sequence-only question.\n"
+    },
+    "generative_sequence_model": {
+      "label": "Generative sequence model",
+      "plain": "Generates or edits biological sequences under constraints.\n",
+      "typical_input": [
+        "text_prompt",
+        "dna_sequence"
+      ],
+      "typical_output": [
+        "generated_sequence"
+      ],
+      "best_for": [
+        "sequence design",
+        "in-silico generation under constraints"
+      ],
+      "not_for": [
+        "population association",
+        "clinical diagnosis",
+        "pathogen design"
+      ],
+      "safety_note": "Generation carries the only meaningful safety surface in this atlas. Tagged high safety_class; research-use only.\n"
+    },
+    "protein_language_model": {
+      "label": "Protein language model",
+      "plain": "Learns representations of amino-acid sequences. Included here as a category anchor so DNA-vs-protein confusions are caught.\n",
+      "typical_input": [
+        "protein_sequence"
+      ],
+      "typical_output": [
+        "embedding"
+      ],
+      "best_for": [
+        "protein representation",
+        "structure/function features"
+      ],
+      "not_for": [
+        "raw DNA sequence tasks"
+      ],
+      "what_it_actually_does": "reads amino acids, not nucleotides; wrong tool for a DNA-sequence task.\n"
+    },
+    "benchmark_suite": {
+      "label": "Benchmark suite",
+      "plain": "Evaluates and ranks models. It is not itself a model you run on your data.\n",
+      "typical_input": [
+        "model_checkpoint",
+        "benchmark_dataset"
+      ],
+      "typical_output": [
+        "benchmark_score"
+      ],
+      "best_for": [
+        "comparing models on standardized tasks",
+        "choosing what to trust"
+      ],
+      "not_for": [
+        "being used as an inference model on your own sequence"
+      ],
+      "what_it_actually_does": "scores other models; you consult it to pick a model, you do not run your sequence through it.\n"
+    },
+    "dataset_resource": {
+      "label": "Dataset / resource",
+      "plain": "Provides labels, tracks, annotations, or reference data used to train or evaluate models.\n",
+      "typical_input": [
+        "assay_track",
+        "annotation"
+      ],
+      "typical_output": [
+        "benchmark_dataset"
+      ],
+      "best_for": [
+        "training labels",
+        "benchmark ground truth",
+        "reference tracks"
+      ],
+      "not_for": [
+        "being used as an inference model"
+      ],
+      "what_it_actually_does": "supplies data; it is not a predictor.\n"
+    }
+  },
+  "use_cases": [
+    {
+      "id": "promoter_activity_prediction",
+      "label": "Predict regulatory/expression activity from a sequence",
+      "have": [
+        "fasta_sequence",
+        "dna_sequence",
+        "genomic_interval"
+      ],
+      "want": [
+        "expression_prediction",
+        "regulatory_activity_prediction"
+      ],
+      "recommended_classes": [
+        "sequence_to_function_predictor"
+      ],
+      "secondary_classes": [
+        "dna_language_model"
+      ],
+      "avoid_classes": [
+        "statistical_genetics_engine"
+      ],
+      "questions": [
+        "organism",
+        "tissue_or_cell_type",
+        "zero_shot_or_fine_tuning",
+        "commercial_use"
+      ],
+      "guidance": "You have raw sequence and want a functional readout. Start with sequence-to-function regulatory models. DNA language models help only if you need embeddings or plan to fine-tune on your own labels.\n"
+    },
+    {
+      "id": "variant_effect_scoring",
+      "label": "Score the effect of variants",
+      "have": [
+        "vcf_variants",
+        "genomic_interval"
+      ],
+      "want": [
+        "variant_effect_score",
+        "regulatory_impact"
+      ],
+      "recommended_classes": [
+        "variant_effect_predictor"
+      ],
+      "secondary_classes": [
+        "sequence_to_function_predictor"
+      ],
+      "avoid_classes": [
+        "statistical_genetics_engine"
+      ],
+      "questions": [
+        "organism",
+        "coding_or_regulatory",
+        "commercial_use",
+        "clinical_use"
+      ],
+      "guidance": "You want predicted functional impact of variants, not a population test. Use a variant-effect predictor. This is not a clinical interpretation.\n"
+    },
+    {
+      "id": "gwas_association",
+      "label": "Find genotype/phenotype associations across a cohort",
+      "have": [
+        "genotype_matrix",
+        "phenotype_table",
+        "vcf_variants"
+      ],
+      "want": [
+        "gwas_association",
+        "heritability_estimation",
+        "genotype_phenotype_association"
+      ],
+      "recommended_classes": [
+        "statistical_genetics_engine"
+      ],
+      "secondary_classes": [],
+      "avoid_classes": [
+        "dna_language_model",
+        "sequence_to_function_predictor",
+        "variant_effect_predictor"
+      ],
+      "questions": [
+        "phenotype_definition",
+        "ancestry",
+        "covariates",
+        "relatedness",
+        "qc_imputation"
+      ],
+      "guidance": "This is a cohort association problem. Use a statistical genetics engine. Sequence models read grammar, not populations, and are the wrong class here.\n"
+    },
+    {
+      "id": "cell_type_annotation",
+      "label": "Annotate cells or predict perturbations from expression",
+      "have": [
+        "single_cell_matrix",
+        "expression_matrix"
+      ],
+      "want": [
+        "cell_type_annotation",
+        "perturbation_prediction"
+      ],
+      "recommended_classes": [
+        "single_cell_foundation_model"
+      ],
+      "secondary_classes": [],
+      "avoid_classes": [
+        "dna_language_model",
+        "sequence_to_function_predictor"
+      ],
+      "questions": [
+        "organism",
+        "assay_type",
+        "label_quality"
+      ],
+      "guidance": "You have an expression matrix. Use a single-cell foundation model. DNA sequence models do not operate on cell-by-gene matrices.\n"
+    },
+    {
+      "id": "sequence_embeddings",
+      "label": "Get embeddings / a backbone to fine-tune",
+      "have": [
+        "fasta_sequence",
+        "dna_sequence"
+      ],
+      "want": [
+        "embedding",
+        "fine_tune_backbone"
+      ],
+      "recommended_classes": [
+        "dna_language_model"
+      ],
+      "secondary_classes": [
+        "sequence_to_function_predictor"
+      ],
+      "avoid_classes": [
+        "statistical_genetics_engine"
+      ],
+      "questions": [
+        "organism",
+        "sequence_length_bp",
+        "downstream_task"
+      ],
+      "guidance": "You want representations or a backbone. DNA language models fit. Remember you will likely need a downstream head for a concrete task.\n"
+    },
+    {
+      "id": "choose_benchmark",
+      "label": "Choose a benchmark to evaluate models",
+      "have": [
+        "paper_or_model_name"
+      ],
+      "want": [
+        "compare_models",
+        "choose_benchmark"
+      ],
+      "recommended_classes": [
+        "benchmark_suite"
+      ],
+      "secondary_classes": [],
+      "avoid_classes": [],
+      "questions": [
+        "task_family",
+        "organism",
+        "evaluation_regime"
+      ],
+      "guidance": "You want to compare models. Use a benchmark suite, filtered by task family. No universal winner exists; rankings shift by task and data regime.\n"
+    }
+  ]
+}

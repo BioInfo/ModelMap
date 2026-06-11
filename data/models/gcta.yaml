@@ -1,0 +1,61 @@
+id: gcta
+name: GCTA
+aliases: [gcta, GREML, fastGWA]
+object_type: statistical_tool
+model_class: statistical_genetics_engine
+secondary_classes: []
+plain_language_summary: >
+  A statistical genetics suite best known for GREML heritability estimation from
+  genome-wide SNPs, plus conditional analysis (COJO) and a scalable mixed-model
+  GWAS (fastGWA). Answers population-genetics questions about cohorts, not
+  sequence-level function.
+best_for:
+  - SNP-based heritability estimation (GREML)
+  - conditional/joint analysis of GWAS signals (COJO)
+  - scalable mixed-model GWAS (fastGWA / fastGWA-GLMM)
+not_for:
+  - reading a single FASTA/DNA sequence
+  - promoter/enhancer activity prediction
+  - sequence-based variant-effect prediction
+common_confusions:
+  - heritability estimation confused with per-variant effect prediction
+  - listed beside sequence models as if interchangeable
+wrong_tool_warning: >
+  GCTA estimates population-genetic quantities (heritability, joint effects) from
+  cohorts. It is not a sequence model and not a per-sequence predictor.
+input_types: [genotype_matrix, phenotype_table, covariate_table]
+output_types: [association_statistics, heritability_estimate]
+organism_coverage: [human]
+modality: [genotype]
+max_context_bp: null
+architecture: GREML (REML on a genetic relationship matrix) + COJO + fastGWA mixed model
+parameter_count: null
+license:
+  code: GPL-3.0          # source under GPLv3; released executables are MIT (per the official GCTA site)
+  binaries: MIT
+commercial_use_status: allowed
+clinical_use_status: not_for_clinical_use
+weights_available: "no"
+code_available: "yes"
+paper_url: https://www.cell.com/ajhg/fulltext/S0002-9297(10)00598-7
+repo_url: https://yanglab.westlake.edu.cn/software/gcta/
+hf_url: null
+evidence_summary:
+  - Yang et al., AJHG 2011; GREML heritability estimation. fastGWA (Jiang et al., Nat Genet 2019) adds scalable GWAS.
+limitations:
+  - Population-level estimands; not a per-variant functional predictor.
+safety_notes: [statistical-genetics category anchor]
+sources:
+  - url: https://www.cell.com/ajhg/fulltext/S0002-9297(10)00598-7
+    source_type: paper
+    date_accessed: "2026-06-09"
+  - url: https://yanglab.westlake.edu.cn/software/gcta/
+    source_type: docs
+    date_accessed: "2026-06-09"
+    notes: "Official site states: executables MIT, source GPLv3. Read this session."
+review_status: reviewed
+field_confidence:
+  model_class: high
+  license: high
+  commercial_use_status: high
+  clinical_use_status: high

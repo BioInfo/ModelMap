@@ -1,0 +1,63 @@
+id: esm2
+name: ESM-2
+aliases: [esm2, evolutionary scale modeling 2]
+object_type: model
+model_class: protein_language_model
+secondary_classes: []
+plain_language_summary: >
+  Meta's protein language model trained on amino-acid sequences (8M to 15B params).
+  Produces protein embeddings used for structure/function features and as the
+  backbone behind ESMFold. Included here as the DNA-vs-protein category anchor.
+best_for:
+  - protein sequence embeddings and representation learning
+  - structure/function feature extraction (ESMFold backbone)
+  - variant/effect features on protein sequence
+not_for:
+  - any DNA-sequence task (it reads amino acids, not nucleotides)
+  - cohort-level GWAS association
+  - clinical diagnosis
+common_confusions:
+  - reached for on a DNA-sequence problem (wrong alphabet entirely)
+  - assumed to predict 3D structure directly (that is ESMFold downstream)
+wrong_tool_warning: >
+  ESM-2 reads protein (amino-acid) sequence. It is the wrong tool for any DNA
+  task. If your input is nucleotides, you need a DNA model, not ESM-2.
+input_types: [protein_sequence]
+output_types: [embedding, likelihood]
+organism_coverage: [pan-species proteins]
+modality: [protein_sequence]
+max_context_bp: null
+architecture: encoder transformer over amino acids (8M-15B param family)
+parameter_count: null
+license:
+  code: MIT
+commercial_use_status: allowed
+clinical_use_status: not_for_clinical_use
+weights_available: "yes"
+code_available: "yes"
+paper_url: https://www.science.org/doi/10.1126/science.ade2574
+repo_url: https://github.com/facebookresearch/esm
+hf_url: https://huggingface.co/facebook/esm2_t33_650M_UR50D
+evidence_summary:
+  - Lin et al., Science 2023; protein LM enabling atomic-resolution structure prediction (ESMFold).
+  - MIT-licensed weights are the basis of the "allowed" commercial status (verify current terms).
+limitations:
+  - Protein-only; carries no notion of DNA sequence or regulation.
+safety_notes: [DNA-vs-protein category anchor]
+sources:
+  - url: https://www.science.org/doi/10.1126/science.ade2574
+    source_type: paper
+    date_accessed: "2026-06-09"
+  - url: https://github.com/facebookresearch/esm
+    source_type: github
+    notes: MIT license stated in repo; confirm at curation time.
+  - url: https://github.com/facebookresearch/esm
+    source_type: license
+    date_accessed: "2026-06-09"
+    notes: MIT via GitHub SPDX, confirmed this session.
+review_status: reviewed
+field_confidence:
+  model_class: high
+  license: medium
+  commercial_use_status: medium
+  clinical_use_status: high

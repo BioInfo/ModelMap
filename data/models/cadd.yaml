@@ -1,0 +1,62 @@
+id: cadd
+name: CADD
+aliases: [Combined Annotation Dependent Depletion]
+object_type: model
+model_class: variant_effect_predictor
+secondary_classes: []
+plain_language_summary: >
+  A genome-wide variant deleteriousness score that integrates many functional
+  annotations into one trained model, producing a PHRED-scaled score per variant
+  (coding and non-coding). A long-standing prioritization baseline rather than a
+  deep sequence model.
+best_for:
+  - genome-wide variant prioritization (coding + non-coding)
+  - a standard annotation-based deleteriousness baseline
+  - ranking large variant lists for follow-up
+not_for:
+  - cohort-level GWAS association
+  - mechanism-specific regulatory prediction (it is an aggregate score)
+  - clinical interpretation without validation
+common_confusions:
+  - read as a clinical pathogenicity classifier (it is a prioritization score)
+  - assumed to be a deep sequence model (it is an annotation ensemble)
+wrong_tool_warning: >
+  CADD outputs an aggregate deleteriousness score from annotations. It is not a
+  cohort association test and not a validated clinical classifier.
+input_types: [vcf_variants]
+output_types: [variant_effect_score]
+organism_coverage: [human]
+modality: [variant_annotation]
+max_context_bp: null
+architecture: supervised model over aggregated functional annotations (PHRED-scaled)
+parameter_count: null
+license:
+  notes: "Free for non-commercial use; commercial use requires a paid license from the University of Washington (per the official CADD site)."
+commercial_use_status: restricted
+clinical_use_status: not_for_clinical_use
+weights_available: api_only
+code_available: "yes"
+paper_url: https://academic.oup.com/nar/article/47/D1/D886/5146191
+repo_url: https://github.com/kircherlab/CADD-scripts
+hf_url: null
+evidence_summary:
+  - Rentzsch et al., NAR 2019 (CADD v1.4+); integrates diverse annotations into one score.
+  - Free for non-commercial use; commercial use requires a license (verify terms).
+limitations:
+  - Aggregate score; no per-mechanism regulatory interpretation.
+  - Score scale is relative, not a calibrated clinical probability.
+safety_notes: [research-use model metadata only]
+sources:
+  - url: https://academic.oup.com/nar/article/47/D1/D886/5146191
+    source_type: paper
+    date_accessed: "2026-06-09"
+  - url: https://cadd.gs.washington.edu/
+    source_type: license
+    date_accessed: "2026-06-09"
+    notes: "Site states: free for non-commercial; commercial requires a UW license. Read this session."
+review_status: reviewed
+field_confidence:
+  model_class: high
+  license: high
+  commercial_use_status: high
+  clinical_use_status: high

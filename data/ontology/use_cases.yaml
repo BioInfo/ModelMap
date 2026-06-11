@@ -1,0 +1,77 @@
+# I-Have / I-Want -> method-class mapping. Drives /triage.
+# Deterministic: the wizard's front door reduces to a lookup over these.
+version: "0.1.0"
+
+use_cases:
+  - id: promoter_activity_prediction
+    label: Predict regulatory/expression activity from a sequence
+    have: [fasta_sequence, dna_sequence, genomic_interval]
+    want: [expression_prediction, regulatory_activity_prediction]
+    recommended_classes: [sequence_to_function_predictor]
+    secondary_classes: [dna_language_model]
+    avoid_classes: [statistical_genetics_engine]
+    questions: [organism, tissue_or_cell_type, zero_shot_or_fine_tuning, commercial_use]
+    guidance: >
+      You have raw sequence and want a functional readout. Start with
+      sequence-to-function regulatory models. DNA language models help only if
+      you need embeddings or plan to fine-tune on your own labels.
+
+  - id: variant_effect_scoring
+    label: Score the effect of variants
+    have: [vcf_variants, genomic_interval]
+    want: [variant_effect_score, regulatory_impact]
+    recommended_classes: [variant_effect_predictor]
+    secondary_classes: [sequence_to_function_predictor]
+    avoid_classes: [statistical_genetics_engine]
+    questions: [organism, coding_or_regulatory, commercial_use, clinical_use]
+    guidance: >
+      You want predicted functional impact of variants, not a population test.
+      Use a variant-effect predictor. This is not a clinical interpretation.
+
+  - id: gwas_association
+    label: Find genotype/phenotype associations across a cohort
+    have: [genotype_matrix, phenotype_table, vcf_variants]
+    want: [gwas_association, heritability_estimation, genotype_phenotype_association]
+    recommended_classes: [statistical_genetics_engine]
+    secondary_classes: []
+    avoid_classes: [dna_language_model, sequence_to_function_predictor, variant_effect_predictor]
+    questions: [phenotype_definition, ancestry, covariates, relatedness, qc_imputation]
+    guidance: >
+      This is a cohort association problem. Use a statistical genetics engine.
+      Sequence models read grammar, not populations, and are the wrong class here.
+
+  - id: cell_type_annotation
+    label: Annotate cells or predict perturbations from expression
+    have: [single_cell_matrix, expression_matrix]
+    want: [cell_type_annotation, perturbation_prediction]
+    recommended_classes: [single_cell_foundation_model]
+    secondary_classes: []
+    avoid_classes: [dna_language_model, sequence_to_function_predictor]
+    questions: [organism, assay_type, label_quality]
+    guidance: >
+      You have an expression matrix. Use a single-cell foundation model. DNA
+      sequence models do not operate on cell-by-gene matrices.
+
+  - id: sequence_embeddings
+    label: Get embeddings / a backbone to fine-tune
+    have: [fasta_sequence, dna_sequence]
+    want: [embedding, fine_tune_backbone]
+    recommended_classes: [dna_language_model]
+    secondary_classes: [sequence_to_function_predictor]
+    avoid_classes: [statistical_genetics_engine]
+    questions: [organism, sequence_length_bp, downstream_task]
+    guidance: >
+      You want representations or a backbone. DNA language models fit. Remember
+      you will likely need a downstream head for a concrete task.
+
+  - id: choose_benchmark
+    label: Choose a benchmark to evaluate models
+    have: [paper_or_model_name]
+    want: [compare_models, choose_benchmark]
+    recommended_classes: [benchmark_suite]
+    secondary_classes: []
+    avoid_classes: []
+    questions: [task_family, organism, evaluation_regime]
+    guidance: >
+      You want to compare models. Use a benchmark suite, filtered by task family.
+      No universal winner exists; rankings shift by task and data regime.

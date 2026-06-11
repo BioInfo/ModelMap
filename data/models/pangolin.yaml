@@ -1,0 +1,88 @@
+id: pangolin
+name: Pangolin
+aliases: []
+object_type: model
+model_class: sequence_to_function_predictor
+secondary_classes:
+- variant_effect_predictor
+plain_language_summary: Pangolin is a deep-learning model that takes a DNA sequence and predicts
+  how strongly splice sites will be used (RNA splicing strength) in multiple human tissues.
+  It can also score how genetic variants disrupt splicing, helping flag potential splice-disrupting
+  mutations.
+expert_summary: Pangolin is a deep neural network (based on an extended SpliceAI-style architecture)
+  that predicts splice site strength directly from DNA sequence in a tissue-aware manner.
+  It outperforms prior splicing prediction methods on diverse tasks, including predicting
+  variant effects on splicing for common, rare, and lineage-specific variants, and identifying
+  loss-of-function splice mutations including non-missense/non-nonsense pathogenic variants.
+best_for:
+- predicting splice site usage/strength from a DNA sequence
+- scoring the impact of genetic variants on RNA splicing
+- identifying candidate splice-disrupting or splice loss-of-function variants
+not_for:
+- predicting gene expression levels from sequence
+- population-level genotype-phenotype association testing
+- protein function or amino-acid sequence analysis
+- validated clinical variant interpretation
+common_confusions:
+- Confused with a general variant pathogenicity predictor — it specifically scores splicing
+  effects, not overall variant pathogenicity.
+- Confused with SpliceAI — Pangolin extends SpliceAI-like ideas with multi-tissue modeling
+  and improved variant effect prediction.
+wrong_tool_warning: Do not use Pangolin to make clinical calls about variant pathogenicity;
+  it is a research splice-site strength predictor, not a validated clinical variant interpreter,
+  and does not assess protein-level or population-level effects.
+input_types:
+- DNA sequence (with optional gene/interval annotation)
+- VCF variants for splice-impact scoring
+output_types:
+- splice site strength scores across tissues
+- variant-level splicing impact predictions
+- VCF INFO annotations (Pangolin field)
+organism_coverage:
+- Homo sapiens
+modality:
+- DNA sequence -> splicing/regulatory prediction
+max_context_bp: null
+architecture: Deep learning model (SpliceAI-style/extended) predicting splice site usage from
+  sequence with tissue-aware outputs
+tokenization: null
+parameter_count: null
+pretraining_corpus: null
+license:
+  code: GPL-3.0   # repo LICENSE read this session = GNU GPL v3
+commercial_use_status: allowed   # GPLv3 is copyleft: commercial use permitted; derivative redistribution must stay GPL
+clinical_use_status: not_for_clinical_use
+weights_available: 'yes'
+code_available: 'yes'
+paper_url: https://genomebiology.biomedcentral.com/articles/10.1186/s13059-022-02664-4
+repo_url: https://github.com/tkzeng/Pangolin
+hf_url: null
+evidence_summary:
+- Described in a 2022 Genome Biology open-access method paper. Public GitHub repository with
+  examples, CLI scripts, and a Colab notebook; repository is actively maintained with multiple
+  commits and forks.
+limitations:
+- Designed and trained for human RNA splicing; transfer to other organisms is not established
+  in the sources.
+- Provides splice-site strength and variant splicing-impact predictions, not calibrated clinical
+  pathogenicity.
+- Specific context length and parameter count are not stated in the fetched sources.
+safety_notes:
+- Research use only; not validated for clinical variant interpretation or diagnostic use.
+sources:
+- url: https://github.com/tkzeng/Pangolin
+  source_type: repo
+  date_accessed: '2026-06-09'
+- url: https://genomebiology.biomedcentral.com/articles/10.1186/s13059-022-02664-4
+  source_type: paper
+  date_accessed: '2026-06-09'
+- url: https://github.com/tkzeng/Pangolin/blob/main/LICENSE
+  source_type: license
+  date_accessed: '2026-06-09'
+  notes: LICENSE text read this session = GNU General Public License v3 (commercial use permitted under copyleft).
+review_status: reviewed
+field_confidence:
+  model_class: high
+  license: high
+  commercial_use_status: high
+  clinical_use_status: high

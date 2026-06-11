@@ -1,0 +1,59 @@
+id: bolt_lmm
+name: BOLT-LMM
+aliases: [bolt-lmm, bolt]
+object_type: statistical_tool
+model_class: statistical_genetics_engine
+secondary_classes: []
+plain_language_summary: >
+  A scalable linear mixed-model method for GWAS of quantitative traits in large
+  cohorts, using a Bayesian mixed model to boost power while controlling structure
+  and relatedness. Operates on cohort genotypes/phenotypes, not on raw sequence.
+best_for:
+  - large-cohort GWAS of quantitative traits
+  - controlling relatedness and population structure
+  - power gains via Bayesian mixed-model association
+not_for:
+  - reading a single FASTA/DNA sequence
+  - promoter/enhancer activity prediction
+  - sequence-based variant-effect prediction
+common_confusions:
+  - listed beside sequence models as if interchangeable
+  - applied to severely imbalanced binary traits (SAIGE fits better)
+wrong_tool_warning: >
+  BOLT-LMM is a statistical genetics engine for cohorts. It needs genotypes and
+  phenotypes, not a raw sequence, and is tuned for quantitative traits.
+input_types: [genotype_matrix, phenotype_table, covariate_table]
+output_types: [association_statistics]
+organism_coverage: [human]
+modality: [genotype]
+max_context_bp: null
+architecture: Bayesian linear mixed model (BOLT-LMM / BOLT-REML)
+parameter_count: null
+license:
+  code: GPL-3.0
+commercial_use_status: allowed   # GPLv3 (licensed Dec 2014 per the BOLT-LMM manual); copyleft, commercial use permitted
+clinical_use_status: not_for_clinical_use
+weights_available: "no"
+code_available: "yes"
+paper_url: https://www.nature.com/articles/ng.3190
+repo_url: https://alkesgroup.broadinstitute.org/BOLT-LMM/
+hf_url: null
+evidence_summary:
+  - Loh et al., Nature Genetics 2015; scalable mixed-model association for large cohorts.
+limitations:
+  - Tuned for quantitative traits; case-control imbalance is better served by SAIGE.
+safety_notes: [statistical-genetics category anchor]
+sources:
+  - url: https://www.nature.com/articles/ng.3190
+    source_type: paper
+    date_accessed: "2026-06-09"
+  - url: https://alkesgroup.broadinstitute.org/BOLT-LMM/BOLT-LMM_manual.html
+    source_type: docs
+    date_accessed: "2026-06-09"
+    notes: "Manual License section: source licensed under GPLv3 (Dec 8, 2014). Read this session."
+review_status: reviewed
+field_confidence:
+  model_class: high
+  license: high
+  commercial_use_status: high
+  clinical_use_status: high

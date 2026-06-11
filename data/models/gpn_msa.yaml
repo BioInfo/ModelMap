@@ -1,0 +1,109 @@
+id: gpn_msa
+name: GPN-MSA
+aliases:
+- Genomic Pre-trained Network with Multiple Sequence Alignment
+object_type: model
+model_class: dna_language_model
+secondary_classes:
+- variant_effect_predictor
+plain_language_summary: >
+  GPN-MSA is a DNA language model that conditions on a multiple sequence alignment (MSA)
+  of vertebrate genomes anchored to the human reference. Its headline use is genome-wide,
+  zero-shot variant effect prediction: it scores how likely a nucleotide change is to be
+  functionally disruptive, without task-specific labels. It is the alignment-based member
+  of the GPN (Genomic Pre-trained Network) family from the Song Lab.
+expert_summary: >
+  GPN-MSA (Benegas, Albors, Aw, Ye, Song; Nat Biotechnol 2025) is a masked DNA language
+  model trained on whole-genome MSAs (the human reference plus aligned vertebrate genomes).
+  By giving the model cross-species conservation context as input, it reaches competitive
+  zero-shot performance on deleterious-variant identification, which single-sequence DNA
+  language models had not previously achieved on a genome as complex as the human one.
+  It is distributed as code (MIT) plus a Hugging Face model collection and a precomputed
+  genome-wide hg38 score track. A practical constraint: at inference it expects an MSA for
+  the same species set used in training, which limits transfer to non-human genomes and to
+  human regions that do not align well.
+best_for:
+- zero-shot deleterious / non-coding variant effect prediction on the human genome
+- evolutionarily informed DNA sequence representations (MSA-conditioned embeddings)
+- a backbone for downstream human regulatory / variant-interpretation tasks
+not_for:
+- variant effect prediction in species without a suitable vertebrate MSA
+- human regions that cannot be aligned to the training MSA
+- population-scale genotype/phenotype association testing (that is a GWAS engine's job)
+- protein / amino-acid sequence tasks
+common_confusions:
+- Confusing GPN-MSA (MSA-conditioned, alignment-based) with the original single-genome GPN
+  (reference-sequence only).
+- Treating it as a single-sequence DNA LM like DNABERT-2 or GROVER; GPN-MSA's whole premise
+  is that the alignment context is what makes zero-shot human VEP competitive.
+- Reading its scores as clinical evidence; it is a research-grade predictor, not validated
+  for clinical interpretation.
+wrong_tool_warning: >
+  GPN-MSA is a DNA language model whose strength is alignment-conditioned, zero-shot variant
+  scoring. Do not reach for it on non-human genomes or on human regions that cannot be aligned
+  to the training MSA (it needs the alignment at inference), for cohort-level association
+  testing (use a statistical-genetics engine), for clinical variant reporting (use a validated
+  clinical pipeline), or for protein tasks (use a protein language model).
+input_types:
+- DNA multiple sequence alignment (human reference plus aligned vertebrate genomes)
+- genomic coordinates / variants within MSA-covered regions
+output_types:
+- variant effect / deleteriousness scores (zero-shot)
+- sequence embeddings and likelihoods for downstream tasks
+organism_coverage:
+- human (hg38), with cross-species vertebrate genomes used in the alignment
+modality:
+- DNA sequence (alignment-conditioned)
+max_context_bp: null
+architecture: Masked DNA language model conditioned on a whole-genome multiple sequence alignment.
+tokenization: null
+parameter_count: null
+pretraining_corpus: >
+  Whole-genome multiple sequence alignment of the human reference (hg38) with aligned
+  vertebrate genomes; conservation signal from the alignment is central to training.
+license:
+  code: MIT
+  weights: see Hugging Face model collection (songlab/gpn-msa)
+commercial_use_status: allowed
+clinical_use_status: not_for_clinical_use
+weights_available: 'yes'
+code_available: 'yes'
+paper_url: https://www.nature.com/articles/s41587-024-02511-w
+repo_url: https://github.com/songlab-cal/gpn
+hf_url: https://huggingface.co/collections/songlab/gpn-msa-65319280c93c85e11c803887
+evidence_summary:
+- Nature Biotechnology (2025) introduces GPN-MSA as an alignment-based DNA language model
+  reaching competitive zero-shot variant effect prediction on the human genome, where
+  single-sequence DNA LMs had not.
+- Code is released MIT (LICENSE in songlab-cal/gpn, Song Lab @ Cal). Model weights are
+  distributed via the songlab/gpn-msa Hugging Face collection; a precomputed genome-wide
+  hg38 score track and a UCSC browser session are also provided.
+limitations:
+- Requires a vertebrate-to-human MSA at inference, limiting use on non-human species and
+  on poorly aligned human regions.
+- Not a population-genetics association tool and not a validated clinical variant interpreter.
+- Architecture, parameter count, and exact benchmark numbers were not transcribed here;
+  confirm against the paper before quoting figures.
+safety_notes:
+- Research-use only; outputs are research-grade variant effect scores, not clinical evidence.
+- Inference-time MSA dependence means predictions can silently degrade or be invalid outside
+  the training alignment's species/region coverage.
+sources:
+- url: https://www.nature.com/articles/s41587-024-02511-w
+  source_type: paper
+  date_accessed: '2026-06-09'
+  notes: Nature Biotechnology 2025 — canonical paper; title frames it as a DNA language model for VEP.
+- url: https://github.com/songlab-cal/gpn
+  source_type: repo
+  date_accessed: '2026-06-09'
+  notes: MIT LICENSE (Song Lab @ Cal, 2022) read this session; confirms code availability.
+- url: https://huggingface.co/collections/songlab/gpn-msa-65319280c93c85e11c803887
+  source_type: model_hub
+  date_accessed: '2026-06-09'
+  notes: Official GPN-MSA model collection (weights).
+review_status: reviewed
+field_confidence:
+  model_class: high
+  license: high
+  commercial_use_status: high
+  clinical_use_status: high

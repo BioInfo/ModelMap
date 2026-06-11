@@ -1,0 +1,36 @@
+id: geneb
+name: GENEB
+aliases: ["GENEB: Why Genomic Models Are Hard to Compare"]
+object_type: benchmark
+model_class: benchmark_suite
+plain_language_summary: >
+  A large-scale diagnostic benchmark that evaluates frozen representations from
+  40 genomic foundation models across 100 tasks. Its core finding: rankings are
+  task- and regime-dependent, bigger is not reliably better, and aggregate
+  leaderboards mislead. Use it to compare models by task, not to crown a winner.
+best_for:
+  - comparing genomic FM embeddings by task family
+  - understanding ranking instability across tasks/regimes
+not_for:
+  - being run on your own sequence (it scores models, not data)
+  - producing a single universal "best model"
+task_families: [promoter_prediction, enhancer_prediction, chromatin_accessibility, splice_site_prediction, classification]
+organisms: [human, multi_species]
+modalities: [dna_sequence]
+evaluation_regimes: [linear_probe, few_shot, full_data_probe]
+model_classes_evaluated: [dna_language_model, sequence_to_function_predictor, generative_sequence_model]
+metrics: [task-specific (accuracy, correlation, AUROC)]
+n_models: 40
+n_tasks: 100
+limitations:
+  - Frozen-representation (probing) protocol; not fine-tuned performance.
+  - Exact numeric tables (param-count Spearman, SSM-vs-Transformer differentials) require primary extraction before publication.
+sources:
+  - url: https://arxiv.org/abs/2606.04525
+    source_type: preprint
+    date_accessed: "2026-06-09"
+    notes: Posted ~2026-06-04; v1 and v2 within days. Very current.
+review_status: reviewed
+field_confidence:
+  model_class: high           # verified it is a benchmark, not a model
+  numeric_claims: not_applicable   # descriptive anchor: lists task families + metric names, no per-task scores surfaced (facts verified in landscape sweep)

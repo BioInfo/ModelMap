@@ -1,0 +1,65 @@
+id: sei
+name: Sei
+aliases: [sei-framework]
+object_type: model
+model_class: variant_effect_predictor
+secondary_classes: [sequence_to_function_predictor]
+plain_language_summary: >
+  A sequence model that predicts ~21,907 chromatin profiles from DNA and summarizes
+  them into 40 interpretable "sequence classes," used to score the regulatory effect
+  of non-coding variants. Bridges sequence-to-function prediction and variant-effect
+  scoring for regulatory (non-coding) variation.
+best_for:
+  - scoring regulatory/non-coding variant effects from sequence
+  - assigning sequence to interpretable regulatory classes
+  - chromatin-profile prediction from sequence
+not_for:
+  - coding/missense pathogenicity (use a coding VEP)
+  - cohort-level GWAS association
+  - clinical interpretation without validation
+common_confusions:
+  - confused with coding variant predictors like AlphaMissense (Sei is regulatory)
+  - treated purely as a predictor when its value is the sequence-class summary
+wrong_tool_warning: >
+  Sei scores regulatory/non-coding variants via chromatin-profile prediction. It
+  is not a coding-variant classifier and not a population association tool.
+input_types: [dna_sequence, genomic_interval, vcf_variants]
+output_types: [chromatin_prediction, variant_effect_score, regulatory_impact]
+organism_coverage: [human]
+modality: [dna_sequence]
+max_context_bp: 4096
+architecture: deep CNN predicting ~21,907 chromatin profiles -> 40 sequence classes
+parameter_count: null
+license:
+  code: NonCommercial-Academic   # custom BSD-style "academic and research use only" license, read this session
+  weights: NonCommercial-Academic
+  notes: "Princeton/Simons/UTSW license: redistribution and use permitted for academic and research use only. Commercial use not permitted without a separate grant."
+commercial_use_status: restricted   # academic/research-use-only license; commercial use not permitted
+clinical_use_status: not_for_clinical_use
+weights_available: "yes"
+code_available: "yes"
+paper_url: https://www.nature.com/articles/s41588-022-01102-2
+repo_url: https://github.com/FunctionLab/sei-framework
+hf_url: null
+evidence_summary:
+  - Chen et al., Nature Genetics 2022; sequence-class framework for regulatory variant effect.
+limitations:
+  - Regulatory/non-coding focus; not for coding pathogenicity.
+  - Human chromatin profiles only.
+safety_notes: [coding-vs-regulatory variant anchor]
+sources:
+  - url: https://www.nature.com/articles/s41588-022-01102-2
+    source_type: paper
+    date_accessed: "2026-06-09"
+  - url: https://github.com/FunctionLab/sei-framework
+    source_type: github
+  - url: https://github.com/FunctionLab/sei-framework/blob/master/LICENSE
+    source_type: license
+    date_accessed: "2026-06-09"
+    notes: 'LICENSE text read this session (Trustees of Princeton, Simons Foundation, UTSW): "permitted for academic and research use only." Non-commercial.'
+review_status: reviewed
+field_confidence:
+  model_class: high
+  license: high
+  commercial_use_status: high
+  clinical_use_status: high

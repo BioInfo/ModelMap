@@ -1,0 +1,35 @@
+id: dgeb
+name: DGEB
+aliases: [Diverse Genomic Embedding Benchmark]
+object_type: benchmark
+model_class: benchmark_suite
+plain_language_summary: >
+  A genomic embedding benchmark (in the spirit of MTEB) covering six task types
+  across 18 datasets spanning all three domains of life, for both nucleic-acid and
+  protein models. Use it to compare embedding quality broadly across taxa, not to
+  run your own sequence.
+best_for:
+  - comparing genomic/protein embedding quality across diverse taxa
+  - broad multi-domain-of-life evaluation
+not_for:
+  - being run on your own sequence (it scores models, not data)
+  - human-only regulatory comparison (use DART-Eval/BEND)
+task_families: [classification, retrieval, clustering, embedding_quality]
+organisms: [bacteria, archaea, eukaryote, multi_species]
+modalities: [dna_sequence, protein_sequence]
+evaluation_regimes: [embedding_probe]
+model_classes_evaluated: [dna_language_model, protein_language_model]
+metrics: [task-specific embedding metrics]
+n_tasks: 6
+n_datasets: 18
+limitations:
+  - Embedding-probe protocol; not fine-tuned performance.
+sources:
+  - url: https://www.biorxiv.org/content/10.1101/2024.07.10.602933
+    source_type: paper
+    date_accessed: "2026-06-09"
+    notes: TattaBio; six tasks / 18 datasets / 3 domains. Verified in landscape sweep.
+review_status: reviewed
+field_confidence:
+  model_class: high
+  numeric_claims: not_applicable   # descriptive anchor: lists task families + metric names, no per-task scores surfaced (facts verified in landscape sweep)

@@ -1,0 +1,57 @@
+id: geneformer
+name: Geneformer
+aliases: [geneformer]
+object_type: model
+model_class: single_cell_foundation_model
+secondary_classes: []
+plain_language_summary: >
+  A transformer pretrained on ~30M single-cell transcriptomes (Genecorpus-30M)
+  using rank-value encoding of each cell's expression. Produces cell/gene
+  embeddings for annotation, in-silico perturbation, and network analysis. Works
+  on expression matrices, not DNA sequence.
+best_for:
+  - cell-type annotation and cell embeddings
+  - in-silico perturbation / gene-network inference
+  - transfer learning with limited labeled single-cell data
+not_for:
+  - scoring a raw FASTA/DNA sequence
+  - cohort-level GWAS association
+  - clinical diagnosis
+common_confusions:
+  - listed beside DNA language models as if it read sequence (it reads expression)
+  - assumed to take raw counts without rank-value tokenization
+wrong_tool_warning: >
+  Geneformer operates on single-cell expression matrices via rank-value encoding.
+  It cannot take a DNA sequence and is not a population or clinical tool.
+input_types: [single_cell_matrix, expression_matrix]
+output_types: [embedding, annotation]
+organism_coverage: [human]
+modality: [single_cell_expression]
+max_context_bp: null
+architecture: BERT-style transformer, rank-value gene tokenization
+parameter_count: null
+tokenization: rank-value encoding of per-cell expression
+commercial_use_status: unclear
+clinical_use_status: not_for_clinical_use
+weights_available: "yes"
+code_available: "yes"
+paper_url: https://www.nature.com/articles/s41586-023-06139-9
+repo_url: https://huggingface.co/ctheodoris/Geneformer
+hf_url: https://huggingface.co/ctheodoris/Geneformer
+evidence_summary:
+  - Theodoris et al., Nature 2023; transfer learning from ~30M single-cell transcriptomes.
+limitations:
+  - Operates on expression, not sequence; bounded by Genecorpus composition.
+safety_notes: [research-use model metadata only]
+sources:
+  - url: https://www.nature.com/articles/s41586-023-06139-9
+    source_type: paper
+    date_accessed: "2026-06-09"
+  - url: https://huggingface.co/ctheodoris/Geneformer
+    source_type: docs
+review_status: draft
+field_confidence:
+  model_class: high
+  license: low
+  commercial_use_status: low
+  clinical_use_status: high

@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ModelMap — genomic AI model triage</title>
+<style>
+  :root {
+    --bg: #0f1115; --panel: #171a21; --panel2: #1e222b; --line: #2a2f3a;
+    --ink: #e6e8ec; --dim: #9aa3b2; --faint: #6b7280;
+    --accent: #5b9dff; --warn: #e0a458; --bad: #e06c75; --good: #6cc08b;
+    --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans);
+         font-size: 15px; line-height: 1.5; }
+  header { padding: 18px 24px; border-bottom: 1px solid var(--line); display: flex;
+           align-items: baseline; gap: 14px; flex-wrap: wrap; }
+  header h1 { font-size: 18px; margin: 0; letter-spacing: -0.01em; }
+  header .tag { font-family: var(--mono); font-size: 12px; color: var(--faint); }
+  header .ru { margin-left: auto; font-size: 12px; color: var(--warn);
+               border: 1px solid var(--line); padding: 3px 9px; border-radius: 999px; }
+  nav { display: flex; gap: 4px; padding: 10px 24px 0; border-bottom: 1px solid var(--line); }
+  nav button { background: none; border: none; color: var(--dim); font: inherit;
+               padding: 8px 14px; cursor: pointer; border-bottom: 2px solid transparent; }
+  nav button.on { color: var(--ink); border-bottom-color: var(--accent); }
+  main { max-width: 1180px; margin: 0 auto; padding: 22px 24px 64px; }
+  .grid { display: grid; grid-template-columns: 340px 1fr; gap: 24px; }
+  @media (max-width: 820px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; }
+  label { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em;
+          color: var(--dim); margin: 14px 0 6px; }
+  label:first-child { margin-top: 0; }
+  select[multiple] { width: 100%; background: var(--panel2); color: var(--ink); border: 1px solid var(--line);
+          border-radius: 7px; padding: 6px; font: inherit; min-height: 118px; }
+  select, input { width: 100%; background: var(--panel2); color: var(--ink); border: 1px solid var(--line);
+          border-radius: 7px; padding: 8px; font: inherit; }
+  .row { display: flex; gap: 8px; align-items: center; }
+  .row input[type=checkbox] { width: auto; }
+  .hint { font-size: 12px; color: var(--faint); margin-top: 4px; }
+  .verdict { font-size: 13px; color: var(--dim); }
+  .classpill { display: inline-block; font-family: var(--mono); font-size: 12px; padding: 2px 8px;
+          border-radius: 6px; border: 1px solid var(--line); background: var(--panel2); }
+  .modelrow { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--line); }
+  .modelrow:last-child { border-bottom: none; }
+  .modelrow .name { font-weight: 600; }
+  .modelrow .fit { font-size: 11px; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--line); color: var(--dim); }
+  .fit.primary { color: var(--good); border-color: #2f5a44; }
+  .fit.secondary { color: var(--warn); border-color: #5a4a2f; }
+  .badge { font-size: 11px; padding: 1px 6px; border-radius: 4px; border: 1px solid var(--line); color: var(--faint); margin-left: 4px; }
+  .badge.unrev { color: var(--warn); border-color: #5a4a2f; }
+  .mismatch { border-left: 3px solid var(--bad); padding: 8px 12px; margin: 8px 0; background: var(--panel2); border-radius: 0 7px 7px 0; }
+  .mismatch .t { color: var(--bad); font-weight: 600; }
+  .good { border-left: 3px solid var(--good); padding: 8px 12px; margin: 8px 0; background: var(--panel2); border-radius: 0 7px 7px 0; }
+  .caveat { font-size: 12px; color: var(--warn); margin-top: 12px; }
+  h2 { font-size: 14px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--dim);
+       margin: 22px 0 10px; font-weight: 600; }
+  h2:first-child { margin-top: 0; }
+  .empty { color: var(--faint); font-style: italic; }
+  /* browse */
+  .browse h3 { font-size: 13px; margin: 20px 0 8px; color: var(--accent); font-family: var(--mono); }
+  .bcard { background: var(--panel); border: 1px solid var(--line); border-radius: 9px; padding: 13px 15px; margin-bottom: 9px; }
+  .bcard .top { display: flex; align-items: baseline; gap: 9px; flex-wrap: wrap; }
+  .bcard .top b { font-size: 15px; }
+  .bcard .id { font-family: var(--mono); font-size: 11px; color: var(--faint); }
+  .bcard p { margin: 7px 0 0; font-size: 13.5px; color: var(--dim); }
+  .bcard .wt { margin-top: 7px; font-size: 12.5px; color: var(--warn); }
+  .meta { font-family: var(--mono); font-size: 11px; color: var(--faint); margin-top: 7px; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .search { margin-bottom: 14px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>ModelMap</h1>
+  <span class="tag" id="versionTag"></span>
+  <span class="ru">research-use only · not clinical</span>
+</header>
+<nav>
+  <button id="tab-triage" class="on" onclick="showTab('triage')">Triage</button>
+  <button id="tab-browse" onclick="showTab('browse')">Browse atlas</button>
+</nav>
+<main>
+  <section id="view-triage">
+    <div class="grid">
+      <div class="card">
+        <label for="have">What do you have?</label>
+        <select id="have" multiple></select>
+        <label for="want">What do you want to produce?</label>
+        <select id="want" multiple></select>
+        <label for="organism">Organism (optional)</label>
+        <input id="organism" list="organisms" placeholder="e.g. human">
+        <datalist id="organisms"></datalist>
+        <label for="tools">Tools to check (optional, comma-separated)</label>
+        <input id="tools" placeholder="e.g. DNABERT-2, REGENIE, Enformer">
+        <div class="hint">Names it doesn't recognize are reported back, not guessed.</div>
+        <label class="row" style="margin-top:14px;"><input type="checkbox" id="commercial"> Commercial-use constraint</label>
+      </div>
+      <div class="card" id="result"><span class="empty">Pick what you have and what you want — the recommendation updates live.</span></div>
+    </div>
+  </section>
+  <section id="view-browse" style="display:none">
+    <input class="search" id="bsearch" placeholder="filter by name, id, class, or summary…" oninput="renderBrowse()">
+    <div class="browse" id="browse"></div>
+  </section>
+</main>
+<script>
+/*__ATLAS_JSON__*/
+// ---- deterministic engine, mirrored from scripts/triage.py ----
+const A = window.ATLAS;
+const CLASSES = A.ontology.classes, USE_CASES = A.ontology.use_cases;
+const CARDS = {};
+for (const kind of ["models","benchmarks","datasets"]) for (const c of A[kind]||[]) CARDS[c.id]=c;
+
+const classLabel = id => (CLASSES[id]||{}).label || id;
+const unreviewed = c => Object.entries(c.field_confidence||{}).filter(([k,v])=>String(v).toLowerCase()==="low").map(([k])=>k);
+
+function matchUseCase(have, want){
+  const H=new Set(have), W=new Set(want); let best=null, bs=0;
+  for(const uc of USE_CASES){
+    const s = (uc.have||[]).filter(x=>H.has(x)).length + 2*(uc.want||[]).filter(x=>W.has(x)).length;
+    if(s>bs){best=uc; bs=s;}
+  }
+  return best;
+}
+function candidates(classList, fit, organism, commercial){
+  const out=[];
+  for(const c of Object.values(CARDS)){
+    if(!classList.includes(c.model_class)) continue;
+    if(organism){
+      const cov=(c.organism_coverage||[]).map(x=>String(x).toLowerCase());
+      const ok = cov.length===0 || cov.includes(organism.toLowerCase()) || cov.includes("multi_species")||cov.includes("multispecies")||cov.includes("all_domains_of_life")||cov.includes("any");
+      if(!ok) continue;
+    }
+    if(commercial && c.commercial_use_status==="prohibited") continue;
+    out.push({id:c.id,name:c.name,fit,commercial_use_status:c.commercial_use_status,clinical_use_status:c.clinical_use_status,unreviewed_fields:unreviewed(c)});
+  }
+  return out;
+}
+function triage(have,want,organism,commercial){
+  const uc=matchUseCase(have,want);
+  if(!uc) return null;
+  const rec=uc.recommended_classes||[], sec=uc.secondary_classes||[], avoid=uc.avoid_classes||[];
+  return {uc, rec, sec, avoid,
+    recommended_class: rec[0]||null,
+    candidate_models: candidates(rec,"primary",organism,commercial).concat(candidates(sec,"secondary",organism,commercial)),
+    rationale:(uc.guidance||"").trim(), questions:uc.questions||[]};
+}
+const norm = s => s.toLowerCase().replace(/[-_ ]/g,"");
+function resolveTool(name){
+  const n=norm(name);
+  for(const c of Object.values(CARDS)){
+    const names=[c.id,c.name].concat(c.aliases||[]).map(norm);
+    if(names.includes(n)) return c;
+  }
+  return null;
+}
+function wrongTool(tools,have,want){
+  const uc=matchUseCase(have,want); if(!uc) return null;
+  const rec=uc.recommended_classes||[], sec=uc.secondary_classes||[], avoid=uc.avoid_classes||[];
+  const recLabel=rec[0]?classLabel(rec[0]):"the appropriate class";
+  const recDoes=rec[0]?((CLASSES[rec[0]]||{}).what_it_actually_does||"").trim():"";
+  const good=[],possibly=[],mism=[],unknown=[];
+  for(const tool of tools){
+    const c=resolveTool(tool); if(!c){unknown.push(tool); continue;}
+    const cls=c.model_class, clsLabel=classLabel(cls), clsDoes=((CLASSES[cls]||{}).what_it_actually_does||"").trim();
+    if(avoid.includes(cls) || (!rec.includes(cls)&&!sec.includes(cls)))
+      mism.push({tool:c.name, reason:`${c.name} is a ${clsLabel} (${clsDoes}). For "${uc.label}", the fitting class is ${recLabel} (${recDoes}).`});
+    else if(sec.includes(cls)) possibly.push({tool:c.name, note:`Potentially useful as a ${clsLabel}, but not the primary fit (often needs a downstream head).`});
+    else good.push({tool:c.name, note:`Good fit: ${clsLabel} matches this use case.`});
+  }
+  return {good,possibly,mism,unknown};
+}
+
+// ---- UI ----
+function fill(sel, items){ for(const v of items){ const o=document.createElement("option"); o.value=v; o.textContent=v; sel.appendChild(o);} }
+const haveVocab=[...new Set(USE_CASES.flatMap(u=>u.have||[]))].sort();
+const wantVocab=[...new Set(USE_CASES.flatMap(u=>u.want||[]))].sort();
+const orgVocab=[...new Set(Object.values(CARDS).flatMap(c=>(c.organism_coverage||[]).map(x=>String(x).toLowerCase())))].sort();
+fill(document.getElementById("have"),haveVocab);
+fill(document.getElementById("want"),wantVocab);
+fill(document.getElementById("organisms"),orgVocab);
+document.getElementById("versionTag").textContent = `v${A.version} · ${A.counts.models} models · ${A.counts.benchmarks} benchmarks · ${A.counts.datasets} datasets`;
+
+const sel = id => [...document.getElementById(id).selectedOptions].map(o=>o.value);
+function run(){
+  const have=sel("have"), want=sel("want");
+  const organism=document.getElementById("organism").value.trim()||null;
+  const commercial=document.getElementById("commercial").checked;
+  const tools=document.getElementById("tools").value.split(",").map(s=>s.trim()).filter(Boolean);
+  const el=document.getElementById("result");
+  if(!have.length && !want.length && !tools.length){ el.innerHTML='<span class="empty">Pick what you have and what you want — the recommendation updates live.</span>'; return; }
+  const t=triage(have,want,organism,commercial);
+  let h="";
+  if(t){
+    h+=`<h2>Recommended class</h2><div><span class="classpill">${classLabel(t.recommended_class)}</span></div>`;
+    h+=`<p class="verdict" style="margin-top:8px">${t.rationale}</p>`;
+    h+=`<h2>Candidate models</h2>`;
+    if(t.candidate_models.length){
+      for(const m of t.candidate_models){
+        let badges="";
+        if(["unclear","restricted","prohibited"].includes(m.commercial_use_status)) badges+=`<span class="badge unrev">commercial: ${m.commercial_use_status}</span>`;
+        if(m.unreviewed_fields.length) badges+=`<span class="badge unrev">unreviewed: ${m.unreviewed_fields.join(", ")}</span>`;
+        h+=`<div class="modelrow"><span class="fit ${m.fit}">${m.fit}</span><span class="name">${m.name}</span>${badges}</div>`;
+      }
+    } else h+=`<p class="empty">No card in this class matches the organism/constraint filter yet.</p>`;
+    if(t.questions.length) h+=`<h2>To narrow further</h2><p class="verdict">${t.questions.join(" · ")}</p>`;
+  } else if(have.length||want.length){
+    h+=`<p class="empty">Not enough signal to classify. Try a different have/want pairing.</p>`;
+  }
+  if(tools.length){
+    const w=wrongTool(tools,have,want);
+    h+=`<h2>Wrong-tool check</h2>`;
+    if(!w){ h+=`<p class="empty">Name what you want above to check tools against it.</p>`; }
+    else {
+      for(const m of w.mism) h+=`<div class="mismatch"><span class="t">✕ ${m.tool}</span><div class="verdict" style="margin-top:4px">${m.reason}</div></div>`;
+      for(const g of w.good) h+=`<div class="good"><b>${g.tool}</b> — <span class="verdict">${g.note}</span></div>`;
+      for(const p of w.possibly) h+=`<div class="good" style="border-left-color:var(--warn)"><b>${p.tool}</b> — <span class="verdict">${p.note}</span></div>`;
+      if(w.unknown.length) h+=`<p class="verdict">Not in atlas: ${w.unknown.join(", ")}</p>`;
+    }
+  }
+  h+=`<p class="caveat">Deterministic class triage. Judgment fields flagged "unreviewed" are not verified. Research-use only — not clinical guidance.</p>`;
+  el.innerHTML=h;
+}
+for(const id of ["have","want","organism","tools","commercial"]) document.getElementById(id).addEventListener("input",run);
+
+function showTab(t){
+  document.getElementById("view-triage").style.display = t==="triage"?"":"none";
+  document.getElementById("view-browse").style.display = t==="browse"?"":"none";
+  document.getElementById("tab-triage").classList.toggle("on",t==="triage");
+  document.getElementById("tab-browse").classList.toggle("on",t==="browse");
+  if(t==="browse") renderBrowse();
+}
+function renderBrowse(){
+  const q=norm(document.getElementById("bsearch").value||"");
+  const byClass={};
+  for(const c of Object.values(CARDS)){
+    const hay=norm([c.id,c.name,c.model_class,c.plain_language_summary,(c.aliases||[]).join(" ")].join(" "));
+    if(q && !hay.includes(q)) continue;
+    (byClass[c.model_class]=byClass[c.model_class]||[]).push(c);
+  }
+  let h="";
+  for(const cls of Object.keys(byClass).sort()){
+    h+=`<h3>${classLabel(cls)} <span class="id">(${cls})</span></h3>`;
+    for(const c of byClass[cls].sort((a,b)=>a.name.localeCompare(b.name))){
+      const links=[["paper",c.paper_url],["repo",c.repo_url],["hf",c.hf_url]].filter(([,u])=>u).map(([l,u])=>`<a href="${u}" target="_blank" rel="noopener">${l}</a>`).join(" · ");
+      h+=`<div class="bcard"><div class="top"><b>${c.name}</b><span class="id">${c.id}</span><span class="badge">${c.object_type}</span><span class="badge">${c.review_status||"draft"}</span>`;
+      if(["unclear","restricted","prohibited"].includes(c.commercial_use_status)) h+=`<span class="badge unrev">commercial: ${c.commercial_use_status}</span>`;
+      h+=`</div><p>${(c.plain_language_summary||"").trim()}</p>`;
+      if(c.wrong_tool_warning) h+=`<div class="wt">⚠ ${c.wrong_tool_warning.trim()}</div>`;
+      if(links) h+=`<div class="meta">${links}</div>`;
+      h+=`</div>`;
+    }
+  }
+  document.getElementById("browse").innerHTML = h || '<p class="empty">No cards match.</p>';
+}
+run();
+</script>
+</body>
+</html>

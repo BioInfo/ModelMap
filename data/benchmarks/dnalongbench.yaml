@@ -1,0 +1,33 @@
+id: dnalongbench
+name: DNALONGBENCH
+aliases: [dna-long-bench]
+object_type: benchmark
+model_class: benchmark_suite
+plain_language_summary: >
+  A benchmark of five long-range genomic prediction tasks that require context up
+  to 1 Mbp (e.g. contact maps, eQTL, regulatory readouts). It probes whether models
+  actually use long-range context. Use it to compare long-context models, not to
+  run your own sequence.
+best_for:
+  - comparing models on genuinely long-range (up to 1 Mbp) tasks
+  - testing whether a model exploits long context
+not_for:
+  - being run on your own sequence (it scores models, not data)
+  - short-window task comparison (use GUE/GENEB)
+task_families: [contact_map, eqtl, long_range_regulatory]
+organisms: [human]
+modalities: [dna_sequence]
+evaluation_regimes: [task_specific]
+model_classes_evaluated: [sequence_to_function_predictor, dna_language_model]
+metrics: [task-specific (correlation, accuracy)]
+limitations:
+  - Exact Akita/Caduceus-PS/HyenaDNA contact-map numbers require primary extraction.
+sources:
+  - url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12627797/
+    source_type: paper
+    date_accessed: "2026-06-09"
+    notes: Nov 2025; five long-range tasks up to 1 Mbp. Verified in landscape sweep.
+review_status: reviewed
+field_confidence:
+  model_class: high
+  numeric_claims: not_applicable   # descriptive anchor: lists task families + metric names, no per-task scores surfaced (facts verified in landscape sweep)

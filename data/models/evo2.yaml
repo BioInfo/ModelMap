@@ -1,0 +1,64 @@
+id: evo2
+name: Evo 2
+aliases: [Evo2]
+object_type: model
+model_class: generative_sequence_model
+secondary_classes: [dna_language_model]
+plain_language_summary: >
+  Arc Institute's biological foundation model trained on ~9 trillion DNA base
+  pairs across all domains of life. Generalist prediction and design across DNA,
+  RNA, and proteins. Generative capability means it carries the atlas's main
+  safety surface.
+best_for:
+  - generalist sequence prediction across domains of life
+  - sequence design / generation under constraints
+  - zero-shot variant effect signals
+not_for:
+  - cohort GWAS association
+  - clinical diagnosis
+  - pathogen design or gain-of-function (prohibited)
+common_confusions:
+  - treated as a plug-and-play assay predictor
+wrong_tool_warning: >
+  Evo 2 is a generative foundation model. It is research-use only and must not be
+  used for pathogen design, gain-of-function, or clinical decisions.
+input_types: [dna_sequence, text_prompt]
+output_types: [generated_sequence, embedding, likelihood]
+organism_coverage: [all_domains_of_life]
+modality: [dna_sequence, rna_sequence, protein_sequence]
+max_context_bp: 1000000
+architecture: frontier deep-learning sequence model (StripedHyena-class)
+parameter_count: null
+license:
+  code: Apache-2.0
+commercial_use_status: allowed
+clinical_use_status: not_for_clinical_use
+weights_available: "yes"
+code_available: "yes"
+safety_class: high_generative_sequence_design
+paper_url: https://www.nature.com/articles/s41586-026-10176-5
+repo_url: https://github.com/ArcInstitute/evo2
+hf_url: https://huggingface.co/arcinstitute
+evidence_summary:
+  - Nature (Mar 2026) reports modeling and design across all domains of life.
+limitations:
+  - Generalist; specialist models can beat it on specific regulatory/long-range tasks.
+safety_notes:
+  - Generative -> high safety_class. Research-use only; no pathogen/gain-of-function use.
+sources:
+  - url: https://www.nature.com/articles/s41586-026-10176-5
+    source_type: paper
+    date_accessed: "2026-06-09"
+  - url: https://arcinstitute.org/tools/evo
+    source_type: docs
+  - url: https://github.com/ArcInstitute/evo2
+    source_type: license
+    date_accessed: "2026-06-09"
+    notes: Apache-2.0 via GitHub SPDX, confirmed this session.
+review_status: reviewed
+field_confidence:
+  model_class: high
+  license: high
+  commercial_use_status: high
+  clinical_use_status: high
+  safety_class: high

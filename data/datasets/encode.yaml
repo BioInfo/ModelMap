@@ -1,0 +1,38 @@
+id: encode
+name: ENCODE
+aliases: [Encyclopedia of DNA Elements]
+object_type: dataset
+model_class: dataset_resource
+plain_language_summary: >
+  The Encyclopedia of DNA Elements: a large catalog of functional genomics assay
+  tracks (chromatin accessibility, histone marks, TF binding, expression) across
+  many human and mouse cell types. It is the reference label/track resource that
+  sequence-to-function models train and are evaluated against, not a model you run.
+best_for:
+  - training labels and ground-truth tracks for regulatory models
+  - cell-type-resolved functional genomics reference data
+not_for:
+  - being used as an inference model
+organisms: [human, mouse]
+modality: [assay_track]
+assay_type: functional_genomics_tracks
+task_labels: [chromatin_accessibility, histone_marks, tf_binding, expression]
+split_strategy: not_applicable
+homology_aware_split: not_applicable
+version: "ENCODE phases 3/4 (rolling)"
+license_access: open_research
+known_overlap_with_training_data: high
+leakage_risk: high
+benchmark_usage: [enformer, borzoi, chrombpnet, sei]
+sources:
+  - url: https://www.nature.com/articles/s41586-020-2493-4
+    source_type: paper
+    date_accessed: "2026-06-09"
+    notes: ENCODE expanded encyclopedia (Nature 2020); also Nature 2012 (s41586 / nature11247).
+  - url: https://www.encodeproject.org/
+    source_type: docs
+    notes: Live data portal.
+review_status: draft
+field_confidence:
+  model_class: high
+  leakage_risk: medium

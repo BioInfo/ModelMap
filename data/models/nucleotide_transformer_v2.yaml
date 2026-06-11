@@ -1,0 +1,63 @@
+id: nucleotide_transformer_v2
+name: Nucleotide Transformer v2
+aliases: [NT-v2, nucleotide-transformer-v2, NTv2]
+object_type: model
+model_class: dna_language_model
+secondary_classes: []
+plain_language_summary: >
+  InstaDeep's multispecies DNA language model family (50M-500M params in v2),
+  pretrained across many genomes with 6-mer tokenization. Produces embeddings you
+  probe or fine-tune; widely used as a representation backbone and benchmark
+  baseline.
+best_for:
+  - multispecies sequence embeddings and probing
+  - fine-tuning backbone for regulatory/chromatin downstream tasks
+  - a standard DNA-LM baseline for benchmarking
+not_for:
+  - out-of-the-box expression/assay prediction (needs a head)
+  - cohort-level GWAS association
+  - clinical variant interpretation
+common_confusions:
+  - confused with the v1 release (v2 is smaller/more efficient, retrained)
+  - expected to predict function directly rather than embed
+wrong_tool_warning: >
+  NT-v2 outputs representations/likelihoods. It is not a sequence-to-function
+  predictor and not a population association tool.
+input_types: [dna_sequence, fasta_sequence]
+output_types: [embedding, likelihood]
+organism_coverage: [human, multispecies]
+modality: [dna_sequence]
+max_context_bp: 12288
+architecture: encoder transformer, 6-mer tokenization (v2 family, 50M-500M params)
+parameter_count: null
+tokenization: 6-mer (non-overlapping)
+license:
+  weights: CC-BY-NC-SA-4.0   # HF model card frontmatter, read this session: non-commercial
+  code: CC-BY-NC-SA-4.0
+commercial_use_status: restricted   # CC-BY-NC: non-commercial use only; commercial use not permitted without a separate grant
+clinical_use_status: not_for_clinical_use
+weights_available: "yes"
+code_available: "yes"
+paper_url: https://www.nature.com/articles/s41592-024-02523-z
+repo_url: https://github.com/instadeepai/nucleotide-transformer
+hf_url: https://huggingface.co/InstaDeepAI/nucleotide-transformer-v2-500m-multi-species
+evidence_summary:
+  - Dalla-Torre et al., Nature Methods 2024; multispecies DNA LM with v2 efficiency-focused models.
+limitations:
+  - 6-mer tokenization caps effective base-pair context vs single-nucleotide models.
+  - A backbone; concrete tasks need fine-tuning.
+safety_notes: [research-use model metadata only]
+sources:
+  - url: https://www.nature.com/articles/s41592-024-02523-z
+    source_type: paper
+    date_accessed: "2026-06-09"
+  - url: https://huggingface.co/InstaDeepAI/nucleotide-transformer-v2-500m-multi-species
+    source_type: license
+    date_accessed: "2026-06-09"
+    notes: HF model card YAML license = cc-by-nc-sa-4.0 (read this session).
+review_status: reviewed
+field_confidence:
+  model_class: high
+  license: high
+  commercial_use_status: high
+  clinical_use_status: high

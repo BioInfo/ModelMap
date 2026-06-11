@@ -1,0 +1,62 @@
+id: generator
+name: GENERator
+aliases: [generator-eukaryote]
+object_type: model
+model_class: generative_sequence_model
+secondary_classes: [dna_language_model]
+plain_language_summary: >
+  A decoder-style generative genomic foundation model for eukaryotic DNA, trained
+  to generate sequence under context and reach long windows. Unlike encoder DNA-LMs
+  it produces sequence, so it sits in the generative class with the attendant
+  safety surface.
+best_for:
+  - in-silico eukaryotic sequence generation/continuation
+  - generative pretraining backbone for sequence tasks
+  - long-context sequence modeling
+not_for:
+  - population association testing
+  - clinical diagnosis
+  - pathogen or hazardous-sequence design (out of scope, research-use only)
+common_confusions:
+  - treated as a plain embedding model (it is generative)
+  - assumed to predict assays directly
+wrong_tool_warning: >
+  GENERator generates sequence. It is not an assay predictor and not a population
+  tool; generation is research-use only with the safety constraints of its class.
+input_types: [dna_sequence, text_prompt]
+output_types: [generated_sequence, embedding]
+organism_coverage: [eukaryote, human]
+modality: [dna_sequence]
+max_context_bp: 98304
+architecture: decoder transformer (generative genomic foundation model)
+parameter_count: null
+license:
+  code: MIT
+commercial_use_status: allowed
+clinical_use_status: not_for_clinical_use
+weights_available: "yes"
+code_available: "yes"
+paper_url: https://arxiv.org/abs/2502.07272
+repo_url: https://github.com/GenerTeam/GENERator
+hf_url: https://huggingface.co/GenerTeam/GENERator-eukaryote-1.2b-base
+evidence_summary:
+  - Wu et al. 2025; generative eukaryotic genomic foundation model with long context.
+limitations:
+  - Generative outputs require validation; no calibrated assay or clinical meaning.
+safety_notes: [generative class carries the atlas's main safety surface; research-use only]
+sources:
+  - url: https://arxiv.org/abs/2502.07272
+    source_type: paper
+    date_accessed: "2026-06-09"
+  - url: https://huggingface.co/GenerTeam/GENERator-eukaryote-1.2b-base
+    source_type: docs
+  - url: https://github.com/GenerTeam/GENERator
+    source_type: license
+    date_accessed: "2026-06-09"
+    notes: MIT via GitHub SPDX, confirmed this session.
+review_status: reviewed
+field_confidence:
+  model_class: high
+  license: high
+  commercial_use_status: high
+  clinical_use_status: high

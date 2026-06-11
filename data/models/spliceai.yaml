@@ -1,0 +1,96 @@
+id: spliceai
+name: SpliceAI
+aliases: []
+object_type: model
+model_class: variant_effect_predictor
+secondary_classes:
+- sequence_to_function_predictor
+plain_language_summary: SpliceAI is a deep learning tool that takes a DNA sequence and predicts
+  where splice sites occur, and also scores how much a genetic variant is likely to disrupt
+  splicing. It is widely used to flag candidate splice-altering variants from sequencing studies.
+expert_summary: SpliceAI is a 32-layer dilated convolutional neural network (originally described
+  as a deep residual network with 1D convolutions) trained on pre-mRNA transcript annotations
+  from GENCODE/RefSeq to predict splice site positions (acceptor, donor, neither) from a 10,000
+  bp input sequence window. It outputs per-base probabilities and delta scores indicating
+  the gain/loss of splice sites for a given variant, enabling annotation of substitution and
+  short insertion/deletion variants for their predicted splice-altering effects.
+best_for:
+- Annotating genetic variants (SNVs and short indels) with predicted splice-altering effects
+- Predicting splice site locations from raw DNA sequence
+- Prioritizing candidate variants for splice disruption in rare disease studies
+not_for:
+- Population-level genotype/phenotype association testing
+- Clinical variant interpretation or diagnostic reporting
+- Protein-level functional effect prediction
+- Predicting expression levels or chromatin accessibility
+common_confusions:
+- Confused with a general variant pathogenicity predictor (e.g., CADD) — SpliceAI is splice-specific
+- Confused with a population genetics/GWAS tool — it scores sequence context, not cohorts
+- Confused with clinical splice interpreters — it is a research predictor, not a validated
+  clinical classifier
+wrong_tool_warning: SpliceAI predicts splice site usage from sequence; it does not perform
+  variant pathogenicity classification, does not test for population associations, and is
+  not a validated clinical decision support tool. Use dedicated clinical/ACMG interpreters
+  for diagnostic workflows.
+input_types:
+- DNA sequence (FASTA) with optional VCF variants
+output_types:
+- Per-base splice site probabilities (acceptor/donor/neither)
+- Per-variant delta scores for splice site gain/loss
+organism_coverage:
+- human
+modality:
+- dna_sequence
+max_context_bp: 10000
+architecture: Deep dilated 1D convolutional neural network (residual blocks) predicting per-position
+  splice site type
+tokenization: Raw one-hot DNA sequence (A/C/G/T + masking)
+parameter_count: null
+pretraining_corpus: Splice site annotations from GENCODE and RefSeq transcript reference databases
+  (human pre-mRNA)
+license:
+  code: PolyForm-Strict-1.0.0   # LICENSE text read this session: noncommercial purposes only
+  weights: PolyForm-Strict-1.0.0
+commercial_use_status: restricted   # PolyForm Strict: noncommercial use only; commercial use not permitted
+clinical_use_status: not_for_clinical_use
+weights_available: 'yes'
+code_available: 'yes'
+paper_url: https://doi.org/10.1016/j.cell.2018.12.015
+repo_url: https://github.com/Illumina/SpliceAI
+hf_url: null
+evidence_summary:
+- SpliceAI was published in Cell (Jaganathan et al., 2019) and is distributed as an open-source
+  Python package by Illumina on GitHub. The repository provides pre-trained model weights
+  and inference scripts for annotating variants with predicted splice effects.
+limitations:
+- Trained primarily on human reference transcript annotations; performance on non-human or
+  non-canonical splicing may be limited
+- Outputs are sequence-based predictions and do not account for tissue-specific splicing regulation
+- Originally a research tool; not validated as a clinical diagnostic classifier
+- Cannot capture long-range RNA structure or trans-acting splicing factors
+- Pre-computed annotations cover only SNVs and small (1–4 bp) indels at the time of original
+  release
+safety_notes:
+- License was updated to PolyForm Strict, which restricts commercial use; check current LICENSE
+  terms before any commercial deployment
+- GitHub repository has been archived and is read-only; users should consider community forks
+  for active maintenance
+- Predictions should not be used as sole evidence for clinical variant interpretation without
+  orthogonal validation
+sources:
+- url: https://www.cell.com/cell/fulltext/S0092-8674(18)31629-5
+  source_type: paper
+  date_accessed: '2026-06-09'
+- url: https://github.com/Illumina/SpliceAI
+  source_type: repo
+  date_accessed: '2026-06-09'
+- url: https://github.com/Illumina/SpliceAI/blob/master/LICENSE
+  source_type: license
+  date_accessed: '2026-06-09'
+  notes: LICENSE text read this session = PolyForm Strict License 1.0.0 (noncommercial purposes only). Repo is archived/read-only.
+review_status: reviewed
+field_confidence:
+  model_class: high
+  license: high
+  commercial_use_status: high
+  clinical_use_status: high

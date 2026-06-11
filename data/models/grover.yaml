@@ -1,0 +1,88 @@
+id: grover
+name: GROVER
+aliases:
+- Genome Rules Obtained Via Extracted Representations
+object_type: model
+model_class: dna_language_model
+secondary_classes: []
+plain_language_summary: GROVER is a foundation language model pretrained on the human genome
+  using a custom byte-pair encoding vocabulary built for next-k-mer prediction. It learns
+  sequence context from raw DNA and is fine-tuned for downstream tasks such as genome element
+  identification and protein-DNA binding prediction, where it reportedly outperforms other
+  models.
+expert_summary: GROVER is a transformer-based DNA foundation model trained on the human genome
+  with a BPE tokenization scheme whose vocabulary was selected via a custom next-k-mer prediction
+  task. The authors show that learned token embeddings encode frequency, sequence content,
+  and length information, that average embeddings of genomic regions correlate with functional
+  annotations, and that fine-tuned GROVER exceeds other models on genome element identification
+  and protein-DNA binding tasks.
+best_for:
+- pretraining-style DNA representation learning on the human genome
+- fine-tuning for genome element identification
+- fine-tuning for protein-DNA binding prediction
+- fill-mask / masked language modeling over human DNA
+not_for:
+- variant effect prediction or clinical interpretation
+- non-human genomes without retraining (vocabulary tuned to human genome)
+- short sequences (<50 nt) without padding due to BPE re-tokenization edge effects
+common_confusions:
+- Confusing GROVER (DNA language model) with protein language models — it reads nucleotides,
+  not amino acids.
+- Mistaking GROVER for a variant-effect predictor or a sequence-to-function model out of the
+  box — it is a foundation model that needs fine-tuning for specific functional readouts.
+wrong_tool_warning: Do not run GROVER on your sequence expecting a calibrated functional assay
+  readout or variant pathogenicity score. It is a pretrained DNA language model that produces
+  embeddings/likelihoods and only yields task-specific predictions after fine-tuning.
+input_types:
+- DNA sequence (human genome; recommend padding ~100 nt on each side)
+output_types:
+- token embeddings
+- masked-token likelihoods (fill-mask)
+- task-specific predictions after fine-tuning
+organism_coverage:
+- human (Homo sapiens)
+modality:
+- dna_sequence
+max_context_bp: null
+architecture: transformer (BERT-style masked language model)
+tokenization: byte-pair encoding (BPE) on the human genome, with vocabulary selected via a
+  custom next-k-mer prediction task
+parameter_count: null
+pretraining_corpus: human genome (tokenized chromosomes provided)
+commercial_use_status: unclear
+clinical_use_status: not_for_clinical_use
+weights_available: 'yes'
+code_available: unknown
+paper_url: https://www.nature.com/articles/s42256-024-00872-0
+repo_url: null
+hf_url: https://huggingface.co/PoetschLab/GROVER
+evidence_summary:
+- Sources describe GROVER as a DNA foundation language model introduced in Nature Machine
+  Intelligence (Sanabria et al., 2024), pretrained on the human genome with a custom BPE vocabulary
+  selected by next-k-mer prediction, and made available on Hugging Face as PoetschLab/GROVER
+  for use with the transformers library (AutoTokenizer, AutoModelForMaskedLM).
+limitations:
+- Vocabulary and pretraining are specific to the human genome; transfer to other species is
+  not established.
+- BPE re-tokenization is unstable for sequences shorter than ~50 nucleotides; authors recommend
+  adding ~100 nt flanks.
+- Out-of-the-box outputs are embeddings or masked-token scores, not calibrated functional
+  readouts.
+- Context window length is not stated in the provided sources.
+safety_notes:
+- Not validated or intended for clinical use.
+- License terms are not stated in the provided sources; commercial use is unclear.
+sources:
+- url: https://www.nature.com/articles/s42256-024-00872-0
+  source_type: paper
+  date_accessed: '2026-06-09'
+- url: https://huggingface.co/PoetschLab/GROVER
+  source_type: model_hub
+  date_accessed: '2026-06-09'
+  notes: 'Checked this session — HF README has NO license in its YAML frontmatter and the HF API returns no cardData.license; no GitHub repo declared. License genuinely undeclared.'
+review_status: needs_verification
+field_confidence:
+  model_class: high
+  license: low
+  commercial_use_status: low
+  clinical_use_status: high
