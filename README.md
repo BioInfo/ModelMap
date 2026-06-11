@@ -1,6 +1,19 @@
-# ModelMap
+<div align="center">
 
-**The decision layer for genomic AI models. Key out your task to the right method class before you rank a single model.**
+<img src="assets/modelmap-logo.png" alt="ModelMap" width="660">
+
+### The decision layer for genomic AI models
+
+**Key out your task to the right method class before you rank a single model.**
+
+[![Live demo](https://img.shields.io/badge/demo-modelmap.vercel.app-2563eb?style=flat-square)](https://modelmap.vercel.app)
+[![Code: PolyForm Noncommercial](https://img.shields.io/badge/code-PolyForm%20Noncommercial-0d9488?style=flat-square)](LICENSE)
+[![Atlas: proprietary compilation](https://img.shields.io/badge/atlas-proprietary%20compilation-db2777?style=flat-square)](DATA-LICENSE.md)
+![Research-use only](https://img.shields.io/badge/research--use-only-ea580c?style=flat-square)
+
+</div>
+
+---
 
 Most genomic-AI tooling starts with a leaderboard. A wet-lab researcher rarely needs one. They need to know which *class* of computational problem they have, which *class* of tool solves it, and which tools to avoid because they answer a different question entirely. ModelMap is that translation layer.
 
@@ -13,6 +26,11 @@ $ triage.py wrongtool --want gwas_association --tools "DNABERT-2,REGENIE"
   what this task needs → statistical genetics engine (tests variant–trait association)
   good fit: REGENIE
 ```
+
+<div align="center">
+<img src="assets/modelmap-screenshot.png" alt="ModelMap keying out a GWAS task: routes to a statistical-genetics engine and flags DNABERT-2 as the wrong class" width="900">
+<br><sub>Keying out a GWAS: ModelMap routes to a statistical-genetics engine and flags DNABERT-2 as the wrong class for the task.</sub>
+</div>
 
 ## What it answers
 

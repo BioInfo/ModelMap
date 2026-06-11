@@ -79,7 +79,112 @@ export default function Page() {
       {mode === "wizard" && <Wizard />}
       {mode === "ask" && <Ask orKey={orKey} refreshKey={() => setOrKey(getKey())} />}
       {mode === "atlas" && <Atlas />}
+
+      <Footer />
     </div>
+  );
+}
+
+/* ---------- footer + report-an-error ---------- */
+function Footer() {
+  const [open, setOpen] = useState(false);
+  const [msg, setMsg] = useState("");
+  const [where, setWhere] = useState("");
+  const [email, setEmail] = useState("");
+  const [hp, setHp] = useState(""); // honeypot — hidden from real users
+  const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [err, setErr] = useState("");
+
+  async function send() {
+    if (msg.trim().length < 8) {
+      setErr("Please describe the error (a few words).");
+      setState("error");
+      return;
+    }
+    setState("sending");
+    setErr("");
+    try {
+      const r = await fetch("/api/report", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: msg, context: where, email, website: hp }),
+      });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(d.error || `error ${r.status}`);
+      setState("sent");
+      setMsg("");
+      setWhere("");
+      setEmail("");
+    } catch (e) {
+      setErr(e instanceof Error ? e.message : "could not send");
+      setState("error");
+    }
+  }
+
+  return (
+    <footer className="foot">
+      <div className="foot-row">
+        <span className="foot-ru">research-use only · not clinical, regulatory, or biosecurity guidance</span>
+        <nav className="foot-links">
+          <a href="https://github.com/BioInfo/ModelMap" target="_blank" rel="noopener noreferrer">source</a>
+          <a href="https://github.com/BioInfo/ModelMap/blob/main/DATA-LICENSE.md" target="_blank" rel="noopener noreferrer">data license</a>
+          <button
+            className="foot-report"
+            onClick={() => {
+              setOpen((o) => !o);
+              setState("idle");
+            }}
+          >
+            report an error
+          </button>
+        </nav>
+      </div>
+
+      {open && (
+        <div className="report">
+          {state === "sent" ? (
+            <p className="report-ok">● Sent. Thank you — corrections are the most useful thing you can send.</p>
+          ) : (
+            <>
+              <p className="report-lead">
+                Found a wrong class, license, or fact? Tell us. A link to a primary source helps most.
+              </p>
+              <textarea
+                className="report-msg"
+                value={msg}
+                placeholder="What's wrong? e.g. &ldquo;SpliceAI renders as X but its license is Y — see &lt;url&gt;&rdquo;"
+                onChange={(e) => setMsg(e.target.value)}
+              />
+              <div className="report-row">
+                <input
+                  value={where}
+                  placeholder="which card or page (optional)"
+                  onChange={(e) => setWhere(e.target.value)}
+                />
+                <input
+                  value={email}
+                  placeholder="your email (optional, for follow-up)"
+                  onChange={(e) => setEmail(e.target.value)}
+                />
+                {/* honeypot: off-screen, real users never see or fill it */}
+                <input
+                  className="hp"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  value={hp}
+                  onChange={(e) => setHp(e.target.value)}
+                />
+                <button className="btn sm" disabled={state === "sending"} onClick={send}>
+                  {state === "sending" ? "Sending…" : "Send report"}
+                </button>
+              </div>
+              {state === "error" && <p className="report-err">{err}</p>}
+            </>
+          )}
+        </div>
+      )}
+    </footer>
   );
 }
 

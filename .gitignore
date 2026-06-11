@@ -60,10 +60,12 @@ secrets/
 *.crt
 local.env
 
-# transient browser-verify / deploy screenshots
-deployed.png
-modelmap-render-check.png
-byok-ask-tab.png
+# transient browser-verify / deploy screenshots (root-anchored — keeps assets/*.png tracked)
+/deployed.png
+/modelmap-render-check.png
+/byok-ask-tab.png
+/modelmap-hero.png
+/modelmap-screenshot.png
 
 # transient browser-verify artifacts
 .playwright-mcp/
