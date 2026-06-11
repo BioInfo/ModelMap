@@ -34,8 +34,31 @@ type Mode = "wizard" | "ask" | "atlas";
 // (tabs, plates, spines, links) keys off the method class.
 const cvar = (color: string) => ({ ["--c"]: color }) as React.CSSProperties;
 
+// the canonical ModelMap mark: a dichotomous key drawn as a colored class spine —
+// an entry node, a trunk, and one branch per method-class hue ending in the same
+// rounded square the UI uses for a class everywhere else. Same palette as the wordmark.
+const KEY_HUES = ["#1d4ed8", "#0d9488", "#ea580c", "#7c3aed", "#db2777"];
+function KeyMark() {
+  const ys = [11.5, 18.25, 25, 31.75, 38.5];
+  return (
+    <svg className="keymark" viewBox="0 0 40 48" role="img" aria-label="ModelMap">
+      {/* the spine + entry node — start here, key downward */}
+      <circle cx="12.6" cy="6.4" r="3.5" fill="#16181d" />
+      <rect x="11" y="6.4" width="3.2" height="35.4" rx="1.6" fill="#16181d" />
+      {ys.map((y, i) => (
+        <g key={i} className="node">
+          <rect x="12.6" y={y - 1.2} width="13.5" height="2.4" rx="1.2" fill={KEY_HUES[i]} />
+          <rect x="25.5" y={y - 4} width="8" height="8" rx="2" fill={KEY_HUES[i]} />
+        </g>
+      ))}
+    </svg>
+  );
+}
+
 export default function Page() {
   const [mode, setMode] = useState<Mode>("wizard");
+  // bumping this remounts the wizard so the brand-mark click is a real "start over".
+  const [homeNonce, setHomeNonce] = useState(0);
   // OpenRouter key state lives at the top so the PKCE return leg is handled even when
   // the user lands back on the default (wizard) tab.
   const [orKey, setOrKey] = useState<string | null>(null);
@@ -47,38 +70,49 @@ export default function Page() {
     })();
   }, []);
 
+  const goHome = () => {
+    setMode("wizard");
+    setHomeNonce((n) => n + 1);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   return (
     <div className="shell">
-      <header className="top">
-        <div className="brand">
-          <span className="logo">
-            Model<span className="map">Map</span>
-          </span>
-          <span className="sub">a method-class key for genomic AI models</span>
-        </div>
-        <div className="masthead-right">
-          <span className="ru">research-use only · not clinical</span>
-          <span className="ver">
-            v{VERSION} · {COUNTS.models} models · {COUNTS.benchmarks} benchmarks · {COUNTS.datasets} datasets
-          </span>
-        </div>
-      </header>
+      <div className="content">
+        <header className="top">
+          <button className="brand" onClick={goHome} aria-label="ModelMap — back to start">
+            <KeyMark />
+            <span className="wordwrap">
+              <span className="logo">
+                Model<span className="map">Map</span>
+              </span>
+              <span className="sub">a method-class key for genomic AI models</span>
+            </span>
+          </button>
+          <div className="masthead-right">
+            <span className="ru">research-use only · not clinical</span>
+            <span className="ver">
+              v{VERSION} · {COUNTS.models} models · {COUNTS.benchmarks} benchmarks · {COUNTS.datasets} datasets
+            </span>
+          </div>
+        </header>
 
-      <nav className="modes">
-        <button className={mode === "wizard" ? "on" : ""} onClick={() => setMode("wizard")}>
-          Key out my task
-        </button>
-        <button className={mode === "ask" ? "on" : ""} onClick={() => setMode("ask")}>
-          Ask in plain English
-        </button>
-        <button className={mode === "atlas" ? "on" : ""} onClick={() => setMode("atlas")}>
-          Browse the class map
-        </button>
-      </nav>
+        <nav className="modes">
+          <button className={mode === "wizard" ? "on" : ""} onClick={() => setMode("wizard")}>
+            Key out my task
+          </button>
+          <button className={mode === "ask" ? "on" : ""} onClick={() => setMode("ask")}>
+            Ask in plain English
+          </button>
+          <button className={mode === "atlas" ? "on" : ""} onClick={() => setMode("atlas")}>
+            Browse the class map
+          </button>
+        </nav>
 
-      {mode === "wizard" && <Wizard />}
-      {mode === "ask" && <Ask orKey={orKey} refreshKey={() => setOrKey(getKey())} />}
-      {mode === "atlas" && <Atlas />}
+        {mode === "wizard" && <Wizard key={homeNonce} />}
+        {mode === "ask" && <Ask orKey={orKey} refreshKey={() => setOrKey(getKey())} />}
+        {mode === "atlas" && <Atlas />}
+      </div>
 
       <Footer />
     </div>
