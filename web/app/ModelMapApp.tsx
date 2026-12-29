@@ -459,7 +459,11 @@ function ResultView({
       </div>
       {result.rationale && <p className="rationale">{result.rationale}</p>}
 
-      {wrong && (wrong.mismatches.length > 0 || wrong.good_fit.length > 0 || wrong.possibly_relevant.length > 0) && (
+      {wrong &&
+        (wrong.mismatches.length > 0 ||
+          wrong.good_fit.length > 0 ||
+          wrong.possibly_relevant.length > 0 ||
+          wrong.unknown_tools.length > 0) && (
         <>
           <div className="sec-label">Wrong-tool check</div>
           {wrong.mismatches.map((m) => (

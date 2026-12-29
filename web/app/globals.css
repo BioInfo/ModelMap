@@ -93,6 +93,12 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .lane .lname { font-family: var(--display); font-weight: 650; font-size: 15.5px; }
 .lane .ldoes { color: var(--ink2); font-size: 13.5px; margin-top: 3px; max-width: 70ch; line-height: 1.5; }
 .lane .lid { font-family: var(--mono); font-size: 11px; color: var(--faint); }
+/* on a phone the id drops under the text: beside it, long class ids push the page sideways */
+@media (max-width: 680px) {
+  .lane { row-gap: 4px; }
+  .lane .swatch { grid-row: 1 / span 2; }
+  .lane .lid { grid-column: 2; overflow-wrap: anywhere; }
+}
 .lane.rec { background: color-mix(in srgb, var(--c) 14%, var(--card)); }
 .lane.rec .lname::after {
   content: "recommended"; font-family: var(--mono); font-size: 9.5px; font-weight: 600;
