@@ -186,6 +186,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .mtop { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .mrow .mname { font-family: var(--display); font-weight: 650; font-size: 16px; }
 .mrow .mcls { font-family: var(--mono); font-size: 11.5px; color: var(--faint); margin-left: auto; align-self: flex-start; }
+@media (max-width: 680px) {
+  .mrow { flex-wrap: wrap; }
+  .mrow .mcell { flex: 1 1 0; }
+  .mrow .mcls { flex-basis: 100%; margin-left: 0; overflow-wrap: anywhere; }
+}
 /* the auditable ranking-basis line under each candidate name */
 .mbasis { display: flex; flex-wrap: wrap; gap: 5px 10px; font-family: var(--mono); font-size: 11.5px; color: var(--ink2); }
 .mbasis span { position: relative; }
@@ -222,7 +227,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .mm-side .cn .d { width: 13px; height: 13px; background: var(--c); }
 .mm-side .does { color: var(--ink2); font-size: 13px; margin-top: 9px; font-family: var(--mono); line-height: 1.5; }
 .mm-arrow { display: grid; place-items: center; color: var(--ink); font-size: 22px; background: var(--paper2); }
-@media (max-width: 680px) { .mm-arrow { padding: 8px; transform: rotate(90deg); } }
+/* turn the glyph, not the box: rotating the full-width band covers the text around it */
+@media (max-width: 680px) { .mm-arrow { padding: 8px; writing-mode: vertical-rl; text-orientation: sideways; } }
 
 .fit-good { padding: 12px 15px; background: var(--card); border: 1px solid var(--rule); border-left: 8px solid var(--c); margin-bottom: 7px; }
 .fit-good b { font-family: var(--display); font-weight: 650; font-size: 15.5px; }
