@@ -37,7 +37,7 @@ clinical_use_status: not_for_clinical_use
 weights_available: "yes"
 code_available: "yes"
 paper_url: https://www.biorxiv.org/content/10.1101/2025.01.30.635558
-repo_url: https://github.com/jgi-genomes/GenomeOcean
+repo_url: https://github.com/jgi-genomeocean/genomeocean
 hf_url: https://huggingface.co/pGenomeOcean/GenomeOcean-4B
 evidence_summary:
   - Zhou et al. 2025 (bioRxiv); efficient generative genome model trained on metagenomic data.

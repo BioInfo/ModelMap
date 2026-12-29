@@ -36,7 +36,7 @@ clinical_use_status: not_for_clinical_use
 weights_available: "no"
 code_available: "yes"
 paper_url: https://www.nature.com/articles/ng.3190
-repo_url: https://alkesgroup.broadinstitute.org/BOLT-LMM/
+repo_url: https://alkesgroup.broadinstitute.org/BOLT-LMM/BOLT-LMM_manual.html
 hf_url: null
 evidence_summary:
   - Loh et al., Nature Genetics 2015; scalable mixed-model association for large cohorts.

@@ -585,7 +585,7 @@
       "weights_available": "no",
       "code_available": "yes",
       "paper_url": "https://www.nature.com/articles/ng.3190",
-      "repo_url": "https://alkesgroup.broadinstitute.org/BOLT-LMM/",
+      "repo_url": "https://alkesgroup.broadinstitute.org/BOLT-LMM/BOLT-LMM_manual.html",
       "hf_url": null,
       "evidence_summary": [
         "Loh et al., Nature Genetics 2015; scalable mixed-model association for large cohorts."
@@ -1811,7 +1811,7 @@
       "weights_available": "yes",
       "code_available": "yes",
       "paper_url": "https://www.biorxiv.org/content/10.1101/2025.01.30.635558",
-      "repo_url": "https://github.com/jgi-genomes/GenomeOcean",
+      "repo_url": "https://github.com/jgi-genomeocean/genomeocean",
       "hf_url": "https://huggingface.co/pGenomeOcean/GenomeOcean-4B",
       "evidence_summary": [
         "Zhou et al. 2025 (bioRxiv); efficient generative genome model trained on metagenomic data."
