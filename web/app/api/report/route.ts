@@ -21,7 +21,9 @@ export async function POST(req: NextRequest) {
 
   let body: Record<string, unknown>;
   try {
-    body = await req.json();
+    const parsed: unknown = await req.json();
+    if (!parsed || typeof parsed !== "object") throw new Error("not an object");
+    body = parsed as Record<string, unknown>;
   } catch {
     return NextResponse.json({ error: "expected JSON body" }, { status: 400 });
   }
@@ -61,8 +63,9 @@ export async function POST(req: NextRequest) {
       signal: AbortSignal.timeout(15000),
     });
     if (!r.ok) {
-      const detail = (await r.text()).slice(0, 200);
-      return NextResponse.json({ error: `send failed (${r.status})`, detail }, { status: 502 });
+      // Resend's error text can name the recipient address, so log it and keep it off the wire.
+      console.error(`report: resend HTTP ${r.status}: ${(await r.text()).slice(0, 200)}`);
+      return NextResponse.json({ error: `send failed (${r.status})` }, { status: 502 });
     }
   } catch (e) {
     return NextResponse.json(

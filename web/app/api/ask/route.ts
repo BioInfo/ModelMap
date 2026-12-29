@@ -158,13 +158,13 @@ function relevantCards(cands: Candidate[]) {
 }
 
 export async function POST(req: NextRequest) {
-  let query = "";
+  let query: unknown;
   try {
     ({ query } = await req.json());
   } catch {
     return NextResponse.json({ error: "expected JSON body { query }" }, { status: 400 });
   }
-  if (!query || !query.trim())
+  if (typeof query !== "string" || !query.trim())
     return NextResponse.json({ error: "empty query" }, { status: 400 });
 
   if (!GATEWAY)
