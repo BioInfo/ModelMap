@@ -106,7 +106,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   padding: 2px 7px; margin-left: 10px; vertical-align: middle;
 }
 .lane.sec { background: color-mix(in srgb, var(--c) 7%, var(--card)); }
-.lane.avoid { opacity: 0.5; }
+.lane.avoid { opacity: 0.92; }
 .lane.avoid .lname { text-decoration: line-through; text-decoration-color: var(--bad); text-decoration-thickness: 2px; }
 
 /* ---- generic panel + step ---- */
@@ -314,3 +314,16 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .hp { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; opacity: 0; }
 .report-ok { margin: 0; font-family: var(--mono); font-size: 13px; color: #0d7a6e; }
 .report-err { margin: 10px 0 0; font-family: var(--mono); font-size: 12px; color: var(--bad); }
+
+/* No title or paragraph ends with one word alone on its last line. */
+h1, h2, h3, h4, button, .step-q, .cls, .lname, .cn, .mname { text-wrap: balance; }
+p, li, .ldoes, .does, .caveat { text-wrap: pretty; }
+
+/* Small grey ids stay readable on tinted and faded rows. */
+.lane.rec .lid, .lane.avoid .lid { color: var(--ink2); }
+@media (max-width: 680px) {
+  .modes button { padding: 12px 8px 10px; font-size: 14.5px; white-space: nowrap; }
+  .verdict-head .cls { font-size: 26px; }
+  .mm-side .cn { font-size: 16px; }
+  .lane.rec .lname::after { display: table; margin: 5px 0 0; }
+}

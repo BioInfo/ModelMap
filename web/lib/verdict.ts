@@ -52,7 +52,7 @@ export function summarize(s: ShareState): VerdictSummary {
       title: `${mismatch.tool} is the wrong tool for this task | ModelMap`,
       description: `${mismatch.tool} is a ${classLabel(mismatch.tool_class)}. This task needs a ${
         need ? classLabel(need) : "different method class"
-      }. Key out your own genomics task on ModelMap.`,
+      }. Check your own task on ModelMap.`,
     };
   }
 
@@ -62,7 +62,7 @@ export function summarize(s: ShareState): VerdictSummary {
       recClass: t.recommended_class,
       taskLine: tl,
       title: `${t.recommended_class_label} for this task | ModelMap`,
-      description: `For ${tl}, the fitting method class is ${t.recommended_class_label}: ${classDoes(
+      description: `For ${tl}, the class to use is ${t.recommended_class_label}: ${classDoes(
         t.recommended_class
       )} Research-use only.`,
     };
@@ -71,8 +71,8 @@ export function summarize(s: ShareState): VerdictSummary {
   return {
     kind: "none",
     taskLine: tl,
-    title: "ModelMap — genomic AI model triage",
+    title: "ModelMap: find a genomic AI model",
     description:
-      "Key out your genomics task to the right computational method class before ranking models. Wrong-tool detection + an evidence atlas. Research-use only.",
+      "Say what data you have and what you want to get from it. ModelMap tells you which class of genomic model fits, warns you about the wrong tool, and lists models to try. Research-use only.",
   };
 }

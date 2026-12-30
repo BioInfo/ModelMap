@@ -195,7 +195,7 @@ export async function GET(req: Request) {
                 </div>
               </div>
               <div style={{ display: "flex", flexDirection: "row", alignItems: "stretch", gap: 14 }}>
-                <ClassPanel role="what you reached for" cid={v.fromClass || null} />
+                <ClassPanel role="your tool" cid={v.fromClass || null} />
                 <div
                   style={{
                     display: "flex",
@@ -270,7 +270,7 @@ export async function GET(req: Request) {
           }}
         >
           <div style={{ display: "flex", fontFamily: PM, fontSize: 17, color: INK2 }}>
-            {v.kind === "none" ? "wrong-tool detection + an evidence atlas" : clamp(v.taskLine, 60)}
+            {v.kind === "none" ? "which class, which models, and the wrong tools" : clamp(v.taskLine, 60)}
           </div>
           <div style={{ display: "flex", fontFamily: PM, fontSize: 17, fontWeight: 500, color: INK }}>
             modelmap.vercel.app

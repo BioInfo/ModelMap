@@ -99,13 +99,13 @@ export default function ModelMapApp() {
     <div className="shell">
       <div className="content">
         <header className="top">
-          <button className="brand" onClick={goHome} aria-label="ModelMap — back to start">
+          <button className="brand" onClick={goHome} aria-label="ModelMap, back to start">
             <KeyMark />
             <span className="wordwrap">
               <span className="logo">
                 Model<span className="map">Map</span>
               </span>
-              <span className="sub">a method-class key for genomic AI models</span>
+              <span className="sub">find the right kind of genomic AI model</span>
             </span>
           </button>
           <div className="masthead-right">
@@ -118,13 +118,13 @@ export default function ModelMapApp() {
 
         <nav className="modes">
           <button className={mode === "wizard" ? "on" : ""} onClick={() => setMode("wizard")}>
-            Key out my task
+            Find a model
           </button>
           <button className={mode === "ask" ? "on" : ""} onClick={() => setMode("ask")}>
-            Ask in plain English
+            Ask a question
           </button>
           <button className={mode === "atlas" ? "on" : ""} onClick={() => setMode("atlas")}>
-            Browse the class map
+            Browse models
           </button>
         </nav>
 
@@ -150,7 +150,7 @@ function Footer() {
 
   async function send() {
     if (msg.trim().length < 8) {
-      setErr("Please describe the error (a few words).");
+      setErr("Tell us what's wrong in a few words.");
       setState("error");
       return;
     }
@@ -196,16 +196,16 @@ function Footer() {
       {open && (
         <div className="report">
           {state === "sent" ? (
-            <p className="report-ok">● Sent. Thank you — corrections are the most useful thing you can send.</p>
+            <p className="report-ok">● Sent. Thank you.</p>
           ) : (
             <>
               <p className="report-lead">
-                Found a wrong class, license, or fact? Tell us. A link to a primary source helps most.
+                Found a wrong class, license, or fact? Tell us, and link to a primary source if you have one.
               </p>
               <textarea
                 className="report-msg"
                 value={msg}
-                placeholder="What's wrong? e.g. &ldquo;SpliceAI renders as X but its license is Y — see &lt;url&gt;&rdquo;"
+                placeholder="What's wrong? e.g. &ldquo;SpliceAI renders as X but its license is Y, see &lt;url&gt;&rdquo;"
                 onChange={(e) => setMsg(e.target.value)}
               />
               <div className="report-row">
@@ -286,7 +286,7 @@ function MismatchCard({
       </div>
       <div className="mm-grid">
         <div className="mm-side wrong" style={cvar(classColor(toolClass))}>
-          <div className="role">what you reached for</div>
+          <div className="role">your tool</div>
           <div className="cn">
             <span className="d" />
             {classLabel(toolClass)}
@@ -412,7 +412,7 @@ function NarrowFurther({ questions, narrow }: { questions: string[]; narrow: Nar
                   className={`chip sm ${narrow.commercial ? "on" : ""}`}
                   onClick={() => narrow.setCommercial(!narrow.commercial)}
                 >
-                  must be commercially usable
+                  commercial use allowed
                 </button>
               </div>
             </div>
@@ -431,7 +431,7 @@ function NarrowFurther({ questions, narrow }: { questions: string[]; narrow: Nar
       )}
       {considerations.length > 0 && (
         <p className="considerations">
-          Worth thinking through, though ModelMap can&rsquo;t filter on it: {considerations.map(humanize).join(" · ")}.
+          ModelMap can&rsquo;t filter on these, but think about them too: {considerations.map(humanize).join(" · ")}.
         </p>
       )}
     </>
@@ -448,13 +448,13 @@ function ResultView({
   narrow?: NarrowHandlers;
 }) {
   if (!result || !result.recommended_class) {
-    return <p className="empty">Not enough signal to classify yet. Pick what you have and what you want.</p>;
+    return <p className="empty">Pick what you have and what you want to see a recommendation.</p>;
   }
   const need = result.recommended_class;
   return (
     <>
       <div className="verdict-head" style={cvar(classColor(need))}>
-        <div className="kicker">recommended method class</div>
+        <div className="kicker">use this class of model</div>
         <div className="cls">{result.recommended_class_label}</div>
       </div>
       {result.rationale && <p className="rationale">{result.rationale}</p>}
@@ -489,10 +489,10 @@ function ResultView({
       {result.candidate_models.length ? (
         result.candidate_models.map((m) => <CandidateRow key={m.id} m={m} />)
       ) : (
-        <p className="empty">No card in this class matches the organism / constraint filter yet.</p>
+        <p className="empty">No models in this class match your filters. Try clearing the organism or the commercial-use box.</p>
       )}
 
-      <div className="sec-label">Where it sits on the map</div>
+      <div className="sec-label">All the classes</div>
       <ClassRail result={result} />
 
       {result.missing_information.length > 0 &&
@@ -505,7 +505,7 @@ function ResultView({
           </>
         ))}
       <p className="caveat">
-        Deterministic class triage. Fields flagged &ldquo;unreviewed&rdquo; are not verified. Research-use only, not clinical guidance.
+        Fields flagged &ldquo;unreviewed&rdquo; are not verified. Research-use only, not clinical guidance.
       </p>
     </>
   );
@@ -536,7 +536,7 @@ function ShareBar({ state }: { state: ShareState }) {
   return (
     <div className="sharebar">
       <button className="btn share" onClick={share}>
-        {copied ? "● Link copied" : "↗ Share this verdict"}
+        {copied ? "● Link copied" : "↗ Copy link to this result"}
       </button>
       <code className="shareurl" title={url}>
         {url.replace(/^https?:\/\//, "")}
@@ -619,7 +619,7 @@ function Wizard({ seed }: { seed?: ShareState | null }) {
             <span className="step-n">1</span>
             <span className="step-q">What do you have?</span>
           </div>
-          <p className="step-sub">Pick the input you are actually starting from. You can choose more than one.</p>
+          <p className="step-sub">Pick everything you&rsquo;re starting from.</p>
           <div className="chips">
             {HAVE_VOCAB.map((t) => (
               <Chip key={t} token={t} arr={have} set={setHave} />
@@ -639,7 +639,7 @@ function Wizard({ seed }: { seed?: ShareState | null }) {
             <span className="step-n">2</span>
             <span className="step-q">What do you want to produce?</span>
           </div>
-          <p className="step-sub">The output you need. This is weighted most heavily when keying out the class.</p>
+          <p className="step-sub">Pick the output you need. It has the most weight in the result.</p>
           <div className="chips">
             {WANT_VOCAB.map((t) => (
               <Chip key={t} token={t} arr={want} set={setWant} />
@@ -669,7 +669,7 @@ function Wizard({ seed }: { seed?: ShareState | null }) {
             </label>
             <label>
               <input type="checkbox" checked={commercial} onChange={(e) => setCommercial(e.target.checked)} />
-              commercial-use constraint
+              needs commercial use
             </label>
             <label style={{ flex: 1, minWidth: 240 }}>
               check specific tools
@@ -770,7 +770,7 @@ function Ask({ orKey, refreshKey }: { orKey: string | null; refreshKey: () => vo
         if (!r.ok) {
           setErr(
             d.error?.includes("gateway key") || r.status === 503
-              ? "No shared key on the public app. Connect OpenRouter above to ask with your own model."
+              ? "Connect OpenRouter above first. Questions run on your own account."
               : d.error || `error ${r.status}`
           );
         } else {
@@ -787,10 +787,10 @@ function Ask({ orKey, refreshKey }: { orKey: string | null; refreshKey: () => vo
   return (
     <div className="panel">
       <div className="step-head">
-        <span className="step-q">Ask in plain English</span>
+        <span className="step-q">Ask a question</span>
       </div>
       <p className="step-sub" style={{ marginLeft: 0 }}>
-        Free text gets parsed into the same controlled vocabulary, then the deterministic engine decides the class. The model rephrases the verdict, it never picks the class.
+        A language model reads your question and words the answer. Fixed rules pick the class.
       </p>
 
       <div className="byok">
@@ -826,7 +826,7 @@ function Ask({ orKey, refreshKey }: { orKey: string | null; refreshKey: () => vo
         ) : (
           <>
             <span className="byok-cta">
-              Bring your own model. Connect OpenRouter and pick any model. Your key stays in your browser; ModelMap never sees it.
+              To ask, connect OpenRouter and pick any model. Your key stays in your browser, and ModelMap never sees it.
             </span>
             <button className="btn sm" onClick={() => startConnect()}>
               Connect OpenRouter
@@ -863,12 +863,12 @@ function Ask({ orKey, refreshKey }: { orKey: string | null; refreshKey: () => vo
       {loading && (
         <div className="answer thinking" style={{ marginTop: 22 }}>
           <span className="pulse" />
-          keying out the task…
+          Working on it…
         </div>
       )}
       {err && (
         <div className="answer" style={{ marginTop: 22, borderColor: "#4a2f33" }}>
-          <div className="lead" style={{ color: "var(--bad)" }}>could not answer</div>
+          <div className="lead" style={{ color: "var(--bad)" }}>No answer</div>
           {err}
         </div>
       )}
@@ -876,7 +876,7 @@ function Ask({ orKey, refreshKey }: { orKey: string | null; refreshKey: () => vo
         <>
           {resp.answer && (
             <div className="answer">
-              <div className="lead">grounded answer</div>
+              <div className="lead">Answer</div>
               {resp.answer}
             </div>
           )}
@@ -913,7 +913,7 @@ function Atlas() {
         placeholder="filter by name, id, class, or summary…"
         onChange={(e) => setQ(e.target.value)}
       />
-      {classOrder.length === 0 && <p className="empty">No cards match.</p>}
+      {classOrder.length === 0 && <p className="empty">No models match. Try another word.</p>}
       {classOrder.map((cid) => (
         <div className="cls-group" key={cid} style={cvar(classColor(cid))}>
           <h3>
@@ -962,7 +962,7 @@ function Atlas() {
         </div>
       ))}
       <p className="caveat">
-        The atlas is the class map laid open. Wrong-tool warnings and licenses flagged unreviewed are not verified. Research-use only.
+        Wrong-tool warnings and licenses flagged unreviewed are not verified. Research-use only.
       </p>
     </div>
   );
