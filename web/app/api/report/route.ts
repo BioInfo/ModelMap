@@ -13,6 +13,22 @@ const FROM = process.env.REPORT_FROM || "ModelMap <modelmap@rundatarun.io>";
 
 const esc = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+// A small limit per visitor, kept in memory. Each server instance counts on its own, so
+// it slows one visitor down; it is not a hard cap.
+const WINDOW_MS = 10 * 60 * 1000;
+const MAX_REPORTS = 5;
+const sent = new Map<string, number[]>();
+function tooMany(req: NextRequest): boolean {
+  // Vercel sets x-real-ip itself, so a visitor cannot choose it there.
+  const who = req.headers.get("x-real-ip") ?? req.headers.get("x-forwarded-for")?.split(",")[0].trim() ?? "unknown";
+  const now = Date.now();
+  if (sent.size > 5000) sent.clear();
+  const recent = (sent.get(who) ?? []).filter((t) => now - t < WINDOW_MS);
+  if (recent.length >= MAX_REPORTS) return true;
+  sent.set(who, [...recent, now]);
+  return false;
+}
+
 const validEmail = (s: string) => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(s);
 
 export async function POST(req: NextRequest) {
@@ -37,6 +53,12 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "please describe the error (a few words)" }, { status: 400 });
   if (message.length > 4000)
     return NextResponse.json({ error: "message too long" }, { status: 400 });
+
+  if (tooMany(req))
+    return NextResponse.json(
+      { error: "That's a lot of reports. Try again in a few minutes." },
+      { status: 429 }
+    );
 
   const context = (typeof body.context === "string" ? body.context : "").slice(0, 500).trim();
   const reporter = (typeof body.email === "string" ? body.email : "").slice(0, 200).trim();

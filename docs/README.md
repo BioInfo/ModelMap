@@ -1,30 +1,6 @@
-# Genomic AI Atlas Documentation Pack
+# Planning notes
 
-**Working product name:** Genomic AI Atlas  
-**Alternative names:** Genome Model Atlas, GenomeFM Atlas, BioFoundation Atlas, ModelMap Genomics  
-**Positioning line:** **The decision layer for genomic AI models.**
-
-## What this pack is
-
-This folder turns the brainstorming, research, pre-mortem work, and Gemini notes into a portable project-document set for building a community-facing **Genomic Foundation Model Atlas**.
-
-The product is not just a leaderboard. The core thesis is:
-
-> Routine researchers do not first need “the best model.” They need a trusted translation layer that tells them what class of computational method they need, which models are credible for that class, what evidence supports them, and what not to misuse.
-
-The Atlas should become a structured, continuously updated, agent-readable knowledge layer connecting:
-
-- messy papers
-- Hugging Face repositories
-- GitHub repos
-- benchmark suites
-- model cards
-- dataset descriptions
-- licenses
-- compute requirements
-- biological use cases
-- LLM/chatbot interfaces
-- routine researcher workflows
+These are the notes ModelMap was planned from, written before it was built. Back then it was called Genomic AI Atlas. Some of it was drafted with AI and holds claims nobody has checked, listed at the end of this page. For what ModelMap does today, read the [main README](../README.md).
 
 ## Document map
 

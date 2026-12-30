@@ -19,6 +19,7 @@ const mono = IBM_Plex_Mono({
 // for crawlers. Overridable by env for the tailnet deploy; defaults to the public app.
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://modelmap.vercel.app"),
+  alternates: { canonical: "/" },
   title: "ModelMap: find a genomic AI model",
   description:
     "Say what data you have and what you want to get from it. ModelMap tells you which class of genomic model fits, warns you about the wrong tool, and lists models to try. Research-use only.",

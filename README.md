@@ -2,9 +2,9 @@
 
 <img src="assets/modelmap-logo.png" alt="ModelMap" width="660">
 
-### The decision layer for genomic AI models
+### Find the right kind of genomic AI model
 
-**Key out your task to the right method class before you rank a single model.**
+For researchers who have genomic data and want to know which kind of tool fits the job.
 
 [![Live demo](https://img.shields.io/badge/demo-modelmap.vercel.app-2563eb?style=flat-square)](https://modelmap.vercel.app)
 [![Code: PolyForm Noncommercial](https://img.shields.io/badge/code-PolyForm%20Noncommercial-0d9488?style=flat-square)](LICENSE)
@@ -15,21 +15,32 @@
 
 ---
 
-Most genomic-AI tooling starts with a leaderboard. A wet-lab researcher rarely needs one. They need to know which *class* of computational problem they have, which *class* of tool solves it, and which tools to avoid because they answer a different question entirely. ModelMap is that translation layer.
+Say what data you have and what you want to get from it. ModelMap tells you which class of method you need, lists tools in that class, and warns you when a tool answers a different question.
 
-Its signature move is **wrong-tool detection**: catching the category error before it costs a month. Ask *"BOLT-LMM or DNABERT-2 for my GWAS?"* and most catalogs hand you a comparison table. ModelMap tells you a DNA language model and a statistical-genetics engine are not the same class of object, flags DNABERT-2 as the wrong tool for that task, and points you at the class that actually fits.
+Take *"BOLT-LMM or DNABERT-2 for my GWAS?"*. The two aren't the same kind of tool. BOLT-LMM is a statistical genetics engine, which tests variants against a trait. DNABERT-2 is a DNA language model, which turns sequence into numbers. ModelMap flags DNABERT-2 as the wrong tool for a GWAS and points you to the right class.
+
+You can use it at [modelmap.vercel.app](https://modelmap.vercel.app), or from the command line:
 
 ```
-$ triage.py wrongtool --want gwas_association --tools "DNABERT-2,REGENIE"
-✕ wrong tool: DNABERT-2
-  what you reached for → DNA language model (learns sequence representations)
-  what this task needs → statistical genetics engine (tests variant–trait association)
-  good fit: REGENIE
+$ .venv/bin/python scripts/triage.py wrongtool --want gwas_association --tools "DNABERT-2,REGENIE"
+```
+
+It prints JSON. Shortened:
+
+```json
+{
+  "good_fit": [
+    { "tool": "REGENIE", "tool_class": "statistical_genetics_engine" }
+  ],
+  "mismatches": [
+    { "tool": "DNABERT-2", "tool_class": "dna_language_model",
+      "recommended_alternative_classes": ["statistical_genetics_engine"] }
+  ]
+}
 ```
 
 <div align="center">
-<img src="assets/modelmap-screenshot.png" alt="ModelMap keying out a GWAS task: routes to a statistical-genetics engine and flags DNABERT-2 as the wrong class" width="900">
-<br><sub>Keying out a GWAS: ModelMap routes to a statistical-genetics engine and flags DNABERT-2 as the wrong class for the task.</sub>
+<img src="assets/modelmap-screenshot.png" alt="ModelMap result for a GWAS: use a statistical genetics engine, and DNABERT-2 is the wrong tool" width="900">
 </div>
 
 ## What it answers
@@ -42,21 +53,21 @@ $ triage.py wrongtool --want gwas_association --tools "DNABERT-2,REGENIE"
 
 ## Three ways to use it
 
-1. **Key out my task**: a have / want wizard that runs the deterministic engine in your browser and returns a method class, candidate tools, and a wrong-tool check. No account, no key.
-2. **Ask in plain English**: free text gets parsed into the same controlled vocabulary, the deterministic engine decides the class, and a model rephrases the verdict. The model never picks the class. This mode is **bring-your-own-key** (below).
-3. **Browse the class map**: the whole atlas laid open by method class, with each card's summary, wrong-tool warning, license, and sources.
+1. **Find a model**: pick what you have and what you want. You get a method class, tools to try, and a warning about wrong ones. It runs in your browser and needs no account.
+2. **Ask a question**: type it in your own words. A language model reads the question and words the answer, and fixed rules pick the class. You need an OpenRouter account (see below).
+3. **Browse models**: every card by method class, with its summary, wrong-tool warning, license and sources.
 
-## Bring your own model
+## Asking a question
 
-The "Ask" mode runs on **your** OpenRouter account, not ours. Click *Connect OpenRouter*, authorize through a standard PKCE OAuth flow, and pick any model you want. Your key is stored only in your browser and calls OpenRouter directly. ModelMap never sees it, never proxies it, and runs no shared key. The public app holds no spend surface, and you choose the model and pay for your own usage.
+"Ask a question" runs on **your** OpenRouter account. Click *Connect OpenRouter*, sign in there, and pick any model. You pay OpenRouter for what you use. Your key stays in your browser, which calls OpenRouter directly, so ModelMap never sees it.
 
-## How it stays honest
+## Where the answers come from
 
-ModelMap is hybrid by design. The deterministic rule engine is the auditable half: it cannot hallucinate a class, a license, or a capability. The LLM layer only parses free text into the controlled vocabulary and rephrases the engine's verdict.
+The class, license and capabilities come from written rules and the cards in `data/`. The language model never decides them.
 
-Every card carries a `field_confidence`. Facts auto-publish; any judgment field marked low confidence renders as **unreviewed** in every output and is never presented as settled. License status is verified against a primary source before a card is promoted, so a non-commercial tool never renders as commercially `allowed`.
+Each card has a `field_confidence`. A judgment marked low shows as **unreviewed** everywhere. License status is checked against a primary source before a card is promoted.
 
-This is a **dated snapshot of curated public information, not a live service or a warranty.** Licenses and model terms change. Verify against the primary source before relying on a field for a real decision.
+This is a **dated snapshot of public information, not a live service or a warranty.** Licenses and model terms change. Check the primary source before you rely on a field for a real decision.
 
 ## Run it locally
 
@@ -64,25 +75,25 @@ The engine and atlas:
 
 ```bash
 uv venv .venv && uv pip install --python .venv/bin/python pyyaml jsonschema
-.venv/bin/python scripts/triage.py --demo      # triage + wrong-tool on canonical cases
-.venv/bin/python scripts/validate.py           # validate all cards + ontology
+.venv/bin/python scripts/triage.py --demo      # a few worked examples
+.venv/bin/python scripts/validate.py           # check all cards and the ontology
 .venv/bin/python scripts/build_exports.py      # regenerate exports/atlas.json
 ```
 
 The web app:
 
 ```bash
-cd web && npm install && npm run dev           # http://localhost:3418
+cd web && npm install && npm run dev           # opens on http://localhost:3418
 ```
 
 ## Repository layout
 
 ```text
 data/          source of truth (YAML): ontology, model/benchmark/dataset cards
-scripts/       triage engine, validator, exporters, ingestion loop
-web/           the wizard-first app (Next.js)
-exports/       generated atlas.json (the agent/notebook pack)
-docs/          product thesis, schema, roadmap, risk premortem
+scripts/       the rule engine, the validator, and the export and import scripts
+web/           the web app (Next.js)
+exports/       generated files, for notebooks and agents
+docs/          early planning notes and the schemas
 ```
 
 ## License
@@ -96,4 +107,4 @@ Commercial licensing (enterprise API, private registries, internal commercial us
 
 ## Contributing
 
-Corrections to a card's facts or license are the most welcome contribution there is. See [`CONTRIBUTING.md`](CONTRIBUTING.md). Research-use only, not clinical, regulatory, or biosecurity guidance.
+If a card's facts or license are wrong, please say so. See [`CONTRIBUTING.md`](CONTRIBUTING.md). Research-use only, not clinical, regulatory, or biosecurity guidance.

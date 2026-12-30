@@ -99,7 +99,7 @@ export default function ModelMapApp() {
     <div className="shell">
       <div className="content">
         <header className="top">
-          <button className="brand" onClick={goHome} aria-label="ModelMap, back to start">
+          <button className="brand" onClick={goHome} title="Back to the start">
             <KeyMark />
             <span className="wordwrap">
               <span className="logo">
@@ -116,21 +116,23 @@ export default function ModelMapApp() {
           </div>
         </header>
 
-        <nav className="modes">
-          <button className={mode === "wizard" ? "on" : ""} onClick={() => setMode("wizard")}>
+        <nav className="modes" aria-label="Ways to search">
+          <button aria-current={mode === "wizard" ? "page" : undefined} className={mode === "wizard" ? "on" : ""} onClick={() => setMode("wizard")}>
             Find a model
           </button>
-          <button className={mode === "ask" ? "on" : ""} onClick={() => setMode("ask")}>
+          <button aria-current={mode === "ask" ? "page" : undefined} className={mode === "ask" ? "on" : ""} onClick={() => setMode("ask")}>
             Ask a question
           </button>
-          <button className={mode === "atlas" ? "on" : ""} onClick={() => setMode("atlas")}>
+          <button aria-current={mode === "atlas" ? "page" : undefined} className={mode === "atlas" ? "on" : ""} onClick={() => setMode("atlas")}>
             Browse models
           </button>
         </nav>
 
-        {mode === "wizard" && <Wizard key={homeNonce} seed={seed} />}
-        {mode === "ask" && <Ask orKey={orKey} refreshKey={() => setOrKey(getKey())} />}
-        {mode === "atlas" && <Atlas />}
+        <main>
+          {mode === "wizard" && <Wizard key={homeNonce} seed={seed} />}
+          {mode === "ask" && <Ask orKey={orKey} refreshKey={() => setOrKey(getKey())} />}
+          {mode === "atlas" && <Atlas />}
+        </main>
       </div>
 
       <Footer />
@@ -169,7 +171,8 @@ function Footer() {
       setWhere("");
       setEmail("");
     } catch (e) {
-      setErr(e instanceof Error ? e.message : "could not send");
+      // fetch itself throws a TypeError when there is no connection
+      setErr(e instanceof Error && !(e instanceof TypeError) ? e.message : "It didn't send. Check your connection and try again.");
       setState("error");
     }
   }
@@ -178,11 +181,12 @@ function Footer() {
     <footer className="foot">
       <div className="foot-row">
         <span className="foot-ru">research-use only · not clinical, regulatory, or biosecurity guidance</span>
-        <nav className="foot-links">
+        <nav className="foot-links" aria-label="About ModelMap">
           <a href="https://github.com/BioInfo/ModelMap" target="_blank" rel="noopener noreferrer">source</a>
           <a href="https://github.com/BioInfo/ModelMap/blob/main/DATA-LICENSE.md" target="_blank" rel="noopener noreferrer">data license</a>
           <button
             className="foot-report"
+            aria-expanded={open}
             onClick={() => {
               setOpen((o) => !o);
               setState("idle");
@@ -196,7 +200,7 @@ function Footer() {
       {open && (
         <div className="report">
           {state === "sent" ? (
-            <p className="report-ok">● Sent. Thank you.</p>
+            <p className="report-ok" role="status">● Sent. Thank you.</p>
           ) : (
             <>
               <p className="report-lead">
@@ -204,6 +208,7 @@ function Footer() {
               </p>
               <textarea
                 className="report-msg"
+                aria-label="What is wrong"
                 value={msg}
                 placeholder="What's wrong? e.g. &ldquo;SpliceAI renders as X but its license is Y, see &lt;url&gt;&rdquo;"
                 onChange={(e) => setMsg(e.target.value)}
@@ -212,11 +217,15 @@ function Footer() {
                 <input
                   value={where}
                   placeholder="which card or page (optional)"
+                  aria-label="Which card or page (optional)"
                   onChange={(e) => setWhere(e.target.value)}
                 />
                 <input
                   value={email}
                   placeholder="your email (optional, for follow-up)"
+                  aria-label="Your email (optional)"
+                  type="email"
+                  autoComplete="email"
                   onChange={(e) => setEmail(e.target.value)}
                 />
                 {/* honeypot: off-screen, real users never see or fill it */}
@@ -232,7 +241,7 @@ function Footer() {
                   {state === "sending" ? "Sending…" : "Send report"}
                 </button>
               </div>
-              {state === "error" && <p className="report-err">{err}</p>}
+              {state === "error" && <p className="report-err" role="alert">{err}</p>}
             </>
           )}
         </div>
@@ -379,6 +388,7 @@ function NarrowFurther({ questions, narrow }: { questions: string[]; narrow: Nar
                 {narrow.orgPicks.map((p) => (
                   <button
                     key={p.id}
+                    aria-pressed={org === p.id}
                     className={`chip sm ${org === p.id ? "on" : ""}`}
                     onClick={() => narrow.setOrganism(org === p.id ? "" : p.id)}
                   >
@@ -395,6 +405,7 @@ function NarrowFurther({ questions, narrow }: { questions: string[]; narrow: Nar
                 {LENGTH_NEEDS.map((b) => (
                   <button
                     key={b.id}
+                    aria-pressed={narrow.minLen === b.id}
                     className={`chip sm ${narrow.minLen === b.id ? "on" : ""}`}
                     onClick={() => narrow.setMinLen(narrow.minLen === b.id ? null : b.id)}
                   >
@@ -409,6 +420,7 @@ function NarrowFurther({ questions, narrow }: { questions: string[]; narrow: Nar
               <span className="nf-label">commercial use</span>
               <div className="nf-picks">
                 <button
+                  aria-pressed={narrow.commercial}
                   className={`chip sm ${narrow.commercial ? "on" : ""}`}
                   onClick={() => narrow.setCommercial(!narrow.commercial)}
                 >
@@ -604,8 +616,10 @@ function Wizard({ seed }: { seed?: ShareState | null }) {
     lenAvailable,
   };
 
-  const Chip = ({ token, arr, set }: { token: string; arr: string[]; set: (v: string[]) => void }) => (
-    <button className={`chip ${arr.includes(token) ? "on" : ""}`} onClick={() => toggle(arr, set, token)}>
+  // A plain function, not a component: a component made here would be rebuilt on every
+  // click, and the keyboard would lose its place.
+  const chip = (token: string, arr: string[], set: (v: string[]) => void) => (
+    <button key={token} aria-pressed={arr.includes(token)} className={`chip ${arr.includes(token) ? "on" : ""}`} onClick={() => toggle(arr, set, token)}>
       {humanize(token)}
       <span className="tok">{token}</span>
     </button>
@@ -617,13 +631,11 @@ function Wizard({ seed }: { seed?: ShareState | null }) {
         <>
           <div className="step-head">
             <span className="step-n">1</span>
-            <span className="step-q">What do you have?</span>
+            <h1 className="step-q">What do you have?</h1>
           </div>
           <p className="step-sub">Pick everything you&rsquo;re starting from.</p>
           <div className="chips">
-            {HAVE_VOCAB.map((t) => (
-              <Chip key={t} token={t} arr={have} set={setHave} />
-            ))}
+            {HAVE_VOCAB.map((t) => chip(t, have, setHave))}
           </div>
           <div className="steprow">
             <button className="btn" disabled={!have.length} onClick={() => setStep(2)}>
@@ -637,13 +649,11 @@ function Wizard({ seed }: { seed?: ShareState | null }) {
         <>
           <div className="step-head">
             <span className="step-n">2</span>
-            <span className="step-q">What do you want to produce?</span>
+            <h1 className="step-q">What do you want to produce?</h1>
           </div>
           <p className="step-sub">Pick the output you need. It has the most weight in the result.</p>
           <div className="chips">
-            {WANT_VOCAB.map((t) => (
-              <Chip key={t} token={t} arr={want} set={setWant} />
-            ))}
+            {WANT_VOCAB.map((t) => chip(t, want, setWant))}
           </div>
           <div className="steprow">
             <button className="btn ghost" onClick={() => setStep(1)}>
@@ -660,7 +670,7 @@ function Wizard({ seed }: { seed?: ShareState | null }) {
         <>
           <div className="step-head">
             <span className="step-n">3</span>
-            <span className="step-q">Recommendation</span>
+            <h1 className="step-q">Recommendation</h1>
           </div>
           <div className="opts">
             <label>
@@ -787,7 +797,7 @@ function Ask({ orKey, refreshKey }: { orKey: string | null; refreshKey: () => vo
   return (
     <div className="panel">
       <div className="step-head">
-        <span className="step-q">Ask a question</span>
+        <h1 className="step-q">Ask a question</h1>
       </div>
       <p className="step-sub" style={{ marginLeft: 0 }}>
         A language model reads your question and words the answer. Fixed rules pick the class.
@@ -839,6 +849,7 @@ function Ask({ orKey, refreshKey }: { orKey: string | null; refreshKey: () => vo
         <input
           value={q}
           placeholder="describe what you have and what you want…"
+          aria-label="Your question"
           onChange={(e) => setQ(e.target.value)}
           onKeyDown={(e) => e.key === "Enter" && run(q)}
         />
@@ -861,13 +872,13 @@ function Ask({ orKey, refreshKey }: { orKey: string | null; refreshKey: () => vo
       </div>
 
       {loading && (
-        <div className="answer thinking" style={{ marginTop: 22 }}>
+        <div className="answer thinking" role="status" style={{ marginTop: 22 }}>
           <span className="pulse" />
           Working on it…
         </div>
       )}
       {err && (
-        <div className="answer" style={{ marginTop: 22, borderColor: "#4a2f33" }}>
+        <div className="answer" role="alert" style={{ marginTop: 22, borderColor: "#4a2f33" }}>
           <div className="lead" style={{ color: "var(--bad)" }}>No answer</div>
           {err}
         </div>
@@ -907,20 +918,22 @@ function Atlas() {
 
   return (
     <div>
+      <h1 className="hp">Browse models</h1>
       <input
         className="search"
         value={q}
         placeholder="filter by name, id, class, or summary…"
+        aria-label="Filter models"
         onChange={(e) => setQ(e.target.value)}
       />
       {classOrder.length === 0 && <p className="empty">No models match. Try another word.</p>}
       {classOrder.map((cid) => (
         <div className="cls-group" key={cid} style={cvar(classColor(cid))}>
-          <h3>
+          <h2>
             <span className="d" />
             {CLASSES[cid].label}
             <span className="gid">{cid}</span>
-          </h3>
+          </h2>
           <p className="gdoes">{(CLASSES[cid].what_it_actually_does || CLASSES[cid].plain || "").trim()}</p>
           <div className="bcards">
             {byClass[cid]
