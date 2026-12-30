@@ -1,6 +1,6 @@
 # Contributing to ModelMap
 
-The most useful thing you can send is a **correction** to a card.
+If a card is wrong, please send a **correction**.
 
 ## Report an error
 

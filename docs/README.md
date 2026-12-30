@@ -1,6 +1,6 @@
 # Planning notes
 
-These are the notes ModelMap was planned from, written before it was built. Back then it was called Genomic AI Atlas. Some of it was drafted with AI and holds claims nobody has checked, listed at the end of this page. For what ModelMap does today, read the [main README](../README.md).
+These are the notes ModelMap was planned from, written before it was built. Back then it was called Genomic AI Atlas. Some of it was drafted with AI and holds claims nobody has checked, listed below. For what ModelMap does today, read the [main README](../README.md).
 
 ## Document map
 
