@@ -7,7 +7,6 @@
 - `05_mvp_feature_specs.md`
 - `06_risk_premortem.md`
 - `07_governance_and_community.md`
-- `08_business_and_monetization.md`
 - `09_roadmap_backlog.md`
 - `10_agent_api_and_prompting.md`
 - `11_source_notes_and_verification.md`

@@ -10,7 +10,7 @@ Start as a **source-available**, maintainer-led project: the engine, scripts, an
 are public under a noncommercial license (PolyForm Noncommercial 1.0.0), and the curated
 atlas stays a proprietary compilation (see `DATA-LICENSE.md`). Source-available, not
 OSI-open-source: the field-of-use restriction is deliberate, because the curation is the
-asset and the commercial route (see `08_business_and_monetization.md`) depends on keeping
+asset and the commercial route depends on keeping
 it. This is the dual-license model: community uses it free for noncommercial work,
 enterprises license commercially.
 

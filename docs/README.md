@@ -13,7 +13,6 @@ These are the notes ModelMap was planned from, written before it was built. Back
 | `05_mvp_feature_specs.md` | Detailed MVP feature specifications and acceptance criteria. |
 | `06_risk_premortem.md` | Exhaustive pre-mortem, failure modes, mitigations, and safety/regulatory boundaries. |
 | `07_governance_and_community.md` | Governance model, evidence review, contribution workflow, incentives, and sustainability. |
-| `08_business_and_monetization.md` | Monetization and data-product strategy, including DaaS/API/enterprise options. |
 | `09_roadmap_backlog.md` | Build sequence, backlog, milestones, and open research questions. |
 | `10_agent_api_and_prompting.md` | API endpoints, agent behaviors, prompt patterns, and LLM integration strategy. |
 | `11_source_notes_and_verification.md` | Source notes, claims that need verification, and publication guardrails. |
